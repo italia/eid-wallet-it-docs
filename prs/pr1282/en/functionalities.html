@@ -1305,9 +1305,27 @@ For further information on the Authentication button refer to the Brand Manual, 
 </thead>
 <tbody>
 <tr class="row-even"><td><p>The User does not hold the required Attributes contained in one or more Electronic Attestations within their Wallet Instance to access a specific service</p></td>
-<td><p>Wallet Instance</p></td>
+<td><p>Wallet Provider</p></td>
 </tr>
-<tr class="row-odd"><td><p>The Wallet Provider's services or the Relying Party's services are unresponsive (e.g. technical errors or lack of connection)</p></td>
+<tr class="row-odd"><td><p>The User refuses the presentation of the Attributes contained in one or more Electronic Attestations required to use a specific service</p></td>
+<td><p>Wallet provider, Relying Party</p></td>
+</tr>
+<tr class="row-even"><td><p>One or more Electronic Attestations containing the Attributes required by the Relying Party have expired or are invalid</p></td>
+<td><p>Wallet Provider</p></td>
+</tr>
+<tr class="row-odd"><td><p>The Wallet Provider's services or the Relying Party's services are unresponsive (e.g. technical errors, timeout, HTTP request failed, generic “invalid request” error or lack of connection)</p></td>
+<td><p>Wallet Provider, Relying Party</p></td>
+</tr>
+<tr class="row-even"><td><p>The QR code is not valid (cross-device only)</p></td>
+<td><p>Wallet Provider</p></td>
+</tr>
+<tr class="row-odd"><td><p>The User doesn’t have a Wallet Instance installed or they have it but it’s not valid (only when the requested data include the PID)</p></td>
+<td><p>Wallet Provider</p></td>
+</tr>
+<tr class="row-even"><td><p>The Relying Party is not registered in the Infrastructure of Trust</p></td>
+<td><p>Wallet Provider</p></td>
+</tr>
+<tr class="row-odd"><td><p>The Relying Party returns a “KO” on the request object (request object does not comply, DCQL query does not comply, the request object's signature does not comply)</p></td>
 <td><p>Wallet Provider, Relying Party</p></td>
 </tr>
 </tbody>

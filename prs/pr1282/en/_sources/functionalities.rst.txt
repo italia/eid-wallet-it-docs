@@ -1508,8 +1508,20 @@ Presentation of Electronic Attestations Errors
   * - Error type
     - Actor in charge
   * - The User does not hold the required Attributes contained in one or more Electronic Attestations within their Wallet Instance to access a specific service
-    - Wallet Instance
-  * - The Wallet Provider's services or the Relying Party's services are unresponsive (e.g. technical errors or lack of connection)
+    - Wallet Provider
+  * - The User refuses the presentation of the Attributes contained in one or more Electronic Attestations required to use a specific service 
+    - Wallet provider, Relying Party 
+  * - One or more Electronic Attestations containing the Attributes required by the Relying Party have expired or are invalid 
+    - Wallet Provider
+  * - The Wallet Provider's services or the Relying Party's services are unresponsive (e.g. technical errors, timeout, HTTP request failed, generic “invalid request” error or lack of connection)
+    - Wallet Provider, Relying Party
+  * - The QR code is not valid (cross-device only) 
+    - Wallet Provider
+  * - The User doesn’t have a Wallet Instance installed or they have it but it’s not valid (only when the requested data include the PID) 
+    - Wallet Provider
+  * - The Relying Party is not registered in the Infrastructure of Trust 
+    - Wallet Provider
+  * - The Relying Party returns a “KO” on the request object (request object does not comply, DCQL query does not comply, the request object's signature does not comply) 
     - Wallet Provider, Relying Party
 
 Management of Electronic Attestations Errors
