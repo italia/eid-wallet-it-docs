@@ -473,7 +473,7 @@ The Authentic Source:
   - MUST follow the structure “[Acronym] - [Name]” if it wishes to use an acronym alongside the full name (e.g. “ANIS - National Register of higher education”);
   - MAY follow the structure “[Primary entity acronym] - [Secondary entity name]” if it is useful to separate the acronym from the full name in order to add a further level of detail and enhance the recognisability and sense of reliability of the entity in charge (e.g. “MIT - General Directorate for Motor Vehicles”).
 
-- MAY provide the **Authentic Source’s logo**, meaning the logo of the owning entity, referred to the value of the ``organization_info.organization_name`` parameter, in two versions, a compact version via the ``organization_info.logo_uri`` parameter and an extended version via the ``organization_info.logo_extended_uri`` parameter. In particular, the Authentic Source:
+- MAY provide the **Authentic Source’s logo**, meaning the logo of the owning entity referred to the value of the ``organization_info.organization_name`` parameter, in two versions, a compact version via the ``organization_info.logo_uri`` parameter and an extended version via the ``organization_info.logo_extended_uri`` parameter. In particular, the Authentic Source:
 
   - MUST provide the logo only in one of the following formats: ``image/png``, ``image/svg+xml``, or ``image/webp``;
   - MUST provide the logo in both a positive and a negative version, if available;
