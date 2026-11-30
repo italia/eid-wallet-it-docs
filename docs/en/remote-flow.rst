@@ -827,7 +827,7 @@ The following steps describe a successful presentation, as shown in :ref:`fig_dc
 
   2. **Wallet Invocation**: following a User action, the Relying Party frontend invokes the Digital Credentials API by calling ``navigator.credentials.get()``. The user-agent passes the Request Object and the calling origin to the OS Credential Manager. See :ref:`remote-flow:DC API Authorization Request`.
 
-  3. **User Permission and Selection**: the OS Credential Manager identifies Credentials that satisfy the presentation request and presents the matching options to the User. The User selects the Credential(s) to present and grants permission to proceed.
+  3. **User Permission and Selection**: the OS Credential Manager uses available EAA type information to help identify candidate Credentials that satisfy the presentation request and presents the matching options to the User. The User selects the Credential(s) to present and grants permission to proceed.
    
   4. **Request Delivery**: the OS Credential Manager delivers the Request Object and the calling origin to the Wallet Instance associated with the selected Credential(s).
    

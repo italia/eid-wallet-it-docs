@@ -124,3 +124,13 @@ The **WSCA/WSCD** used for the PID consists of a WSCA operating within a **Remot
 
 For more detailed information, please refer to :ref:`wallet-instance-registration:Wallet Instance Initialization and Registration`, :ref:`wallet-instance-attestation-issuance:Wallet Instance Attestation Issuance`, and :ref:`wallet-attestation-issuance:Key Attestation Issuance` of this document.
 
+Credential Availability for API-Mediated Presentation
+"""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+The following requirements apply to the Wallet Instance's interaction with the OS Credential Manager for API-mediated presentation, in
+accordance with Section 6.5.2 of [`ETSI TS 119 472-2`_], as adapted by Annex XII, point (19), of [`CIR2026/1731`_].
+
+- By default, the Wallet Instance MUST indicate to the OS Credential Manager all EAA types it holds. When providing this information, it MUST NOT disclose the attributes or their values.
+- The Wallet Instance MUST provide a global setting that allows the User to disable disclosure of stored EAA availability to the OS Credential Manager. When the User disables disclosure globally, the Wallet Instance SHOULD allow the User to select individual EAAs whose availability may be disclosed.
+- When the Wallet Instance deletes a previously advertised PID or EAA at the User's request, it MUST notify the OS Credential Manager that it no longer holds that Credential.
+- When the User uninstalls the Wallet Instance, the Wallet Solution MUST ensure that the OS Credential Manager is informed that all PIDs and EAAs previously advertised by that Wallet Instance are no longer available.
