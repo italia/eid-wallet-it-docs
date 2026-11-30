@@ -1509,8 +1509,20 @@ Errori di presentazione degli Attestati Elettronici
     - Attore responsabile
   * - L'Utente non possiede all'interno della propria Istanza del Wallet gli Attributi contenuti in uno o più Attestati Elettronici richiesti per la fruizione di un determinato servizio
     - Fornitore di Wallet
-  * - I servizi del Fornitore di Wallet e/o del Verificatore di Attestati Elettronici non rispondono (e.g. errori tecnici o assenza connessione)
+  * - L'Utente rifiuta la presentazione degli Attributi contenuti in uno o più Attestati Elettronici richiesti per la fruizione di un determinato servizio 
     - Fornitore di Wallet, Verificatore di Attestati Elettronici
+  * - Uno o più Attestati Elettronici che contengono gli Attributi richiesti dal Verificatore di Attestati Elettronici sono scaduti o in stato non valido 
+    - Fornitore di Wallet
+  * - I servizi del Fornitore di Wallet e/o del Verificatore di Attestati Elettronici non rispondono (e.g. errori tecnici, timeout, la chiamata http non va a buon fine, generico invalid request o assenza connessione)
+    - Fornitore di Wallet, Verificatore di Attestati Elettronici
+  * - Il codice QR non è valido (solo cross-device) 
+    - Fornitore di Wallet
+  * - L’Utente non ha l’Istanza del Wallet installata o ce l’ha installata ma non è valida (solo se tra i dati richiesti c’è il PID)  
+    - Fornitore di Wallet
+  * - Il Verificatore di Attestati Elettronici non è registrato nell’Infrastruttura di Trust   
+    - Fornitore di Wallet
+  * - Il Verificatore di Attestati Elettronici restituisce un KO sul request object (request object non conforme, DCQL query non conforme, la firma del request object non è conforme)
+    - Fornitore di Wallet, Verificatore di Attestati Elettronici 
 
 Errori di gestione degli Attestati Elettronici
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
