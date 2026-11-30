@@ -528,9 +528,7 @@
 <section id="focus-sugli-attestati-elettronici-di-attributi">
 <h3><span class="section-number">5.4.3. </span>Focus sugli Attestati Elettronici di Attributi<a class="headerlink" href="#focus-sugli-attestati-elettronici-di-attributi" title="Link to this heading">¶</a></h3>
 <p>Progettare e rappresentare in modo adeguato un Attestato Elettronico di Attributi è fondamentale per apportare reale valore nell’intero sistema. In questo, il ruolo della Fonte Autentica e del Fornitore di Wallet è determinante.</p>
-<ul class="simple">
-<li><p>La Fonte Autentica è responsabile della progettazione di tutte le caratteristiche alla base dell’Attestato Elettronico di Attributi in termini di:</p></li>
-</ul>
+<p>La Fonte Autentica è responsabile della progettazione di tutte le caratteristiche alla base dell’Attestato Elettronico di Attributi in termini di:</p>
 <blockquote>
 <div><ul class="simple">
 <li><p><strong>opportunità e valore percepito</strong>: cosa l’EAA è in grado di attestare, in quali contesti d’uso e da parte di chi;</p></li>
@@ -538,9 +536,7 @@
 <li><p><strong>efficacia comunicativa</strong>: quanto è considerato riconoscibile o percepito come affidabile da parte di chi lo utilizza o verifica.</p></li>
 </ul>
 </div></blockquote>
-<ul class="simple">
-<li><p>Il Fornitore di Wallet è responsabile della rappresentazione dell’Attestato Elettronico di Attributi in linea con:</p></li>
-</ul>
+<p>Il Fornitore di Wallet è responsabile della rappresentazione dell’Attestato Elettronico di Attributi in linea con:</p>
 <blockquote>
 <div><ul class="simple">
 <li><p>quanto definito dalle presenti Specifiche Tecniche in ottica di coerenza di sistema e di aderenza ai principi di usabilità [LG_DESIGN] e di accessibilità [RIF_ACCESSIBILITÀ];</p></li>
@@ -598,7 +594,7 @@
 <li><p>PUÒ seguire la struttura “[Acronimo soggetto primario] - [Nome soggetto secondario]” in caso sia utile disaccoppiare l’acronimo dal nome per esteso così da aggiungere un ulteriore livello di dettaglio e favorire la riconoscibilità e il senso di affidabilità del soggetto titolare (es. “MIT - Direzione Generale per la Motorizzazione”).</p></li>
 </ul>
 </li>
-<li><p>PUÒ rendere disponibile il <strong>logo della Fonte Autentica</strong> in due versioni, una versione compatta tramite il parametro <code class="docutils literal notranslate"><span class="pre">organization_info.logo_uri</span></code> e una versione estesa tramite il parametro <code class="docutils literal notranslate"><span class="pre">organization_info.logo_extended_uri</span></code>. In particolare, la Fonte Autentica:</p>
+<li><p>PUÒ rendere disponibile il <strong>logo della Fonte Autentica</strong>, ossia il logo dell'ente titolare riferito al valore del parametro <code class="docutils literal notranslate"><span class="pre">organization_info.organitazion_name</span></code>, in due versioni, una versione compatta tramite il parametro <code class="docutils literal notranslate"><span class="pre">organization_info.logo_uri</span></code> e una versione estesa tramite il parametro <code class="docutils literal notranslate"><span class="pre">organization_info.logo_extended_uri</span></code>. In particolare, la Fonte Autentica:</p>
 <ul>
 <li><p>DEVE fornire il logo in uno dei seguenti formati: <code class="docutils literal notranslate"><span class="pre">image/png</span></code>, <code class="docutils literal notranslate"><span class="pre">image/svg+xml</span></code> o <code class="docutils literal notranslate"><span class="pre">image/webp</span></code>;</p></li>
 <li><p>DEVE fornire il logo sia in versione positiva che negativa, se disponibile;</p></li>
@@ -609,12 +605,13 @@
 <li><p>DEVE fornire un logo che non ecceda il peso massimo di 150 KB, nella sua versione estesa.</p></li>
 </ul>
 </li>
-<li><p>PUÒ rendere disponibile un <strong>logo dell’EAA</strong> tramite il parametro <code class="docutils literal notranslate"><span class="pre">data_capabilities.logo_uri</span></code>. In particolare, la Fonte Autentica:</p>
+<li><p>PUÒ rendere disponibile il <strong>logo dell’origine dei dati dell'EAA</strong>, ossia il logo dell'ente titolare o della banca dati titolare riferito al valore del parametro <code class="docutils literal notranslate"><span class="pre">data_capabilities.data_origin</span></code> tramite il parametro <code class="docutils literal notranslate"><span class="pre">data_capabilities.logo_uri</span></code>. In particolare, la Fonte Autentica:</p>
 <ul>
 <li><p>DEVE fornire il logo in uno dei seguenti formati: <code class="docutils literal notranslate"><span class="pre">image/png</span></code>, <code class="docutils literal notranslate"><span class="pre">image/svg+xml</span></code>, or <code class="docutils literal notranslate"><span class="pre">image/webp</span></code>;</p></li>
 <li><p>DEVE fornire il logo sia in versione positiva che negativa, se disponibile;</p></li>
-<li><p>DEVE fornire il logo con una dimensione minima di 200 × 30 pixel e una dimensione massima di 650 x 180 pixel;</p></li>
-<li><p>DEVE fornire un logo che non ecceda il peso massimo di 150 KB.</p></li>
+<li><p>DEVE fornire il logo con una dimensione minima di 30 × 30 pixel e una dimensione massima di 60 x 60 pixel;</p></li>
+<li><p>DEVE fornire il logo secondo una ratio di 1:1;</p></li>
+<li><p>DEVE fornire un logo che non ecceda il peso massimo di 80 KB.</p></li>
 </ul>
 </li>
 <li><p>PUÒ definire un <strong>colore dell'EAA</strong> tramite il parametro <code class="docutils literal notranslate"><span class="pre">data_capabilities.background_color</span></code>. In particolare, la Fonte Autentica:</p>
@@ -652,7 +649,7 @@
 <li><p>Metadati</p></li>
 </ul>
 </li>
-<li><p>DEVE includere il <strong>logo della Fonte Autentica</strong> e/o il <strong>logo dell’EAA</strong> specifico se forniti dalla Fonte Autentica per mezzo del <a class="reference internal" href="registry.html#registro-delle-fonti-autentiche"><span class="std std-ref">Registro delle Fonti Autentiche</span></a>;</p></li>
+<li><p>DEVE includere il <strong>logo della Fonte Autentica</strong> e/o il <strong>logo dell’origine dei dati dell'EAA</strong> specifico se forniti dalla Fonte Autentica per mezzo del <a class="reference internal" href="registry.html#registro-delle-fonti-autentiche"><span class="std std-ref">Registro delle Fonti Autentiche</span></a>;</p></li>
 <li><p>DEVE garantire l’adozione del colore dell’EAA definito dalla Fonte Autentica se indicato all’interno del <a class="reference internal" href="registry.html#registro-delle-fonti-autentiche"><span class="std std-ref">Registro delle Fonti Autentiche</span></a> a livello di tonalità colore (H). Il Wallet Provider PUÒ ottimizzare i valori di saturazione (S) e luminosità (B) per adattare il colore specifico ad esigenze legate all’accessibilità e/o alle scelte grafiche di prodotto della propria Soluzione Wallet. Qualora la Fonte Autentica non fornisca specifiche cromatiche, il Wallet Provider è tenuto a definire e adottare proprie scelte grafiche di default.</p></li>
 </ul>
 </li>
