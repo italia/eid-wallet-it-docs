@@ -402,14 +402,14 @@ Focus on Electronic Attestations of Attributes
 
 Designing and implementing an Electronic Attestation of Attributes properly is essential to bring real value to the entire system. In this regard, the role of the Authentic Source and the Wallet Provider is crucial.
 
-- The Authentic Source is responsible for designing all the core features of the Electronic Attestation of Attributes in terms of:
+The Authentic Source is responsible for designing all the core features of the Electronic Attestation of Attributes in terms of:
 
  - **opportunity and perceived value**: what the EAA can attest, in which contexts of use and by whom;
  - **ease of understanding**: how simple and intuitive it is for those who use it and for those who verify it;
  - **communicative effectiveness**: how recognizable or reliable it is perceived to be by those who use or verify it.
 
 
-- The Wallet Provider is responsible for presenting the Electronic Attestation of Attributes in accordance with:
+The Wallet Provider is responsible for presenting the Electronic Attestation of Attributes in accordance with:
 
  - the provisions set out in these Technical Specifications, with a view to ensuring system consistency and adherence to the principles of usability [GL_DESIGN] and accessibility [REF_ACCESSIBILITY];
  - the provisions of the Authentic Sources Registry and the Digital Credentials Catalog (see :ref:`registry:Registry Infrastructure`);
@@ -473,7 +473,7 @@ The Authentic Source:
   - MUST follow the structure “[Acronym] - [Name]” if it wishes to use an acronym alongside the full name (e.g. “ANIS - National Register of higher education”);
   - MAY follow the structure “[Primary entity acronym] - [Secondary entity name]” if it is useful to separate the acronym from the full name in order to add a further level of detail and enhance the recognisability and sense of reliability of the entity in charge (e.g. “MIT - General Directorate for Motor Vehicles”).
 
-- MAY provide the **Authentic Source’s logo** in two versions, a compact version via the ``organization_info.logo_uri`` parameter and an extended version via the ``organization_info.logo_extended_uri`` parameter. In particular, the Authentic Source:
+- MAY provide the **Authentic Source’s logo**, meaning the logo of the owning entity, referred to the value of the ``organization_info.organization_name`` parameter, in two versions, a compact version via the ``organization_info.logo_uri`` parameter and an extended version via the ``organization_info.logo_extended_uri`` parameter. In particular, the Authentic Source:
 
   - MUST provide the logo only in one of the following formats: ``image/png``, ``image/svg+xml``, or ``image/webp``;
   - MUST provide the logo in both a positive and a negative version, if available;
@@ -483,12 +483,13 @@ The Authentic Source:
   - MUST provide the logo with a minimum size of 200 × 30 pixels and a maximum size of 650 × 180 pixels, in its extended version;
   - MUST provide the logo which does not exceed the maximum file size of 150 KB, in its extended version.
 
-- MAY provide a distinctive **EAA logo** via the ``data_capabilities.logo_uri`` parameter. In particular, the Authentic Source:
+- MAY provide the logo of the **EAA data origin**, meaning the logo of the owning entity or database specified by the value ``data_capabilities.data_origin`` parameter, via the ``data_capabilities.logo_uri`` parameter. In particular, the Authentic Source:
 
   - MUST provide the logo only in one of the following formats: ``image/png``, ``image/svg+xml``, or ``image/webp``;
   - MUST provide the logo in both a positive and a negative version, if available;
-  - MUST provide the logo with a minimum size of 200 × 30 pixels and a maximum size of 650 × 180 pixels;
-  - MUST provide the logo with a maximum file size of 150 KB.
+  - MUST provide the logo with a minimum size of 30 × 30 pixels and a maximum size of 60 × 60 pixels;
+  - MUST provide the logo with an aspect ratio of 1:1;
+  - MUST provide the logo with a maximum file size of 80 KB.
 
 - MAY define a distinctive **EAA color** to be associated with a specific EAA via the ``data_capabilities.background_color`` parameter. The aim is to characterise the EAA, making it recognisable to the User, particularly in cases where the intention is to give a new EAA a strong identity or to maintain consistency with a corresponding physical document (e.g., consider the italian driving licence and its distinctive pink colour). In particular, the Authentic Source:
 
@@ -521,7 +522,7 @@ The Wallet Provider:
     - Level II Attributes (optional);
     - Metadata.
 
-  - MUST include the **Authentic Source’s logo** and/or the specific **EAA logo** if provided by the Authentic Source through the :ref:`registry:Authentic Source Registry`;
+  - MUST include the **Authentic Source’s logo** and/or the **EAA data origin logo** if provided by the Authentic Source through the :ref:`registry:Authentic Source Registry`;
 
   - MUST ensure the adoption of the **EAA color** defined by the Authentic Source, if specified within the :ref:`registry:Authentic Source Registry`, at the hue (H) level. The Wallet Provider MAY optimize saturation (S) and brightness (B) values to adapt the specific color to accessibility requirements and/or to the graphical design choices of its Wallet Solution. If the Authentic Source does not provide color specifications, the Wallet Provider is required to define and adopt its own default graphical choices.
 
