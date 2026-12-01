@@ -689,6 +689,21 @@ Errori Risposta di Validazione MRTD PoP
    * - **temporarily_unavailable**
      - Il servizio di validazione dei documenti o il servizio di registro CIE sono temporaneamente non disponibili.
 
+Per l'errore ``invalid_request``, se il nonce di validazione MRTD PoP (``mrtd_pop_nonce``) è scaduto, la risposta DEVE includere ``error_code`` con valore ``expired_request``.
+
+Di seguito un esempio non normativo della risposta per un nonce scaduto:
+
+.. code-block:: http
+
+    HTTP/1.1 400 Bad Request
+    Content-Type: application/json
+
+    {
+      "error": "invalid_request",
+      "error_code": "expired_request",
+      "error_description": "MRTD Validation nonce is expired"
+    }
+
 Mappatura Codici di Stato HTTP
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
