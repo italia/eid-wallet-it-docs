@@ -476,7 +476,6 @@ La Fonte Autentica:
 - PUÒ rendere disponibile il **logo della Fonte Autentica**, ossia il logo dell'ente titolare riferito al valore del parametro ``organization_info.organitazion_name``, in due versioni, una versione compatta tramite il parametro ``organization_info.logo_uri`` e una versione estesa tramite il parametro ``organization_info.logo_extended_uri``. In particolare, la Fonte Autentica:
 
   - DEVE fornire il logo in uno dei seguenti formati: ``image/png``, ``image/svg+xml`` o ``image/webp``;
-  - DEVE fornire il logo sia in versione positiva che negativa, se disponibile;
   - DEVE fornire il logo con una dimensione minima di 30 × 30 pixel e una dimensione massima di 60 x 60 pixel, nella sua versione compatta;
   - DEVE fornire il logo secondo una ratio di 1:1, nella sua versione compatta;
   - DEVE fornire un logo che non ecceda il peso massimo di 80 KB, nella sua versione compatta;
@@ -486,7 +485,6 @@ La Fonte Autentica:
 - PUÒ rendere disponibile il **logo dell’origine dei dati dell'EAA**, ossia il logo dell'ente titolare o della banca dati titolare riferito al valore del parametro ``data_capabilities.data_origin`` tramite il parametro ``data_capabilities.logo_uri``. In particolare, la Fonte Autentica:
 
   - DEVE fornire il logo in uno dei seguenti formati: ``image/png``, ``image/svg+xml``, or ``image/webp``;
-  - DEVE fornire il logo sia in versione positiva che negativa, se disponibile;
   - DEVE fornire il logo con una dimensione minima di 30 × 30 pixel e una dimensione massima di 60 x 60 pixel;
   - DEVE fornire il logo secondo una ratio di 1:1;
   - DEVE fornire un logo che non ecceda il peso massimo di 80 KB.
