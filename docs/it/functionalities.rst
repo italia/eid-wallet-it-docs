@@ -402,14 +402,14 @@ Focus sugli Attestati Elettronici di Attributi
 
 Progettare e rappresentare in modo adeguato un Attestato Elettronico di Attributi è fondamentale per apportare reale valore nell’intero sistema. In questo, il ruolo della Fonte Autentica e del Fornitore di Wallet è determinante.
 
-- La Fonte Autentica è responsabile della progettazione di tutte le caratteristiche alla base dell’Attestato Elettronico di Attributi in termini di:
+La Fonte Autentica è responsabile della progettazione di tutte le caratteristiche alla base dell’Attestato Elettronico di Attributi in termini di:
 
  - **opportunità e valore percepito**: cosa l’EAA è in grado di attestare, in quali contesti d’uso e da parte di chi;
  - **facilità di comprensione**: quanto è semplice e intuitivo per chi lo utilizza e per chi lo verifica;
  - **efficacia comunicativa**: quanto è considerato riconoscibile o percepito come affidabile da parte di chi lo utilizza o verifica.
 
 
-- Il Fornitore di Wallet è responsabile della rappresentazione dell’Attestato Elettronico di Attributi in linea con:
+Il Fornitore di Wallet è responsabile della rappresentazione dell’Attestato Elettronico di Attributi in linea con:
 
  - quanto definito dalle presenti Specifiche Tecniche in ottica di coerenza di sistema e di aderenza ai principi di usabilità [LG_DESIGN] e di accessibilità [RIF_ACCESSIBILITÀ];
  - quanto veicolato dal Registro delle Fonti Autentiche e dal Catalogo delle Credenziali Digitali (vedi :ref:`registry:Infrastruttura del Registro`);
@@ -473,22 +473,21 @@ La Fonte Autentica:
   - DEVE seguire la struttura “[Acronimo] - [Nome]” in caso voglia utilizzare un acronimo unitamente al nome per esteso (es. “ANIS - Anagrafe Nazionale dell’istruzione superiore”);
   - PUÒ seguire la struttura “[Acronimo soggetto primario] - [Nome soggetto secondario]” in caso sia utile disaccoppiare l’acronimo dal nome per esteso così da aggiungere un ulteriore livello di dettaglio e favorire la riconoscibilità e il senso di affidabilità del soggetto titolare (es. “MIT - Direzione Generale per la Motorizzazione”).
 
-- PUÒ rendere disponibile il **logo della Fonte Autentica** in due versioni, una versione compatta tramite il parametro ``organization_info.logo_uri`` e una versione estesa tramite il parametro ``organization_info.logo_extended_uri``. In particolare, la Fonte Autentica:
+- PUÒ rendere disponibile il **logo della Fonte Autentica**, ossia il logo dell'ente titolare riferito al valore del parametro ``organization_info.organitazion_name``, in due versioni, una versione compatta tramite il parametro ``organization_info.logo_uri`` e una versione estesa tramite il parametro ``organization_info.logo_extended_uri``. In particolare, la Fonte Autentica:
 
   - DEVE fornire il logo in uno dei seguenti formati: ``image/png``, ``image/svg+xml`` o ``image/webp``;
-  - DEVE fornire il logo sia in versione positiva che negativa, se disponibile;
   - DEVE fornire il logo con una dimensione minima di 30 × 30 pixel e una dimensione massima di 60 x 60 pixel, nella sua versione compatta;
   - DEVE fornire il logo secondo una ratio di 1:1, nella sua versione compatta;
   - DEVE fornire un logo che non ecceda il peso massimo di 80 KB, nella sua versione compatta;
   - DEVE fornire il logo con una dimensione minima di 200 × 30 pixel e una dimensione massima di 650 × 180 pixel, nella sua versione estesa;
   - DEVE fornire un logo che non ecceda il peso massimo di 150 KB, nella sua versione estesa.
 
-- PUÒ rendere disponibile un **logo dell’EAA** tramite il parametro ``data_capabilities.logo_uri``. In particolare, la Fonte Autentica:
+- PUÒ rendere disponibile il **logo dell’origine dei dati dell'EAA**, ossia il logo dell'ente titolare o della banca dati titolare riferito al valore del parametro ``data_capabilities.data_origin`` tramite il parametro ``data_capabilities.logo_uri``. In particolare, la Fonte Autentica:
 
   - DEVE fornire il logo in uno dei seguenti formati: ``image/png``, ``image/svg+xml``, or ``image/webp``;
-  - DEVE fornire il logo sia in versione positiva che negativa, se disponibile;
-  - DEVE fornire il logo con una dimensione minima di 200 × 30 pixel e una dimensione massima di 650 x 180 pixel;
-  - DEVE fornire un logo che non ecceda il peso massimo di 150 KB.
+  - DEVE fornire il logo con una dimensione minima di 30 × 30 pixel e una dimensione massima di 60 x 60 pixel;
+  - DEVE fornire il logo secondo una ratio di 1:1;
+  - DEVE fornire un logo che non ecceda il peso massimo di 80 KB.
 
 - PUÒ definire un **colore dell'EAA** tramite il parametro ``data_capabilities.background_color``. In particolare, la Fonte Autentica:
 
@@ -521,7 +520,7 @@ Il Fornitore di Wallet:
     - Attributi II livello (opzionali)
     - Metadati
 
-  - DEVE includere il **logo della Fonte Autentica** e/o il **logo dell’EAA** specifico se forniti dalla Fonte Autentica per mezzo del :ref:`registry:Registro delle Fonti Autentiche`;
+  - DEVE includere il **logo della Fonte Autentica** e/o il **logo dell’origine dei dati dell'EAA** specifico se forniti dalla Fonte Autentica per mezzo del :ref:`registry:Registro delle Fonti Autentiche`;
 
   - DEVE garantire l’adozione del colore dell’EAA definito dalla Fonte Autentica se indicato all’interno del :ref:`registry:Registro delle Fonti Autentiche` a livello di tonalità colore (H). Il Wallet Provider PUÒ ottimizzare i valori di saturazione (S) e luminosità (B) per adattare il colore specifico ad esigenze legate all’accessibilità e/o alle scelte grafiche di prodotto della propria Soluzione Wallet. Qualora la Fonte Autentica non fornisca specifiche cromatiche, il Wallet Provider è tenuto a definire e adottare proprie scelte grafiche di default.
 
@@ -1509,8 +1508,20 @@ Errori di presentazione degli Attestati Elettronici
     - Attore responsabile
   * - L'Utente non possiede all'interno della propria Istanza del Wallet gli Attributi contenuti in uno o più Attestati Elettronici richiesti per la fruizione di un determinato servizio
     - Fornitore di Wallet
-  * - I servizi del Fornitore di Wallet e/o del Verificatore di Attestati Elettronici non rispondono (e.g. errori tecnici o assenza connessione)
+  * - L'Utente rifiuta la presentazione degli Attributi contenuti in uno o più Attestati Elettronici richiesti per la fruizione di un determinato servizio 
     - Fornitore di Wallet, Verificatore di Attestati Elettronici
+  * - Uno o più Attestati Elettronici che contengono gli Attributi richiesti dal Verificatore di Attestati Elettronici sono scaduti o in stato non valido 
+    - Fornitore di Wallet
+  * - I servizi del Fornitore di Wallet e/o del Verificatore di Attestati Elettronici non rispondono (e.g. errori tecnici, timeout, la chiamata http non va a buon fine, generico invalid request o assenza connessione)
+    - Fornitore di Wallet, Verificatore di Attestati Elettronici
+  * - Il codice QR non è valido (solo cross-device) 
+    - Fornitore di Wallet
+  * - L’Utente non ha l’Istanza del Wallet installata o ce l’ha installata ma non è valida (solo se tra i dati richiesti c’è il PID)  
+    - Fornitore di Wallet
+  * - Il Verificatore di Attestati Elettronici non è registrato nell’Infrastruttura di Trust   
+    - Fornitore di Wallet
+  * - Il Verificatore di Attestati Elettronici restituisce un KO sul request object (request object non conforme, DCQL query non conforme, la firma del request object non è conforme)
+    - Fornitore di Wallet, Verificatore di Attestati Elettronici 
 
 Errori di gestione degli Attestati Elettronici
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
