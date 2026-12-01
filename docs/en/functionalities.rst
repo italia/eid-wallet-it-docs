@@ -476,7 +476,6 @@ The Authentic Source:
 - MAY provide the **Authentic Source’s logo**, meaning the logo of the owning entity referred to the value of the ``organization_info.organization_name`` parameter, in two versions, a compact version via the ``organization_info.logo_uri`` parameter and an extended version via the ``organization_info.logo_extended_uri`` parameter. In particular, the Authentic Source:
 
   - MUST provide the logo only in one of the following formats: ``image/png``, ``image/svg+xml``, or ``image/webp``;
-  - MUST provide the logo in both a positive and a negative version, if available;
   - MUST provide the logo with a minimum size of 30 × 30 pixels and a maximum size of 60 x 60 pixels, in its compact version;
   - MUST provide the logo with an aspect ratio of 1:1, in its compact version;
   - MUST provide the logo which does not exceed the maximum file size of 80 KB, in its compact version;
@@ -486,7 +485,6 @@ The Authentic Source:
 - MAY provide the logo of the **EAA data origin**, meaning the logo of the owning entity or database specified by the value ``data_capabilities.data_origin`` parameter, via the ``data_capabilities.logo_uri`` parameter. In particular, the Authentic Source:
 
   - MUST provide the logo only in one of the following formats: ``image/png``, ``image/svg+xml``, or ``image/webp``;
-  - MUST provide the logo in both a positive and a negative version, if available;
   - MUST provide the logo with a minimum size of 30 × 30 pixels and a maximum size of 60 × 60 pixels;
   - MUST provide the logo with an aspect ratio of 1:1;
   - MUST provide the logo with a maximum file size of 80 KB.
