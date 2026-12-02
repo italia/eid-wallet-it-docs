@@ -29,7 +29,9 @@ python3 -m http.server 8000
 
 ### Personalizzazione dei metodi di autenticazione
 
-Modifica i file `locales/eid-it.json` e `locales/eid-en.json`. Ogni voce in `digital_id` e `alternative_id` definisce nome, logo, testo del pulsante, URL di login e testi di approfondimento.
+Modifica i file `locales/eid-it.json` e `locales/eid-en.json`. Ogni voce in `digital_id` e `alternative_id` definisce nome, testo del pulsante, URL di login e testi di approfondimento. Il campo `logo` è opzionale: se assente il pulsante mostra solo l'etichetta.
+
+I metodi in `digital_id` (IT-Wallet, CIE, SPID, eIDAS) usano i pulsanti con marchio ufficiale. I metodi in `alternative_id` (CNS, IDEM, esempi) usano il pulsante standard di Bootstrap Italia, senza separatore verticale tra logo ed etichetta. Se un eID fornisce un pulsante ufficiale personalizzato, è responsabilità della Relying Party utilizzarlo al posto del pulsante standard.
 
 ### Configurazione degli URL di login (placeholder `CAMBIAMI`)
 
@@ -91,7 +93,7 @@ discovery-page/
 ├── locales/
 │   ├── eid-it.json
 │   └── eid-en.json
-├── img/                            # Loghi specifici (eIDAS, CNS, IDEM, gestori SPID)
+├── img/                            # Loghi specifici (eIDAS, IDEM, gestori SPID)
 ├── cie/
 │   ├── cie_white.svg               # CIE mark for blue triggers
 │   └── cie_blue.svg                # CIE mark for white dropdown items

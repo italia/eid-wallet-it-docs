@@ -277,6 +277,7 @@ function loadEidCards(resource) {
 // ----------------------- Create Eid Cards Row -----------------------
 function createEidCardsRow(resource, id_key, container, options = {}) {
   const cardHeadingLevel = options.cardHeadingLevel ?? 2;
+  const standardButton = id_key === 'alternative_id';
   const listLabel = id_key === 'alternative_id'
     ? (resource?.titles?.login_alternative_method ?? '')
     : (resource?.titles?.login_digital_identity ?? '');
@@ -288,7 +289,7 @@ function createEidCardsRow(resource, id_key, container, options = {}) {
   entries.forEach((eid) => {
     const col = document.createElement('li');
     col.className = 'col-12 col-md-3 mb-3 mb-md-4 eid-card-col';
-    col.appendChild(createEidCardBox(resource, eid, cardHeadingLevel));
+    col.appendChild(createEidCardBox(resource, eid, cardHeadingLevel, { standardButton }));
     row.appendChild(col);
   });
   container.appendChild(row);
@@ -343,7 +344,7 @@ function isEidasEid(eid) {
 }
 
 // ----------------------- Eid Card Box (Bootstrap Italia it-card) -----------------------
-function createEidCardBox(resource, eid, headingLevel = 2) {
+function createEidCardBox(resource, eid, headingLevel = 2, options = {}) {
   // Bootstrap Italia card: https://italia.github.io/bootstrap-italia/docs/componenti/card/
   const card = document.createElement('article');
   card.className = 'it-card shadow';
@@ -365,7 +366,7 @@ function createEidCardBox(resource, eid, headingLevel = 2) {
   bodyRow.className = 'd-flex justify-content-between align-items-center flex-wrap gap-2';
 
   const withLearnMore = !!eid.learn_more_link || !!eid.learn_more_descr;
-  bodyRow.appendChild(createLogoButton(eid, withLearnMore));
+  bodyRow.appendChild(createLogoButton(eid, withLearnMore, options));
   body.appendChild(bodyRow);
 
   if (withLearnMore) {
@@ -575,7 +576,7 @@ function cieDropdownLogoSrc(logo) {
 }
 
 // ----------------------- Logo Button -----------------------
-function createLogoButton(eid, _hasLearnMore = false) {
+function createLogoButton(eid, _hasLearnMore = false, options = {}) {
   const createLogoImg = () => {
     // SVG sprite fragments are not supported on <img>; use <svg>+<use>.
     if (isSvgSpriteLogo(eid.logo)) {
@@ -603,6 +604,19 @@ function createLogoButton(eid, _hasLearnMore = false) {
     span.textContent = eid.logo_text;
     return span;
   };
+
+  // Alternative methods: Bootstrap Italia standard button (optional logo, no separator).
+  // The Relying Party must substitute an official custom button when the eID provides one.
+  if (options.standardButton) {
+    const link = document.createElement('a');
+    link.href = eid.login_url || '#';
+    link.className = 'btn btn-primary d-flex align-items-center eid-card-btn eid-card-btn-standard';
+    if (eid.logo) {
+      link.appendChild(createLogoImg());
+    }
+    link.appendChild(createTextSpan());
+    return link;
+  }
 
   // CIE multiprovider: dropdown when both CIE SAML2 and CIE OIDC are present
   if (eid._cieOptions && eid._cieOptions.length > 0) {

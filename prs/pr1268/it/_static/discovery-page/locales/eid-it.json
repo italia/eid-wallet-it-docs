@@ -78,7 +78,6 @@
     "cns": {
       "name": "CNS",
       "logo_text": "Entra con CNS",
-      "logo": "img/cns.svg",
       "login_url": "CAMBIAMI",
       "learn_more_descr": "La CNS (Carta Nazionale dei Servizi) è lo strumento di identificazione che consente ai cittadini di accedere ai servizi della pubblica amministrazione online. Puoi usarla per accedere ai servizi che supportano l'autenticazione CNS."
     },
