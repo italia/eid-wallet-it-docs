@@ -455,21 +455,28 @@ main {
   line-height: 1.3;
 }
 
-/* EID cards: no rounded corners on buttons */
-#eid-cards-container .btn,
-#eid-alternative-section .btn {
+/* Digital-id branded buttons: no rounded corners (SPID/CIE style) */
+#eid-cards-container .btn {
   border-radius: 0 !important;
 }
 
-/* IT-Wallet button: rounded corners (only exception) */
-#eid-cards-container .eid-card-btn-wallet,
-#eid-alternative-section .eid-card-btn-wallet {
+/* Alternative methods: Bootstrap Italia default button radius */
+#eid-alternative-section .eid-card-btn-standard {
+  border-radius: 0.375rem !important;
+  justify-content: center;
+}
+
+#eid-alternative-section .eid-card-btn-standard .eid-card-logo {
+  margin-right: 0.5rem;
+}
+
+/* IT-Wallet button: rounded corners (only exception among digital-id buttons) */
+#eid-cards-container .eid-card-btn-wallet {
   border-radius: 0.375rem !important;
 }
 
 /* eIDAS: rounded corners; vertical rule dark blue */
-#eid-cards-container .eid-card-btn-eidas,
-#eid-alternative-section .eid-card-btn-eidas {
+#eid-cards-container .eid-card-btn-eidas {
   border-radius: 0.375rem !important;
   background-color: #005EAC !important;
   border-color: #005EAC !important;
@@ -477,16 +484,12 @@ main {
 
 #eid-cards-container .eid-card-btn-eidas:hover,
 #eid-cards-container .eid-card-btn-eidas:focus,
-#eid-cards-container .eid-card-btn-eidas:focus-visible,
-#eid-alternative-section .eid-card-btn-eidas:hover,
-#eid-alternative-section .eid-card-btn-eidas:focus,
-#eid-alternative-section .eid-card-btn-eidas:focus-visible {
+#eid-cards-container .eid-card-btn-eidas:focus-visible {
   background-color: #005EAC !important;
   border-color: #005EAC !important;
 }
 
-#eid-cards-container .eid-card-btn-eidas .eid-card-separator,
-#eid-alternative-section .eid-card-btn-eidas .eid-card-separator {
+#eid-cards-container .eid-card-btn-eidas .eid-card-separator {
   background: #005EAC;
 }
 
