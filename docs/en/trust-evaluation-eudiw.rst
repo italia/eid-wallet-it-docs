@@ -558,11 +558,10 @@ The validation flow depends on the interaction.
     - in the ``euWrprc`` member of ``requestInfo`` in the ISO ``DeviceRequest``, in the Proximity Flow, as defined in Section 5.3 of [`ETSI TS 119 472-2`_] and in [`ISO18013-5`_].
 
    In the Remote Flow, ``verifier_info`` MUST also contain an element whose ``format`` is ``registrar_dataset`` for ETSI transport and transparency.
-   That element's ``data`` object MUST contain the registered identifier, ``srvDescription``, ``registryURI``, ``intendedUseIdentifier``, ``purpose`` and ``policyURI`` fields as specified in the Remote Flow.
+   The data model of that element is defined in :ref:`remote-flow:Request Object`.
    It MUST NOT replace or override the Wallet-Relying Party Registration Certificate as the presentation authorization source ([`EIDAS-ARF`_] RPRC_19a is empty).
 
-   In the Proximity Flow, every ``ItemsRequest`` MUST contain a non-empty ``requestInfo.euWrpRegistrarInfo`` with its non-empty ``identifier`` array, non-empty ``srvDescription`` and ``purpose`` arrays, ``registryURI``, ``intendedUseIdentifier`` and ``policyURI``.
-   Optional ``credential`` data is non-empty when present.
+   In the Proximity Flow, every ``ItemsRequest`` MUST contain a non-empty ``requestInfo.euWrpRegistrarInfo``, as defined in :ref:`proximity-flow:mdoc Request`.
    This Registrar data is for transparency and identity binding.
    It MUST NOT replace the mandatory WRPRC-by-value.
    It MUST NOT trigger a Register lookup.
