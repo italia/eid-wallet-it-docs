@@ -460,14 +460,51 @@ main {
   border-radius: 0 !important;
 }
 
-/* Alternative methods: Bootstrap Italia default button radius */
+/* Alternative methods: Bootstrap Italia standard button (no separator) */
 #eid-alternative-section .eid-card-btn-standard {
   border-radius: 0.375rem !important;
-  justify-content: center;
+  justify-content: center !important;
+}
+
+/* With logo: pin logo left; label is the only in-flow child so it stays centered */
+#eid-alternative-section .eid-card-btn-standard:has(.eid-card-logo) {
+  position: relative !important;
 }
 
 #eid-alternative-section .eid-card-btn-standard .eid-card-logo {
-  margin-right: 0.5rem;
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+#eid-alternative-section .eid-card-btn-standard:has(.eid-card-logo) .eid-card-btn-label {
+  position: static !important;
+  left: auto !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: calc(100% - 3.5rem) !important;
+  min-width: 0;
+  text-align: center !important;
+  pointer-events: auto;
+}
+
+/* Text-only: centered label */
+#eid-alternative-section .eid-card-btn-standard:not(:has(.eid-card-logo)) {
+  position: static !important;
+}
+
+#eid-alternative-section .eid-card-btn-standard:not(:has(.eid-card-logo)) .eid-card-btn-label {
+  position: static !important;
+  left: auto !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: none !important;
+  text-align: center !important;
+  pointer-events: auto;
 }
 
 /* IT-Wallet button: rounded corners (only exception among digital-id buttons) */
