@@ -30,10 +30,10 @@
     "close": "Chiudi"
   },
   "body": {
-    "description": "Si è verificato un errore durante il processo di autenticazione. Non è dipeso dalle tue credenziali, altrimenti avresti ricevuto un messaggio diverso nella pagina di accesso.",
-    "guidance": "Riprova dall'homepage del servizio o attendi qualche minuto. Se il problema persiste per oltre un'ora, contatta l'assistenza attraverso i canali forniti dalla tua organizzazione.",
-    "action": "Torna alla pagina di accesso",
-    "assistance_link": "Rimando all'assistenza specifica",
+    "description": "Autenticazione non riuscita",
+    "guidance": "Si è verificato un errore durante il processo di autenticazione. Riprova oppure contatta l'assistenza se il problema persiste.",
+    "action": "Riprova",
+    "assistance_link": "Contatta l'assistenza",
     "assistance_link_title": "Vai alla pagina di assistenza"
   },
   "footer": {
@@ -63,11 +63,11 @@
     "newsletter_title": "Vai alla pagina: Newsletter",
     "newsletter_form": "Form Newsletter",
     "useful_links_section": "Sezione Link Utili",
-    "legal_notes": "Note legali",
+    "legal_notes": "Note Legali",
     "legal_notes_title": "Note Legali",
-    "privacy": "Privacy policy",
-    "privacy_title": "Privacy policy",
-    "accessibility": "Dichiarazione accessibilità",
+    "privacy": "Privacy Policy",
+    "privacy_title": "Privacy Policy",
+    "accessibility": "Dichiarazione Accessibilità",
     "nav_label": "Link legali",
     "new_window_hint": "si apre in una nuova finestra"
   }

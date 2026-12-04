@@ -82,25 +82,29 @@
               xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 40" height="32" focusable="false">
               <text id="header-logo-text" class="it-header-logo-placeholder__text" x="0" y="28" aria-hidden="true">Il tuo logo</text>
             </svg>
+
+            <span class="navbar-separator" aria-hidden="true"></span>
+
+            <img src="../shared-ui/img/IT-Wallet-Logo-Primary-BlueItalia.svg" alt="IT-Wallet" class="it-wallet-navbar-logo" height="32">
           </div>
         </div>
       </div>
     </header>
     <main id="main-content" class="container my-4 flex-grow-1" aria-labelledby="error-main-title">
       <div class="error-page-body">
-        <h1 id="error-main-title" class="error-page-description" data-i18n="body.description">
-          Si è verificato un errore durante il processo di autenticazione. Non è dipeso dalle tue credenziali.
+        <h1 id="error-main-title" class="error-page-description">
+          Autenticazione non riuscita
         </h1>
         <div class="error-page-icon" aria-hidden="true">
           <img src="../shared-ui/img/error-icon.svg" alt="" width="160" height="133" aria-hidden="true">
         </div>
-        <p class="error-page-guidance" data-i18n="body.guidance">
-          Riprova dall'homepage del servizio o attendi qualche minuto. Se il problema persiste, contatta l'assistenza.
+        <p id="error-guidance" class="error-page-guidance">
+          Si è verificato un errore durante il processo di autenticazione. Riprova oppure contatta l'assistenza se il problema persiste.
         </p>
         <div class="error-page-actions">
-          <a href="/" class="btn btn-primary error-page-cta" data-i18n="body.action">Torna alla pagina di accesso</a>
-          <a href="#" class="error-page-assistance" target="_blank" rel="noopener" data-i18n-newwindow="true">
-            <span data-i18n="body.assistance_link">Rimando all'assistenza specifica</span>
+          <a href="/" id="error-cta" class="btn btn-primary error-page-cta">Riprova</a>
+          <a href="#" id="error-assistance" class="error-page-assistance" target="_blank" rel="noopener" data-i18n-newwindow="true">
+            <span id="error-assistance-label">Contatta l'assistenza</span>
             <svg class="icon icon-sm ms-1" aria-hidden="true" focusable="false"><use href="../shared-ui/svg/sprites.svg#it-external-link"></use></svg>
           </a>
         </div>
@@ -112,8 +116,8 @@
     <footer id="page-footer" role="contentinfo" tabindex="-1">
       <div class="container h-100 d-flex align-items-center">
         <nav id="footer-legal-nav" class="d-flex flex-wrap justify-content-start" aria-label="Link legali" data-i18n-aria-label="footer.nav_label">
-          <a id="error-footer-legal" href="/" class="text-white me-4 mb-2" target="_blank" rel="noopener" data-i18n="footer.legal_notes" data-i18n-newwindow="true">Note legali</a>
-          <a id="error-footer-privacy" href="https://www.example.org/privacy/" class="text-white me-4 mb-2" target="_blank" rel="noopener" data-i18n="footer.privacy" data-i18n-newwindow="true">Privacy policy</a>
+          <a id="error-footer-legal" href="/" class="text-white me-4 mb-2" target="_blank" rel="noopener" data-i18n="footer.legal_notes" data-i18n-newwindow="true">Note Legali</a>
+          <a id="error-footer-privacy" href="https://www.example.org/privacy/" class="text-white me-4 mb-2" target="_blank" rel="noopener" data-i18n="footer.privacy" data-i18n-newwindow="true">Privacy Policy</a>
           <a id="error-footer-accessibility" href="#" class="text-white mb-2" target="_blank" rel="noopener" data-i18n="footer.accessibility" data-i18n-newwindow="true">Dichiarazione Accessibilità</a>
         </nav>
       </div>

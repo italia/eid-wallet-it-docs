@@ -30,10 +30,10 @@
     "close": "Close"
   },
   "body": {
-    "description": "An error occurred during the authentication process. This was not caused by your credentials; otherwise you would have seen a different message on the login page.",
-    "guidance": "Try again from the service provider's website or wait a few minutes. If the problem persists for more than one hour, please contact support using the channels provided by your organization.",
-    "action": "Return to login",
-    "assistance_link": "Link to specific assistance",
+    "description": "Authentication failed",
+    "guidance": "An error occurred during the authentication process. Try again, or contact support if the problem persists.",
+    "action": "Try again",
+    "assistance_link": "Contact support",
     "assistance_link_title": "Go to assistance page"
   },
   "footer": {
@@ -65,8 +65,8 @@
     "useful_links_section": "Useful links section",
     "legal_notes": "Legal notes",
     "legal_notes_title": "Legal notes",
-    "privacy": "Privacy policy",
-    "privacy_title": "Privacy policy",
+    "privacy": "Privacy Policy",
+    "privacy_title": "Privacy Policy",
     "accessibility": "Accessibility statement",
     "nav_label": "Legal links",
     "new_window_hint": "opens in a new window"
