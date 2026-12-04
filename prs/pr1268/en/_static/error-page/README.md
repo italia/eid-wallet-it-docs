@@ -40,6 +40,48 @@ python3 -m http.server 8000
 | `error` | slug (es. `consent-denied`) | Seleziona la voce in `locales/errors.json` |
 | *(assente / sconosciuto)* | — | Usa `default` → `authentication-failed` |
 
+### URL di test (preview PR)
+
+Lingua UI: usare il dropdown ITA/ENG in pagina (`localStorage`). I path `/it/` e `/en/` sono della preview Sphinx e non forzano la lingua della page.
+
+#### Italiano
+
+```
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=consent-denied
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=authentication-failed
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=wallet-rejected
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=wallet-malfunction
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=presentation-invalid
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=presentation-unsupported-format
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=request-expired
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=session-invalid
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=response-malformed
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=response-crypto-failed
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=technical
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=network
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=server-error
+```
+
+#### English
+
+```
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=consent-denied
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=authentication-failed
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=wallet-rejected
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=wallet-malfunction
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=presentation-invalid
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=presentation-unsupported-format
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=request-expired
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=session-invalid
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=response-malformed
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=response-crypto-failed
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=technical
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=network
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=server-error
+```
+
 ### Personalizzazione
 
 | Elemento | Dove |
