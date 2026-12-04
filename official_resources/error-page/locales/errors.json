@@ -1,0 +1,269 @@
+{
+  "default": "authentication-failed",
+  "param": "error",
+  "errors": {
+    "consent-denied": {
+      "code": "access_denied",
+      "pyeudiw": [
+        "error=access_denied",
+        "create_authorize_error_response_user_denies"
+      ],
+      "it": {
+        "title": "Non siamo riusciti a recuperare i dati della tua identità digitale",
+        "guidance": "Ricorda che per accedere con IT-Wallet devi acconsentire alla lettura dei tuoi dati. Se il problema si ripete, contatta l'assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "We were unable to retrieve your digital identity data",
+        "guidance": "Remember that to log in with IT-Wallet you must consent to the reading of your information. If the problem persists, please contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "authentication-failed": {
+      "code": "authentication_failed",
+      "pyeudiw": [
+        "error=authentication_failed",
+        "status_endpoint when session finalized with error_response"
+      ],
+      "it": {
+        "title": "Autenticazione non riuscita",
+        "guidance": "Si è verificato un errore durante il processo di autenticazione. Riprova dall'homepage del servizio oppure contatta l'assistenza se il problema persiste.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "Authentication failed",
+        "guidance": "An error occurred during the authentication process. Try again from the service homepage, or contact support if the problem persists.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "wallet-rejected": {
+      "code": "wallet_rejected",
+      "pyeudiw": [
+        "wallet Authorization Error Response (error other than access_denied)",
+        "authorization_error.html wallet error passthrough"
+      ],
+      "it": {
+        "title": "La richiesta è stata rifiutata dall'app Wallet",
+        "guidance": "L'Istanza del Wallet ha rifiutato la richiesta di autenticazione. Riprova oppure verifica lo stato dell'app e contatta l'assistenza se il problema continua.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "The request was rejected by the Wallet app",
+        "guidance": "The Wallet Instance rejected the authentication request. Try again, or check the app status and contact support if the problem continues.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "wallet-malfunction": {
+      "code": "wallet_malfunction",
+      "pyeudiw": [],
+      "it": {
+        "title": "Problema con l'Istanza del Wallet",
+        "guidance": "L'Istanza del Wallet non risponde correttamente. Chiudi e riapri l'app, verifica di avere l'ultima versione e riprova. Se il problema persiste, contatta l'assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "Wallet Instance issue",
+        "guidance": "The Wallet Instance is not responding correctly. Close and reopen the app, make sure you have the latest version, then try again. If the problem persists, contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "presentation-invalid": {
+      "code": "invalid_request",
+      "pyeudiw": [
+        "ValidationError",
+        "InvalidVPToken",
+        "VPExpired",
+        "VPRevoked",
+        "MissingIssuer",
+        "invalid DCQL response: validation error"
+      ],
+      "it": {
+        "title": "I dati presentati non sono validi",
+        "guidance": "L'attestato o i dati presentati non possono essere accettati (ad esempio scaduti, revocati o incompleti). Verifica i documenti nel Wallet e riprova.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "The presented data is not valid",
+        "guidance": "The credential or data presented cannot be accepted (for example expired, revoked, or incomplete). Check the documents in your Wallet and try again.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "presentation-unsupported-format": {
+      "code": "invalid_request",
+      "pyeudiw": [
+        "MissingHandler",
+        "VPFormatNotSupported",
+        "invalid DCQL response: vp_format not supported"
+      ],
+      "it": {
+        "title": "Formato di presentazione non supportato",
+        "guidance": "Il formato dei dati inviato dal Wallet non è supportato da questo servizio. Aggiorna l'app Wallet e riprova. Se il problema persiste, contatta l'assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "Presentation format not supported",
+        "guidance": "The data format sent by the Wallet is not supported by this service. Update the Wallet app and try again. If the problem persists, contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "request-expired": {
+      "code": "expired",
+      "pyeudiw": [
+        "error=expired",
+        "request error: request expired",
+        "status_endpoint / get_response_endpoint expired session"
+      ],
+      "it": {
+        "title": "La richiesta di autenticazione è scaduta",
+        "guidance": "Il tempo a disposizione per completare l'autenticazione è terminato. Avvia di nuovo l'accesso dal servizio.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "The authentication request has expired",
+        "guidance": "The time available to complete authentication has ended. Start the login again from the service.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "session-invalid": {
+      "code": "invalid_request",
+      "pyeudiw": [
+        "AuthorizeUnmatchedResponse",
+        "FinalizedSessionError",
+        "cannot find the session associated to the state",
+        "session already finalized",
+        "missing or invalid parameter [response_code]",
+        "session not finalized",
+        "previous authn session not found"
+      ],
+      "it": {
+        "title": "Sessione di autenticazione non valida",
+        "guidance": "La sessione non è più disponibile, è già stata usata oppure il collegamento di ritorno non è valido. Riparti dall'accesso al servizio.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "Invalid authentication session",
+        "guidance": "The session is no longer available, has already been used, or the return link is invalid. Start again from the service login.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "response-malformed": {
+      "code": "invalid_request",
+      "pyeudiw": [
+        "AuthRespParsingException",
+        "invalid authorization response: cannot parse the payload"
+      ],
+      "it": {
+        "title": "Risposta di autenticazione non corretta",
+        "guidance": "La risposta ricevuta dal Wallet non è nel formato atteso. Riprova l'accesso. Se il problema si ripete, contatta l'assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "Incorrect authentication response",
+        "guidance": "The response received from the Wallet is not in the expected format. Try logging in again. If the problem repeats, contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "response-crypto-failed": {
+      "code": "invalid_client",
+      "pyeudiw": [
+        "AuthRespValidationException",
+        "invalid authentication method: token might be invalid or expired",
+        "JWE/JWT decrypt or algorithm validation failure"
+      ],
+      "it": {
+        "title": "Errore nella verifica sicura della risposta",
+        "guidance": "Non è stato possibile verificare in modo sicuro la risposta del Wallet. Riprova. Se il problema persiste, contatta l'assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "Secure response verification failed",
+        "guidance": "The Wallet response could not be securely verified. Try again. If the problem persists, contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "technical": {
+      "code": "invalid_request",
+      "pyeudiw": [
+        "BadRequestError",
+        "InvalidRequestException",
+        "JWSSigningError",
+        "generic invalid_request without a more specific slug"
+      ],
+      "it": {
+        "title": "Si è verificato un errore tecnico",
+        "guidance": "Un problema tecnico ha interrotto l'autenticazione. Attendi qualche minuto e riprova. Se il problema persiste, contatta l'assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "A technical error occurred",
+        "guidance": "A technical issue interrupted authentication. Wait a few minutes and try again. If the problem persists, contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "network": {
+      "code": "network_error",
+      "pyeudiw": [
+        "HTTPError",
+        "EmptyHTTPError",
+        "TrustChainHttpError",
+        "connectivity failures surfaced to the RP touchpoint"
+      ],
+      "it": {
+        "title": "Problema di connessione",
+        "guidance": "Non è stato possibile completare l'autenticazione per un problema di rete. Controlla la connessione e riprova.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "Connection problem",
+        "guidance": "Authentication could not be completed due to a network issue. Check your connection and try again.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "server-error": {
+      "code": "server_error",
+      "pyeudiw": [
+        "error=server_error",
+        "InvalidInternalStateError",
+        "StorageWriteError",
+        "InternalServerError",
+        "_handle_500"
+      ],
+      "it": {
+        "title": "Errore del servizio",
+        "guidance": "Il servizio non è riuscito a completare l'autenticazione per un problema interno. Riprova tra qualche minuto. Se il problema persiste oltre un'ora, contatta l'assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "Service error",
+        "guidance": "The service could not complete authentication due to an internal issue. Try again in a few minutes. If the problem persists for more than one hour, contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    }
+  }
+}
