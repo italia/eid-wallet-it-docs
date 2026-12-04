@@ -1,7 +1,75 @@
 /* global initHeaderLangDropdown, getPreferredLang */
 /**
- * i18n for error_page.html: load locale and apply to data-i18n / data-i18n-title elements.
+ * i18n for error_page.html:
+ * - chrome UI from locales/error-{{lng}}.json via i18next
+ * - error body copy from locales/errors.json selected by ?error=<slug>
  */
+
+var ERROR_CATALOG = null;
+var ERROR_SLUG = null;
+var DEFAULT_ERROR_SLUG = 'authentication-failed';
+
+function getBasePath() {
+  var path = window.location.pathname;
+  var lastSlash = path.lastIndexOf('/');
+  return lastSlash >= 0 ? path.substring(0, lastSlash + 1) : '/';
+}
+
+function getErrorSlugFromUrl() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var slug = (params.get('error') || '').trim();
+    return slug || null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function resolveErrorEntry(catalog, slug) {
+  if (!catalog || !catalog.errors) return null;
+  var fallback = catalog.default || DEFAULT_ERROR_SLUG;
+  var key = slug && catalog.errors[slug] ? slug : fallback;
+  if (!catalog.errors[key]) {
+    key = Object.keys(catalog.errors)[0] || null;
+  }
+  if (!key) return null;
+  return { slug: key, entry: catalog.errors[key] };
+}
+
+function getLocalizedErrorCopy(entry, lang) {
+  if (!entry) return null;
+  var normalized = lang === 'en' ? 'en' : 'it';
+  return entry[normalized] || entry.it || entry.en || null;
+}
+
+function applyErrorCatalogCopy() {
+  var resolved = resolveErrorEntry(ERROR_CATALOG, ERROR_SLUG);
+  if (!resolved) return;
+
+  ERROR_SLUG = resolved.slug;
+  var lang = (typeof i18next !== 'undefined' && i18next.language === 'en') ? 'en' : 'it';
+  var copy = getLocalizedErrorCopy(resolved.entry, lang);
+  if (!copy) return;
+
+  var titleEl = document.getElementById('error-main-title');
+  if (titleEl) titleEl.textContent = copy.title || '';
+
+  var guidanceEl = document.getElementById('error-guidance');
+  if (guidanceEl) guidanceEl.textContent = copy.guidance || '';
+
+  var ctaEl = document.getElementById('error-cta');
+  if (ctaEl) ctaEl.textContent = copy.action || '';
+
+  var assistanceLabel = document.getElementById('error-assistance-label');
+  if (assistanceLabel) assistanceLabel.textContent = copy.assistance || '';
+
+  // Keep document meta aligned with the selected error title when possible.
+  if (copy.title) {
+    var pageTitle = document.getElementById('error-page-title');
+    if (pageTitle) pageTitle.textContent = copy.title;
+    document.title = copy.title;
+  }
+}
 
 function fitHeaderLogoToText() {
   var svg = document.getElementById('header-logo');
@@ -54,11 +122,14 @@ function applyErrorTranslations() {
     if (key) el.setAttribute('aria-label', i18next.t(key));
   });
 
+  // Apply selected error body copy after chrome translations.
+  applyErrorCatalogCopy();
+
   // data-i18n-newwindow: build an accessible name that announces the link opens
   // in a new window/tab ("<visible text> (<hint>)"), mirroring disco/it-wallet.
   var newWindowHint = i18next.t('footer.new_window_hint');
   document.querySelectorAll('[data-i18n-newwindow]').forEach(function (el) {
-    var textEl = el.matches('[data-i18n]') ? el : el.querySelector('[data-i18n]');
+    var textEl = el.matches('[data-i18n]') ? el : el.querySelector('[data-i18n], #error-assistance-label');
     var text = (textEl ? textEl.textContent : el.textContent) || '';
     text = text.trim();
     el.setAttribute('aria-label', newWindowHint ? text + ' (' + newWindowHint + ')' : text);
@@ -75,20 +146,42 @@ function initErrorI18n() {
   }
 }
 
-if (typeof i18next !== 'undefined' && typeof i18nextHttpBackend !== 'undefined') {
-  var basePath = (function () {
-    var path = window.location.pathname;
-    var lastSlash = path.lastIndexOf('/');
-    return lastSlash >= 0 ? path.substring(0, lastSlash + 1) : '/';
-  })();
-  i18next
-    .use(i18nextHttpBackend)
-    .init({
-      lng: (typeof getPreferredLang === 'function' ? getPreferredLang() : (localStorage.getItem('lang') || document.documentElement.lang || 'it')),
-      fallbackLng: 'it',
-      backend: {
-        loadPath: basePath + 'locales/error-{{lng}}.json'
+function loadErrorCatalog(basePath) {
+  return fetch(basePath + 'locales/errors.json', { cache: 'no-cache' })
+    .then(function (resp) {
+      if (!resp.ok) {
+        throw new Error('HTTP ' + resp.status);
       }
+      return resp.json();
+    })
+    .then(function (catalog) {
+      ERROR_CATALOG = catalog;
+      if (catalog && catalog.default) {
+        DEFAULT_ERROR_SLUG = catalog.default;
+      }
+      ERROR_SLUG = getErrorSlugFromUrl();
+      return catalog;
+    });
+}
+
+if (typeof i18next !== 'undefined' && typeof i18nextHttpBackend !== 'undefined') {
+  var basePath = getBasePath();
+  loadErrorCatalog(basePath)
+    .catch(function (err) {
+      console.error('Error loading error catalog:', err);
+      ERROR_CATALOG = null;
+      ERROR_SLUG = getErrorSlugFromUrl();
+    })
+    .then(function () {
+      return i18next
+        .use(i18nextHttpBackend)
+        .init({
+          lng: (typeof getPreferredLang === 'function' ? getPreferredLang() : (localStorage.getItem('lang') || document.documentElement.lang || 'it')),
+          fallbackLng: 'it',
+          backend: {
+            loadPath: basePath + 'locales/error-{{lng}}.json'
+          }
+        });
     })
     .then(initErrorI18n)
     .catch(function (err) {
