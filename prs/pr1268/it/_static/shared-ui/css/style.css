@@ -985,12 +985,18 @@ html.it-wallet-html {
   display: inline-flex;
   align-items: center;
   font-size: 0.875rem;
-  color: #5c6f82;
-  text-decoration: none;
+  color: #0066cc;
+  text-decoration: underline;
 }
 
-.error-page-assistance:hover {
-  color: #004C99;
+.error-page-assistance .icon {
+  color: #0066cc;
+  fill: currentColor;
+}
+
+.error-page-assistance:hover,
+.error-page-assistance:hover .icon {
+  color: #004d99;
 }
 
 footer {
