@@ -938,11 +938,14 @@ html.it-wallet-html {
   margin: 0 auto;
 }
 
+/* Match QR page .it-wallet-title-heading (size/weight/color) */
 .error-page-description {
-  color: #003366;
+  color: #17324d;
+  font-family: var(--font-sans, "Titillium Web", HelveticaNeue, "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif);
   font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.4;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: var(--font-tracking-normal, 0);
   margin-bottom: 1.5rem;
   -webkit-line-clamp: 3;
   line-clamp: 3;
@@ -2030,7 +2033,8 @@ html.it-wallet-html body.it-wallet-body {
     max-width: 100%;
   }
 
-  .it-wallet-title-heading {
+  .it-wallet-title-heading,
+  .error-page-description {
     font-family: var(--font-sans, "Titillium Web", HelveticaNeue, "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif);
     font-weight: 700 !important;
     font-size: 28px !important;
