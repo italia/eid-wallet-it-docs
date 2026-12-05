@@ -558,11 +558,10 @@ Il flusso di validazione dipende dall'interazione.
     - nel membro ``euWrprc`` di ``requestInfo`` nell'ISO ``DeviceRequest``, nel Proximity Flow, come definito nella Sezione 5.3 di [`ETSI TS 119 472-2`_] e in [`ISO18013-5`_].
 
    Nel Remote Flow, ``verifier_info`` DEVE contenere anche un elemento ``registrar_dataset`` per il trasporto e la trasparenza ETSI.
-   Il dataset DEVE contenere l'identificatore registrato e i campi ``srvDescription``, ``registryURI``, ``intendedUseIdentifier``, ``purpose`` e ``policyURI``, come specificato nel Remote Flow.
+   Il modello dati di tale elemento è definito in :ref:`remote-flow:Request Object`.
    Il dataset NON DEVE sostituire né prevalere sul Wallet-Relying Party Registration Certificate come fonte di autorizzazione della presentazione ([`EIDAS-ARF`_] RPRC_19a è vuoto).
 
-   Nel Proximity Flow, ogni ``ItemsRequest`` DEVE contenere un ``requestInfo.euWrpRegistrarInfo`` non vuoto, con l'array ``identifier`` non vuoto, gli array ``srvDescription`` e ``purpose`` non vuoti, ``registryURI``, ``intendedUseIdentifier`` e ``policyURI``.
-   I dati ``credential`` opzionali sono non vuoti quando presenti.
+   Nel Proximity Flow, ogni ``ItemsRequest`` DEVE contenere un ``requestInfo.euWrpRegistrarInfo`` non vuoto, come definito in :ref:`proximity-flow:Richiesta mdoc`.
    Questi dati del Registrar servono alla trasparenza e al binding di identità.
    Tali dati NON DEVONO sostituire il WRPRC obbligatorio fornito per valore.
    Tali dati NON DEVONO innescare una consultazione del Register.
