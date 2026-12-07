@@ -401,6 +401,9 @@ I parametri URL contenuti nella Authorization Request della Relying Party sono d
 
 .. _endpoint-mix-up-protection:
 
+Protezione da Endpoint Mix-Up
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 .. warning::
 
   Per motivi di sicurezza e per prevenire attacchi di tipo endpoint mix-up, il valore contenuto nel parametro ``request_uri`` DEVE essere attestato da una terza parte fidata.

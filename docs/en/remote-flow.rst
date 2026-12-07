@@ -401,6 +401,9 @@ The URL parameters contained in the Relying Party Authorization Request are desc
 
 .. _endpoint-mix-up-protection:
 
+Endpoint Mix-Up Protection
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 .. warning::
 
   For security reasons and to prevent endpoint mix-up attacks, the value contained in the ``request_uri`` parameter MUST be attested by a trusted third party.
