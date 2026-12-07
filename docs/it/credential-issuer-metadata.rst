@@ -137,8 +137,8 @@ I Metadata *openid_credential_issuer* contiene i seguenti *claims*.
                 - **locale**: OBBLIGATORIO. Stringa che identifica la localizzazione con un tag linguistico come definito in *BCP47* :rfc:`5646`. DEVE esserci un solo oggetto per ogni identificativo di localizzazione.
 
         - **schema_id**: OBBLIGATORIO. L'``id`` dello ``SchemaMeta`` nel :ref:`registry:Catalogo delle Attestazioni`.
-        - **authentic_sources**: È OBBLIGATORIO solo se ``parent_credentials`` è assente. Oggetto contenente il parametro ``entity_id`` e ``dataset_id``, valorizzato con i rispettivi dentificativi come censiti all'interno del :ref:`registry:Authentic Source Registry`.
-        - **parent_credentials**: È OBBLIGATORIO solo se ``authentic_sources`` è assente. Array degli identificativi di ``credential_type`` come indicato all'interno del :ref:`registry:Catalogo degli Attestati Elettronici`.
+        - **authentic_sources**: OBBLIGATORIO solo se ``parent_credentials`` è assente. Array di oggetti, ciascuno contenente i parametri ``entity_id`` e ``dataset_id`` valorizzati con i rispettivi identificativi come censiti all'interno del :ref:`registry:Authentic Source Registry`.
+        - **parent_credentials**: OBBLIGATORIO solo se ``authentic_sources`` è assente. Array degli identificativi di ``credential_type`` come indicato all'interno del :ref:`registry:Catalogo degli Attestati Elettronici`.
   * - **issuer_info**
     - OBBLIGATORIO per i Fornitori di PID e i Fornitori di Attestati Elettronici nel Trust Framework EUDIW. Array di primo livello di oggetti che convoglia la registrazione del Wallet-Relying Party del Servizio applicabile, come definito nella Sezione 4.2.3 di [`ETSI TS 119 472-3`_]. Ciascun elemento DEVE contenere:
 

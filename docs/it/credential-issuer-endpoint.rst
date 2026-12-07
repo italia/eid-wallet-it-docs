@@ -35,7 +35,7 @@ Il Credential Issuer DEVE rispondere con il Status Code HTTP 200 e restituire i 
 
 Sul percorso EUDIW la Wallet Unit ottiene i Metadata del Credential Issuer come tale JSON Web Token firmato. Il media type è *application/jwt*. Il documento JSON non firmato resta disponibile allo stesso endpoint. Il documento JSON non firmato non è l'artefatto autenticato in :ref:`trust-evaluation:Metadata Validation`.
 
-Sul filo il documento EUDIW è un solo JSON Web Token firmato. Di seguito è riportato un esempio non normativo del suo header protetto e del suo payload per un Fornitore di Attestati Elettronici. La catena ``x5c`` inizia con l'access certificate. Il trust anchor è assente. Il valore ``registration_cert`` rimanda all'esempio di WRPRC di una Relying Party in :ref:`infrastructure-trust:Wallet-Relying Party Registration Certificate (WRPRC) Profile`.
+Il documento EUDIW è trasmesso come un solo JSON Web Token firmato. Di seguito è riportato un esempio non normativo del suo header protetto e del suo payload per un Fornitore di Attestati Elettronici. La catena ``x5c`` inizia con l'access certificate. Il trust anchor è assente. Il valore ``registration_cert`` segue il profilo definito in :ref:`infrastructure-trust:Wallet-Relying Party Registration Certificate (WRPRC) Profile`.
 
 .. literalinclude:: ../../examples/credential-issuer-metadata-header.json
    :language: json

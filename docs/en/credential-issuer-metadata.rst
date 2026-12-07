@@ -142,7 +142,7 @@ The *openid_credential_issuer* metadata contains the following claims.
 
         - **schema_id**: REQUIRED. The ``id`` of the ``SchemaMeta`` in the :ref:`registry:Catalogue of Attestations`.
         - **authentic_sources**: REQUIRED only if ``parent_credentials`` is absent. Array of objects, each containing ``entity_id`` and ``dataset_id`` parameters valued with the respective identifiers as registered in the :ref:`registry:Authentic Source Registry`.
-        - **parent_credentials**: It is REQUIRED only if ``authentic_sources`` is absent. Array containing ``credential_type`` identifiers as indicated in the :ref:`registry:Digital Credentials Catalog`.
+        - **parent_credentials**: REQUIRED only if ``authentic_sources`` is absent. Array containing ``credential_type`` identifiers as indicated in the :ref:`registry:Digital Credentials Catalog`.
   * - **issuer_info**
     - REQUIRED for PID Providers and Attestation Providers in the EUDIW Trust Framework. Top-level array of objects conveying the Wallet-Relying Party registration of the applicable Service, as defined in Section 4.2.3 of [`ETSI TS 119 472-3`_]. Each element MUST contain:
 
