@@ -439,7 +439,7 @@ Below is a non-normative example of a successful response containing a batch of 
 
 
 .. note::
-   For batch-issued Digital Credentials, a single ``notification_id`` covers the entire batch-issued Credentials. The notification response (``credential_accepted``) applies to all Credentials, any partial failure is treated as a batch failure.
+   For batch-issued Digital Credentials, a single ``notification_id`` covers the entire batch-issued Credentials. The notification response (``credential_accepted``) applies to all Credentials of the batch, any partial failure is treated as a batch failure.
 
 
 Refresh Token Flow
