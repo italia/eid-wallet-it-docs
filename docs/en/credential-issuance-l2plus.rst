@@ -619,7 +619,7 @@ MRTD PoP Response Errors
    :widths: 30 70
    :header-rows: 1
 
-   * - **Error Code**
+   * - **Error**
      - **Description**
    * - **invalid_client**
      - Wallet Instance authentication failed.
@@ -638,7 +638,7 @@ MRTD PoP Validation Response Errors
    :widths: 30 70
    :header-rows: 1
 
-   * - **Error Code**
+   * - **Error**
      - **Description**
    * - **invalid_client**
      - Wallet Instance authentication failed.
@@ -652,6 +652,21 @@ MRTD PoP Validation Response Errors
      - The matching between the identity obtained during primary authentication (eID LoA3) and the one obtained from the PoP of the Electronic Document failed.
    * - **temporarily_unavailable**
      - Document validation service or CIE Registry service is temporarily unavailable.
+
+For an ``invalid_request`` error, if the MRTD PoP validation nonce (``mrtd_pop_nonce``) has expired, the response MUST include ``error_code`` set to ``expired_request``.
+
+The following is a non-normative example of the response for an expired nonce:
+
+.. code-block:: http
+
+    HTTP/1.1 400 Bad Request
+    Content-Type: application/json
+
+    {
+      "error": "invalid_request",
+      "error_code": "expired_request",
+      "error_description": "MRTD Validation nonce is expired"
+    }
 
 HTTP Status Code Mapping
 ^^^^^^^^^^^^^^^^^^^^^^^^^
