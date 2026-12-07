@@ -29,11 +29,11 @@ AccessCertificate cert = {
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: "1.2.840.113549.1.1.1",                      // rsaEncryption
-        params: NULL
+        oid: "1.2.840.10045.2.1",       // id-ecPublicKey
+        params: "1.2.840.10045.3.1.7"   // secp256r1 / P-256
       },
 
-      subjectPublicKey: "BASE64(SPKI_PUBLIC_KEY_BYTES)"
+      subjectPublicKey: "EC_PUBLIC_POINT_BYTES"
     },
 
     extensions: [
