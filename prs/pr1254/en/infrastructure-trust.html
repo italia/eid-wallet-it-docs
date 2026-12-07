@@ -2252,11 +2252,11 @@ The WRPAC profile does not include a Signed Certificate Timestamp, the Provider 
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: &quot;1.2.840.113549.1.1.1&quot;,                      // rsaEncryption
-        params: NULL
+        oid: &quot;1.2.840.10045.2.1&quot;,       // id-ecPublicKey
+        params: &quot;1.2.840.10045.3.1.7&quot;   // secp256r1 / P-256
       },
 
-      subjectPublicKey: &quot;BASE64(SPKI_PUBLIC_KEY_BYTES)&quot;
+      subjectPublicKey: &quot;EC_PUBLIC_POINT_BYTES&quot;
     },
 
     extensions: [
@@ -5203,7 +5203,7 @@ For a CWT SLT, it MUST be carried in the <code class="docutils literal notransla
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 29/10/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 07/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

@@ -962,8 +962,8 @@ La risorsa specificata da <code class="docutils literal notranslate"><span class
 </tr>
 <tr class="row-even"><td><p>WP_056a</p></td>
 <td><p>Issuance, Sicurezza</p></td>
-<td><p>Recuperare nonce per la dimostrazione di possesso chiave per Issuance di Attestato Elettronico</p></td>
-<td><p>Istanza del Wallet invia una richiesta POST al Nonce Endpoint del Credential Issuer e ottiene un nuovo nonce, che viene poi utilizzato per generare una PoP del materiale crittografico che verrà associato all'Attestato Elettronico rilasciata.</p></td>
+<td><p>Recuperare nonce per la dimostrazione di possesso chiave per Issuance di Attestato Elettronico e richiesta di emissione della Key Attestation</p></td>
+<td><p>L'Istanza del Wallet invia una richiesta POST al Nonce Endpoint del Credential Issuer e ottiene un nuovo nonce, che viene poi utilizzato per generare la prova di possesso (PoP) del materiale crittografico associato alla Credenziale Digitale emessa. Il Wallet Provider riceve questo valore dall'Istanza del Wallet nella richiesta di Key Attestation e include lo stesso valore nel claim <code class="docutils literal notranslate"><span class="pre">nonce</span></code> del JWT di Key Attestation firmato.</p></td>
 </tr>
 <tr class="row-odd"><td><p>WP_056b</p></td>
 <td><p>Issuance, Sicurezza</p></td>
@@ -993,7 +993,7 @@ La risorsa specificata da <code class="docutils literal notranslate"><span class
 <tr class="row-even"><td><p>WP_058b</p></td>
 <td><p>Issuance, Interoperabilità</p></td>
 <td><p>Batch Issuance: PoP delle chiavi Attestati Elettronici batch</p></td>
-<td><p>In caso di Batch Issuance, Istanza del Wallet genera N prove di possesso (PoP) di chiave utilizzando il <code class="docutils literal notranslate"><span class="pre">c_nonce</span></code> fornito, una per ogni Attestato Elettronico nel batch, dove N uguale al valore <code class="docutils literal notranslate"><span class="pre">batch_size</span></code>.</p></td>
+<td><p>In caso di Batch Issuance, l'Istanza del Wallet genera N prove di possesso delle chiavi, una per ciascuna Credenziale Digitale nel batch, dove N è uguale al valore <code class="docutils literal notranslate"><span class="pre">batch_size</span></code>. Per ciascuna prova, il claim <code class="docutils literal notranslate"><span class="pre">nonce</span></code> nel JWT di prova di possesso della chiave e il claim <code class="docutils literal notranslate"><span class="pre">nonce</span></code> nel JWT di Key Attestation, incluso nel parametro <code class="docutils literal notranslate"><span class="pre">key_attestation</span></code> dell'header JOSE della prova, DEVONO entrambi corrispondere allo stesso valore <code class="docutils literal notranslate"><span class="pre">c_nonce</span></code> fornito dal Credential Issuer per il batch.</p></td>
 </tr>
 <tr class="row-odd"><td><p>WP_059</p></td>
 <td><p>Issuance, Interoperabilità</p></td>
@@ -2155,7 +2155,7 @@ coprendo sia le fasi di presentazione <strong>Flusso Remoto</strong> che <strong
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 29/10/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 07/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

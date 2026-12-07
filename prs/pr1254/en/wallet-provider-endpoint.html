@@ -931,7 +931,7 @@ When retrieving all Wallet Instances, the response MUST return an array containi
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">iss</span></code> claim is not needed anymore in the WIA body as Wallet Provider identity is now inferred from the signing certificate in the <code class="docutils literal notranslate"><span class="pre">x5c</span></code> JOSE header parameter.</p>
+<p>In accordance with Technical Specification 3 and in derogation from [<a class="reference external" href="https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0-final.html">OPENID4VC-HAIP</a>], the iss claim is no longer required in the WIA payload. The Wallet Provider identity is inferred from the signing certificate in the <code class="docutils literal notranslate"><span class="pre">x5c</span></code> JOSE header parameter.</p>
 </div>
 </section>
 </section>
@@ -1011,31 +1011,35 @@ When retrieving all Wallet Instances, the response MUST return an array containi
 <td><p>The <code class="docutils literal notranslate"><span class="pre">nonce</span></code> obtained from the Nonce Endpoint.</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>keys_to_attest</strong></p></td>
+<tr class="row-even"><td><p><strong>c_nonce</strong></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">c_nonce</span></code> obtained from the Credential Issuer.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>keys_to_attest</strong></p></td>
 <td><p>JSON array of JWT strings. Each JWT is a Key Attestation element as defined in <a class="reference internal" href="#key-attestation-element"><span class="std std-ref">Key Attestation Element</span></a>. Inclusion of Key Attestation APIs (OEM) material is subject to <a class="reference internal" href="wallet-solution-requirements.html#use-of-key-attestation-apis-oem"><span class="std std-ref">Use of Key Attestation APIs (OEM)</span></a>.</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>hardware_signature</strong></p></td>
+<tr class="row-even"><td><p><strong>hardware_signature</strong></p></td>
 <td><p>The signature of <code class="docutils literal notranslate"><span class="pre">client_data_hash</span></code> obtained using the Cryptographic Hardware Key, encoded in the <code class="docutils literal notranslate"><span class="pre">base64url</span></code> format.</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>hardware_key_tag</strong></p></td>
+<tr class="row-odd"><td><p><strong>hardware_key_tag</strong></p></td>
 <td><p>The value of the Cryptographic Hardware Key Tag.</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>cnf</strong></p></td>
+<tr class="row-even"><td><p><strong>cnf</strong></p></td>
 <td><p>JSON object containing the public part of the first asymmetric key pair (first element of <code class="docutils literal notranslate"><span class="pre">keys_to_attest</span></code>) owned by the Wallet Instance.</p></td>
 <td><p><span class="target" id="index-28"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7800.html"><strong>RFC 7800</strong></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>platform</strong></p></td>
+<tr class="row-odd"><td><p><strong>platform</strong></p></td>
 <td><p>String containing the value of the device operating system.</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>wallet_solution_id</strong></p></td>
+<tr class="row-even"><td><p><strong>wallet_solution_id</strong></p></td>
 <td><p>String containing the identifier of the Wallet Solution.</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>wallet_solution_version</strong></p></td>
+<tr class="row-odd"><td><p><strong>wallet_solution_version</strong></p></td>
 <td><p>String containing the version of the Wallet Solution.</p></td>
 <td></td>
 </tr>
@@ -1329,7 +1333,11 @@ When retrieving all Wallet Instances, the response MUST return an array containi
 </td>
 <td><p><a class="reference external" href="https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts3-wallet-unit-attestation.md#231-general_info">EUDI-TS 3</a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>certification</strong></p></td>
+<tr class="row-even"><td><p><strong>nonce</strong></p></td>
+<td><p>OPTIONAL. String that represents a nonce provided by the Issuer (<code class="docutils literal notranslate"><span class="pre">c_nonce</span></code>) to prove that a key attestation was freshly generated.</p></td>
+<td><p><a class="reference external" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html">OpenID4VCI</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>certification</strong></p></td>
 <td><p>OPTIONAL. A String that contains a URL that links to the certification of the key storage component.</p></td>
 <td><p><a class="reference external" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html">OpenID4VCI</a>.</p></td>
 </tr>
@@ -1596,7 +1604,7 @@ Calls to the e-Service PDND Wallet Provider Catalogue, including Notify User Dea
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 29/10/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 07/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

@@ -961,8 +961,8 @@ The <code class="docutils literal notranslate"><span class="pre">signed_jwks_uri
 </tr>
 <tr class="row-even"><td><p>WP_056a</p></td>
 <td><p>Issuance, Security</p></td>
-<td><p>Fetch nonce for the Digital Credential key proof</p></td>
-<td><p>Wallet Instance sends a POST request to the Credential Issuer’s Nonce Endpoint and obtains a fresh nonce, which is then used to generate the PoP of the key material bound to the issued Digital Credential.</p></td>
+<td><p>Fetch nonce for the Digital Credential key proof and Key Attestation Issuance Request</p></td>
+<td><p>Wallet Instance sends a POST request to the Credential Issuer’s Nonce Endpoint and obtains a fresh nonce, which is then used to generate the PoP of the key material bound to the issued Digital Credential. The Wallet Provider receives this value from the Wallet Instance in the Key Attestation request and includes the same value in the nonce claim of the signed Key Attestation JWT.</p></td>
 </tr>
 <tr class="row-odd"><td><p>WP_056b</p></td>
 <td><p>Issuance, Security</p></td>
@@ -992,7 +992,7 @@ The <code class="docutils literal notranslate"><span class="pre">signed_jwks_uri
 <tr class="row-even"><td><p>WP_058b</p></td>
 <td><p>Issuance, Interoperability</p></td>
 <td><p>Batch Issuance: PoP of batch Credential keys</p></td>
-<td><p>In case of Batch Issuance, Wallet Instance generates N key proofs using the provided <code class="docutils literal notranslate"><span class="pre">c_nonce</span></code>, one for each Digital Credential in the batch, where N equals the <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> value.</p></td>
+<td><p>In case of Batch Issuance, Wallet Instance generates N key proofs, one for each Digital Credential in the batch, where N equals the <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> value. For each proof, the <code class="docutils literal notranslate"><span class="pre">nonce</span></code> claim in the key proof JWT and the <code class="docutils literal notranslate"><span class="pre">nonce</span></code> claim in the Key Attestation JWT carried in its <code class="docutils literal notranslate"><span class="pre">key_attestation</span></code> JOSE header both equal the same <code class="docutils literal notranslate"><span class="pre">c_nonce</span></code> provided by the Credential Issuer for the batch.</p></td>
 </tr>
 <tr class="row-odd"><td><p>WP_059</p></td>
 <td><p>Issuance, Interoperability</p></td>
@@ -2154,7 +2154,7 @@ covering both the <strong>Remote Flow</strong> and the <strong>Proximity Flow</s
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 29/10/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 07/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

@@ -1101,10 +1101,9 @@ The result MAY be overridden by the User under the conditions detailed in <a cla
 </ul>
 </div></blockquote>
 <p>In the Remote Flow, <code class="docutils literal notranslate"><span class="pre">verifier_info</span></code> MUST also contain an element whose <code class="docutils literal notranslate"><span class="pre">format</span></code> is <code class="docutils literal notranslate"><span class="pre">registrar_dataset</span></code> for ETSI transport and transparency.
-That element's <code class="docutils literal notranslate"><span class="pre">data</span></code> object MUST contain the registered identifier, <code class="docutils literal notranslate"><span class="pre">srvDescription</span></code>, <code class="docutils literal notranslate"><span class="pre">registryURI</span></code>, <code class="docutils literal notranslate"><span class="pre">intendedUseIdentifier</span></code>, <code class="docutils literal notranslate"><span class="pre">purpose</span></code> and <code class="docutils literal notranslate"><span class="pre">policyURI</span></code> fields as specified in the Remote Flow.
+The data model of that element is defined in <a class="reference internal" href="remote-flow.html#request-object"><span class="std std-ref">Request Object</span></a>.
 It MUST NOT replace or override the Wallet-Relying Party Registration Certificate as the presentation authorization source ([<a class="reference external" href="https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/blob/v3.0.0/docs/annexes/annex-2/annex-2.02-high-level-requirements-by-topic.md">EIDAS-ARF</a>] RPRC_19a is empty).</p>
-<p>In the Proximity Flow, every <code class="docutils literal notranslate"><span class="pre">ItemsRequest</span></code> MUST contain a non-empty <code class="docutils literal notranslate"><span class="pre">requestInfo.euWrpRegistrarInfo</span></code> with its non-empty <code class="docutils literal notranslate"><span class="pre">identifier</span></code> array, non-empty <code class="docutils literal notranslate"><span class="pre">srvDescription</span></code> and <code class="docutils literal notranslate"><span class="pre">purpose</span></code> arrays, <code class="docutils literal notranslate"><span class="pre">registryURI</span></code>, <code class="docutils literal notranslate"><span class="pre">intendedUseIdentifier</span></code> and <code class="docutils literal notranslate"><span class="pre">policyURI</span></code>.
-Optional <code class="docutils literal notranslate"><span class="pre">credential</span></code> data is non-empty when present.
+<p>In the Proximity Flow, every <code class="docutils literal notranslate"><span class="pre">ItemsRequest</span></code> MUST contain a non-empty <code class="docutils literal notranslate"><span class="pre">requestInfo.euWrpRegistrarInfo</span></code>, as defined in <a class="reference internal" href="proximity-flow.html#mdoc-request"><span class="std std-ref">mdoc Request</span></a>.
 This Registrar data is for transparency and identity binding.
 It MUST NOT replace the mandatory WRPRC-by-value.
 It MUST NOT trigger a Register lookup.</p>
@@ -2351,7 +2350,7 @@ User-relevant information about overridable outcomes MUST be presented as adviso
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 29/10/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 07/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>
