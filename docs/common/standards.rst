@@ -132,13 +132,15 @@ Digital Credential Presentation
     * - `OpenID4VP`_
       - Terbu, O., Lodderstedt, T., Yasuda, K., Fett, D., Heenan, J., "OpenID for Verifiable Presentations 1.0", July 2025.
     * - `W3C Digital Credentials`_
-      - Caceres, M., Cappalli, T., Yosef, M. A., "Digital Credentials", W3C Working Draft, November 2026.
+      - Caceres, M., Cappalli, T., Yosef, M. A., "Digital Credentials", W3C Working Draft, 03 December 2026.
     * - `OAuthCrossDeviceSec`_
       - Kasselman, P., Fett, D., Skokan, F., "Cross-Device Flows: Security Best Current Practice", July 2024, Draft 8.
     * - `OPENID4VC-HAIP`_
       - K. Yasuda, Lodderstedt, T., Bormann, C., Heenan, J., "OpenID4VC High Assurance Interoperability Profile 1.0", December 2025, Final Specification.
     * - `ISO18013-5`_
       - ISO/IEC 18013-5 2020. Information technology — Personal identification — ISO-compliant driving license — Part 5: Mobile driving license (mDL) application.
+    * - `ISO18013-7`_
+      - ISO/IEC TS 18013-7. Personal identification — ISO-compliant driving licence — Part 7: Mobile driving licence (mDL) add-on functions. Third-edition draft, November 2025.
     * - `OIDC-RP-Metadata`_
       - Jones, M.B., Hedberg, R., Bradley, J., Skokan, F., "OpenID Connect Relying Party Metadata Choices 1.0", March 2026.
     * - `ETSI TS 119 472-2`_

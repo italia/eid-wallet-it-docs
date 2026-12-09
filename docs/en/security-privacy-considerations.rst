@@ -192,7 +192,7 @@ The presentation process occurs through different flows, including remote and pr
 
 For non-API-mediated presentation, these protections are specified in :ref:`remote-flow:Request Object` and :ref:`remote-flow:Authorization Response`.
 
-For API-mediated presentation, the additional calling-origin checks and origin-bound presentation proofs are specified in :ref:`remote-flow:DC API Authorization Request` and :ref:`remote-flow:DC API Authorization Response`. These additional protections rely on the platform correctly conveying the calling origin to the Wallet and do not eliminate interference originating from a compromised platform or requesting web context.
+For API-mediated presentation, the additional calling-origin checks and origin-bound presentation proofs are specified in :ref:`remote-flow:OpenID4VP Profile` and :ref:`remote-flow:ISO/IEC-mdoc Profile`. These additional protections rely on the platform correctly conveying the calling origin to the Wallet and do not eliminate interference originating from a compromised platform or requesting web context.
 
 SR-P-40
 ^^^^^^^
@@ -219,9 +219,9 @@ thus reducing the opportunity for a successful attack.
   - Short Lived/Timebound QR Codes: Reducing the lifetime of the QR code (e.g., 2-3 mins) is necessary to restrict the time window available for the attacks.
   - One-Time QR Codes: One-Time QR codes restrict the possibility of attacks when the same QR code is sent to multiple victims.
 
-For API-mediated presentation, calling-origin validation and origin-bound presentation proofs provide additional protection against request forwarding and phishing attacks. The Wallet verifies that the calling origin provided by the platform is authorized by the Relying Party through the expected_origins parameter in the signed Request Object.
+For API-mediated presentation, calling-origin validation and origin-bound presentation proofs provide additional protection against request forwarding and phishing attacks. Under :ref:`remote-flow:OpenID4VP Profile`, the Wallet verifies that the calling origin provided by the platform is authorized by the Relying Party through the ``expected_origins`` parameter in the signed Request Object. Under :ref:`remote-flow:ISO/IEC-mdoc Profile`, the calling origin is bound to the presentation through the Session Transcript defined in Annex C of [`ISO18013-7`_].
 
-API-mediated Cross Device presentation uses the platform transport and proximity checks described in Appendix A of [`OpenID4VP`_] and Section 10.5 of [`W3C Digital Credentials`_]. These mechanisms can improve phishing resistance but do not eliminate all phishing, particularly when the requesting origin or platform is compromised.
+API-mediated Cross Device presentation uses a cross-device protocol that establishes a secure channel and enforces physical proximity, as described in Section 10.6 of [`W3C Digital Credentials`_], and the Wallet verifies that the interacting device is in close physical proximity, in accordance with [`CIR2026/1731`_]. These mechanisms can improve phishing resistance but do not eliminate all phishing, particularly when the requesting origin or platform is compromised.
 
 For API-mediated presentation, the Relying Party must also associate the received presentation with the corresponding pending transaction and verify the request nonce to prevent replay or transaction substitution.
 
@@ -303,7 +303,7 @@ SR-W-30
      - The Wallet must provide trustworthy and complete information about Verifiers to the User.
 
 The Wallet validates the Trust Chain related to the Relying Party and its information is displayed to the User before the presentation.
-For API-mediated presentation, the Wallet additionally verifies that the calling origin is authorized by the Relying Party through the **expected_origins** parameter in the signed Request Object. The Wallet distinguishes the calling origin from the authenticated Relying Party identity when displaying information to the User.
+For API-mediated presentation, the Wallet distinguishes the calling origin from the authenticated Relying Party identity when displaying information to the User. Under :ref:`remote-flow:OpenID4VP Profile`, the Wallet additionally verifies that the calling origin is authorized by the Relying Party through the **expected_origins** parameter in the signed Request Object.
 
 Privacy Requirements
 --------------------
@@ -366,7 +366,7 @@ PR-W-40
    * - |check-icon|
      - The Wallet must ask the User for meaningful consent before a Credential is used. The Wallet must provide the User the opportunity to review any data that is released to a Verifier.
 
-For API-mediated presentation, the User first permits the platform to forward the presentation request to the selected Wallet Instance. This platform-mediated interaction does not constitute consent to disclose Credential attributes. Then, after establishing trust with the Relying Party, the Wallet asks for the User's consent and provides the User the opportunity to review and select the data to be presented to the Relying Party.
+For API-mediated presentation, the User first selects the Credentials to present, or the Wallet Instance, and permits the platform to forward the presentation request to the selected Wallet Instance or to the Wallet Instance holding the selected Credentials. This platform-mediated interaction does not constitute consent to disclose Credential attributes. Then, after establishing trust with the Relying Party, the Wallet asks for the User's consent and provides the User the opportunity to review and select the data to be presented to the Relying Party.
 
 PR-W-60
 ^^^^^^^
@@ -431,7 +431,7 @@ SPR-P-60
    * - |check-icon|
      - The protocol must ensure that during an interaction with a Verifier, an attacker cannot read PII.
 
-The IT-Wallet complies with the requirements of P-60 by ensuring that all network connections are secured by TLS. Additionally, for both API-mediated and non-API-mediated presentation, the Authorization Response is encrypted with the Relying Party's public key, ensuring that only the intended recipient can decrypt and read the sensitive information.
+The IT-Wallet complies with the requirements of P-60 by ensuring that all network connections are secured by TLS. Additionally, for both API-mediated and non-API-mediated presentation, the presentation response is encrypted with the Relying Party's public key, ensuring that only the intended recipient can decrypt and read the sensitive information.
 
 For non-API-mediated presentation, as the Authorization Response contains PII is important that it is not sent to an attacker-controlled endpoint.
 In the IT Wallet specification the **response_uri** is the endpoint where the Wallet sends the Authorization Response. The **response_uri** is included in the signed Request Object. The Wallet verifies that object using the Relying Party's public key and Trust Chain. This guarantees that the Authorization Response is sent to the correct endpoint.

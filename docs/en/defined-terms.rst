@@ -16,10 +16,7 @@ Below is the description of acronyms and definitions which are useful for furthe
 
     **Digital Credentials API**
     **DC API**
-      Browser interface that mediates Digital Credential exchange between a website and a Wallet Instance through the user agent and platform. The presentation protocol determines the request and response content.
-
-    **OS Credential Manager**
-      Operating-system service that mediates Digital Credential requests and responses between the browser and a Wallet Instance.
+      Browser interface that mediates Digital Credential exchange between a website and a Wallet Instance through the user-agent and platform. The presentation protocol determines the request and response content.
 
     **Dataset_id**
       Alphanumeric string defined by the Authentic Source that uniquely identifies a specific dataset relating to an Electronic Attestation of Attributes.

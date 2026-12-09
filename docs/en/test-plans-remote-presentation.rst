@@ -68,11 +68,11 @@ URL-specific cases apply to the non-API-mediated alternatives. Relying Party sup
   * - RPR-12
     - Authorization Response
     - Validate response correlation for the selected remote transport
-    - The Relying Party validates the proof nonce and initiating session. Non-API-mediated state handling remains applicable only to URL flows. DC API correlation follows :ref:`remote-flow:DC API Authorization Response`.
+    - The Relying Party validates the proof nonce and initiating session. Non-API-mediated state handling remains applicable only to URL flows. DC API correlation follows :ref:`remote-flow:OpenID4VP Profile`.
   * - RPR-13
     - Authorization Response
     - Decrypt and validate the encrypted response
-    - The Relying Party uses the private key corresponding to the authorized response-encryption public key. JWE validation and presentation checks succeed before acceptance. DC API follows :ref:`remote-flow:DC API Authorization Response`.
+    - The Relying Party uses the private key corresponding to the authorized response-encryption public key. JWE validation and presentation checks succeed before acceptance. DC API follows :ref:`remote-flow:OpenID4VP Profile`.
   * - RPR-14
     - Error Handling
     - Test invalid Request Object handling.
@@ -392,7 +392,7 @@ URL-specific cases apply to the non-API-mediated alternatives. Relying Party sup
   * - RPR-90
     - Response Mode Validation
     - Verify response mode for each presentation transport
-    - Non-API-mediated same-device and cross-device requests use ``direct_post.jwt``. DC API requests use ``dc_api.jwt`` under :ref:`remote-flow:DC API Authorization Request`. The Relying Party rejects a plaintext DC API presentation response.
+    - Non-API-mediated same-device and cross-device requests use ``direct_post.jwt``. DC API requests use ``dc_api.jwt`` under :ref:`remote-flow:OpenID4VP Profile`. The Relying Party rejects a plaintext DC API presentation response.
 
   * - RPR-91
     - Response Type Validation
@@ -467,12 +467,12 @@ URL-specific cases apply to the non-API-mediated alternatives. Relying Party sup
   * - RPR-105
     - KB-JWT Payload
     - Validate required KB-JWT claims in either remote transport
-    - Each KB-JWT contains ``iat``, ``aud``, ``nonce`` and ``sd_hash``. DC API audience and nonce follow :ref:`remote-flow:DC API Authorization Response`.
+    - Each KB-JWT contains ``iat``, ``aud``, ``nonce`` and ``sd_hash``. DC API audience and nonce follow :ref:`remote-flow:OpenID4VP Profile`.
 
   * - RPR-106
     - KB-JWT Audience
     - Validate the transport-specific KB-JWT audience
-    - Non-API-mediated ``aud`` equals the prefix-qualified Relying Party ``client_id``. DC API ``aud`` equals ``origin:`` plus the expected calling origin. A missing or incorrect audience is rejected, including a DC API proof using the signed client identifier instead.
+    - Non-API-mediated ``aud`` equals the prefix-qualified Relying Party ``client_id``. Under :ref:`remote-flow:OpenID4VP Profile`, DC API ``aud`` equals ``origin:`` plus the expected calling origin. A missing or incorrect audience is rejected, including a DC API proof using the signed client identifier instead.
 
   * - RPR-107
     - KB-JWT Nonce
@@ -547,24 +547,24 @@ URL-specific cases apply to the non-API-mediated alternatives. Relying Party sup
   * - RPR-121
     - API-Mediated Presentation, Interoperability
     - Test complete API-mediated presentation.
-    - The Relying Party successfully invokes the Digital Credentials API, receives the encrypted Authorization Response through the browser, and completes the presentation after backend verification in the initiating session.
+    - The Relying Party successfully invokes the DC API, receives the encrypted presentation response through the user-agent, decrypts and verifies the response as specified for the selected profile, and completes the presentation in the initiating session.
 
   * - RPR-122
     - API-Mediated Presentation, Request Construction
-    - Verify signed API request construction.
-    - The Relying Party supports at least one of ``openid4vp-v1-signed`` and ``openid4vp-v1-multisigned``. The API request uses the corresponding protocol identifier and signed Request Object encoding, with ``response_mode`` set to ``dc_api.jwt`` and a non-empty ``expected_origins`` array.
+    - Verify API request construction.
+    - For the OpenID4VP profile, the Relying Party supports at least one of ``openid4vp-v1-signed`` and ``openid4vp-v1-multisigned``. The API request uses the corresponding protocol identifier and signed Request Object encoding, with ``response_mode`` set to ``dc_api.jwt`` and a non-empty ``expected_origins`` array. For the ISO/IEC-mdoc profile, the API request uses ``org-iso-mdoc`` with ``deviceRequest`` and ``encryptionInfo`` in ``data``. Each ``DocRequest`` contains ``readerAuth`` signed with the WRPAC, and each ``ItemsRequest`` contains ``requestInfo`` with ``euWrprc``.
 
   * - RPR-123
     - API-Mediated Presentation, Error Handling
-    - Test handling of protocol errors and API rejection.
-    - The Relying Party frontend correctly handles protocol errors returned in ``DigitalCredential.data.error`` and rejected API promises, including cancellation.
+    - Test handling of protocol errors and failed DC API calls.
+    - The Relying Party correctly handles protocol errors as specified for the selected profile, and failed DC API calls, including cancellation, as specified in :ref:`remote-flow:DC API Request and Response`, without inferring whether the User has a Wallet Instance or a matching Credential.
   
   * - RPR-124
-    - API-Mediated Presentation, Security
-    - Validate mdoc DC API handover.
+    - API-Mediated Presentation, OpenID4VP Profile, Security
+    - Validate OpenID4VP mdoc handover.
     - The Relying Party validates the mdoc handover against the expected calling origin, request nonce, and response-encryption JWK thumbprint. Missing or mismatched values cause the presentation to be rejected.
 
   * - RPR-125
     - API-Mediated Presentation, Interoperability
     - Verify mandatory presentation support.
-    - The Relying Party supports both API-mediated and non-API-mediated presentation mechanisms. Platform unavailability is distinguished from missing implementation support.
+    - The Relying Party supports non-API-mediated presentation and API-mediated presentation under the OpenID4VP profile. Platform unavailability is distinguished from missing implementation support.

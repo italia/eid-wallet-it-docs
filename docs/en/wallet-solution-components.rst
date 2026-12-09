@@ -123,5 +123,5 @@ The Wallet Solution supports these interaction patterns:
 3. **PID/IT-Wallet ID Provider to Wallet Backend API**: Secure API calls to request Wallet Instance revocation.
 4. **User to Wallet Instance User Interface**: for Digital Credential management (issuance, presentation, backup, restore, deletion).
 5. **Wallet Instance to Relying Party**: for Digital Credential presentation.
-6. **Wallet Instance to OS Credential Manager**: for API-mediated presentation, including Credential registration, Wallet selection and invocation, and exchange of presentation requests and responses through the platform.
+6. **Wallet Instance to Platform**: for API-mediated presentation, including Credential registration, Wallet selection and invocation, and exchange of presentation requests and responses.
 

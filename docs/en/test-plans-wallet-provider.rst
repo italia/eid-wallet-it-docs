@@ -666,7 +666,7 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_078
      - Remote-flow, Trust, Presentation, Interoperability
      - Relying Party identity discovery
-     - The ``client_id`` prefix selects exactly one framework. For ``openid_federation``, the Wallet Instance uses Federation Entity Authentication. For ``x509_hash``, the Wallet Instance uses EUDIW Authentication of the WRPAC against the Providers of WRPAC LoTE.
+     - The ``client_id`` prefix selects exactly one framework. For ``openid_federation``, the Wallet Instance uses Federation Entity Authentication. For ``x509_hash``, the Wallet Instance uses EUDIW Authentication of the WRPAC against the Providers of WRPAC LoTE. For the ISO/IEC-mdoc profile of API-mediated presentation, the Wallet Instance uses EUDIW Authentication of the WRPAC carried in ``readerAuth``.
    * - WP_079
      - Remote-flow, Trust, Presentation, Interoperability
      - Relying Party trust path evaluation
@@ -710,7 +710,7 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_086
      - Remote-flow, Presentation, Security
      - Bind signed Relying Party identity under the selected trust framework
-     - The signed ``iss`` equals the prefix-qualified ``client_id`` and identifies the Relying Party authenticated under the selected framework. URL flows also compare the outer Authorization Request. DC API has no outer URL. A mismatch rejects the request.
+     - The signed ``iss`` equals the prefix-qualified ``client_id`` and identifies the Relying Party authenticated under the selected framework. URL flows also compare the outer Authorization Request. Under :ref:`remote-flow:OpenID4VP Profile`, DC API has no outer URL. A mismatch rejects the request.
    * - WP_087
      - Remote-flow, Presentation, Security
      - Check Relying Party eligibility
@@ -718,7 +718,7 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_088
      - Remote-flow, Presentation, Privacy
      - User consent for disclosure
-     - Wallet Instance requests the User's consent by presenting a UI screen that clearly displays the verified identity of the Relying Party and a list of all requested data attributes. For API-mediated presentation, the Wallet Instance also distinguishes the browser-supplied calling origin from the authenticated Relying Party identity.
+     - Wallet Instance requests the User's consent by presenting a UI screen that clearly displays the verified identity of the Relying Party and a list of all requested data attributes. For API-mediated presentation, the Wallet Instance also distinguishes the calling origin from the authenticated Relying Party identity.
    * - WP_089
      - Non-API-Mediated Presentation, Remote-flow, Presentation, UX
      - Handle ``request_uri`` endpoint errors
@@ -738,7 +738,7 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_091
      - Remote-flow, Presentation, Interoperability
      - Deliver the Authorization Response using the selected transport
-     - For non-API-mediated presentation, Wallet Instance posts ``direct_post.jwt`` to the authenticated ``response_uri``. For DC API, Wallet Instance returns the encrypted protocol response to the OS Credential Manager under :ref:`remote-flow:DC API Authorization Response`.
+     - For non-API-mediated presentation, Wallet Instance posts ``direct_post.jwt`` to the authenticated ``response_uri``. For DC API, Wallet Instance returns the encrypted protocol response to the platform under :ref:`remote-flow:DC API Request and Response`.
    * - WP_091a
      - Non-API-Mediated Presentation, Remote-flow, Presentation, Security
      - Validate ``response_uri``
@@ -746,11 +746,11 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_092
      - Remote-flow, Presentation, Security
      - Encrypt the Authorization Response under the applicable metadata source
-     - Wallet Instance encrypts the response under OpenID4VP Section 8.3. DC API encryption additionally follows :ref:`remote-flow:DC API Authorization Request` and :ref:`remote-flow:DC API Authorization Response`, including trusted key provenance and key/algorithm selection.
+     - Wallet Instance encrypts the response under OpenID4VP Section 8.3. DC API encryption additionally follows :ref:`remote-flow:OpenID4VP Profile`, including trusted key provenance and key/algorithm selection.
    * - WP_093
      - Remote-flow, Presentation, Security
      - Construct VP Token and apply transport-specific correlation
-     - The encrypted response contains the requested ``vp_token`` content. Non-API-mediated responses carry the original ``state`` when supplied. DC API does not rely on echoed state and follows :ref:`remote-flow:DC API Authorization Response`.
+     - The encrypted response contains the requested ``vp_token`` content. Non-API-mediated responses carry the original ``state`` when supplied. DC API does not rely on echoed state and follows :ref:`remote-flow:OpenID4VP Profile`.
    * - WP_093a
      - Remote-flow, Presentation, Interoperability
      - Encode presentations in the requested supported formats
@@ -758,11 +758,11 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_093b
      - Remote-flow, Presentation, Security
      - Append a Key Binding JWT for each SD-JWT presentation
-     - Wallet Instance appends the KB-JWT for each SD-JWT presentation. Its audience and nonce follow the selected transport, including :ref:`remote-flow:DC API Authorization Response` for DC API.
+     - Wallet Instance appends the KB-JWT for each SD-JWT presentation. Its audience and nonce follow the selected transport, including :ref:`remote-flow:OpenID4VP Profile` for DC API.
    * - WP_093c
      - Remote-flow, Presentation, Security
      - Construct the KB-JWT headers and transport-specific claims
-     - Each KB-JWT has the required ``typ``, ``alg``, ``iat``, ``aud``, ``nonce`` and ``sd_hash``. Non-API-mediated audience is ``client_id``. DC API audience is ``origin:`` plus the browser-supplied calling origin, as defined in :ref:`remote-flow:DC API Authorization Response`.
+     - Each KB-JWT has the required ``typ``, ``alg``, ``iat``, ``aud``, ``nonce`` and ``sd_hash``. Non-API-mediated audience is ``client_id``. DC API audience is ``origin:`` plus the calling origin, as defined in :ref:`remote-flow:OpenID4VP Profile`.
    * - WP_094
      - Non-API-Mediated Presentation, Remote-flow, Presentation, Interoperability
      - Perform user-agent redirect
@@ -772,17 +772,17 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
      - Validate ``redirect_uri``
      - On the national path, ``redirect_uri`` exactly matches one value of ``redirect_uris`` in ``openid_credential_verifier`` metadata. On the EUDIW path, ``redirect_uri`` is bound by the WRPAC and the WRPRC. A mismatch aborts the flow. Evidence from the other framework does not authorize the endpoint.
    * - WP_164
-     - API-Mediated Presentation, Interoperability
+     - API-Mediated Presentation, OpenID4VP Profile, Interoperability
      - Support signed and multisigned API requests
      - Wallet Instance successfully processes ``openid4vp-v1-signed`` requests using JWS Compact Serialization and ``openid4vp-v1-multisigned`` requests using JWS JSON Serialization, and rejects ``openid4vp-v1-unsigned`` requests.
    * - WP_165
      - API-Mediated Presentation, Security
      - Validate calling origin
-     - Wallet Instance verifies that the browser-supplied calling origin matches an origin listed in the signed ``expected_origins`` parameter. Requests with missing, empty, or mismatched ``expected_origins`` are rejected.
+     - For the OpenID4VP profile, Wallet Instance verifies that the calling origin matches an origin listed in the signed ``expected_origins`` parameter. Requests with missing, empty, or mismatched ``expected_origins`` are rejected. For the ISO/IEC-mdoc profile, Wallet Instance includes the calling origin received from the API in the Session Transcript defined in Annex C of [`ISO18013-7`_] and aborts the transaction if no origin is received.
    * - WP_166
      - API-Mediated Presentation, Security
-     - Generate mdoc DC API handover
-     - Wallet Instance constructs the mdoc SessionTranscript with null engagement and key entries and a DC API handover containing the browser-supplied calling origin, request nonce, and SHA-256 thumbprint of the response-encryption JWK, using the required CBOR encoding and hashing.
+     - Generate mdoc presentation response
+     - For the OpenID4VP profile, Wallet Instance constructs the mdoc Session Transcript with null engagement and key entries and a DC API handover containing the calling origin, request nonce, and SHA-256 thumbprint of the response-encryption JWK, using the required CBOR encoding and hashing. For the ISO/IEC-mdoc profile, Wallet Instance encrypts the ``DeviceResponse`` as specified in Annex C of [`ISO18013-7`_] and returns the encoded ``EncryptedResponse`` in ``data.response``.
    * - WP_095
      - Proximity-flow, Presentation, Security
      - Support supervised/unsupervised retrieval

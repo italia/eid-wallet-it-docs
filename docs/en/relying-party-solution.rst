@@ -20,7 +20,7 @@ A Relying Party provides at least one of the following components:
   - **Web Client**.
   - **Mobile Application**.
 
-A Relying Party MUST implement both non-API-mediated and API-mediated remote presentation, in accordance with [`CIR2026/1731`_]. The remote presentation flows are specified in :ref:`remote-flow:Remote Flow`.
+A Relying Party MUST implement both non-API-mediated and API-mediated remote presentation, in accordance with [`CIR2026/1731`_]. For API-mediated presentation, the Relying Party MUST implement :ref:`remote-flow:OpenID4VP Profile`, in accordance with OIDFVP-HAIP-SUPPORT-05, and SHOULD implement :ref:`remote-flow:ISO/IEC-mdoc Profile`, in accordance with ISO/IEC 18013-SUPPORT-04, of [`ETSI TS 119 472-2`_] as applied by Annex XII of [`CIR2026/1731`_]. The remote presentation flows are specified in :ref:`remote-flow:Remote Flow`.
 
 The following diagram depicts the Relying Party Solution High Level Architecture.
 

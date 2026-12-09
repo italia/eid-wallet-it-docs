@@ -1,6 +1,6 @@
 {
   "protocol": "openid4vp-v1-signed",
   "data": {
-    "response": "<protected-header>..<iv>.<ciphertext>.<authentication-tag>"
+    "response": "eyJhbGciOiJFQ0RILUVTIiwiZW5jIjoiQTI1NkdDTSIsImtpZCI6ImRjLWFwaS1yZXF1ZXN0LTEiLCJlcGsiOnsi...fX0..c00X3cc33IQ3bgvn.FOWzCuJrAoxonqyxGGDX890Ojnfy...lquVYEupL3fT0KURtORj.t2O-yBjA43zi_vsM1wfEBg"
   }
 }
