@@ -30,6 +30,9 @@ Below is the description of acronyms and definitions which are useful for furthe
       Process performed by the National Accreditation Body to accredit CABs, resulting in an accreditation certificate.
       Not present in ARF 3.0.0. The term is specific to IT-Wallet.
 
+    **Age Verification attestation**
+      Proof of Age attestation of the EU Age Verification Blueprint.
+
     **Attestation Rulebook**
       Human-readable document that defines a type of Attestation by specifying the identifiers, the syntax, the semantics and the encoding of its Attributes. The document also specifies the proof mechanisms and, where needed, the trust and the presentation mechanisms.
       Aligned with Section 5.5 of the EIDAS-ARF.
@@ -132,6 +135,9 @@ Below is the description of acronyms and definitions which are useful for furthe
       In the Union **electronic identification** framework, **levels of assurance** express the degree of confidence in the **correctness of the identification** of natural or legal persons. **Levels of assurance** also express the possibility to **rely on electronic identification means**. For **notified electronic identification schemes**, EIDAS (as amended, including the European Digital Identity Framework codified by EU_2024_1183) defines the levels **low**, **substantial**, and **high**.
       In these Technical Specifications, **LoA** is also used for **minimum assurance** requirements applying to **User authentication**, **Wallet Instance** context, and **Digital Credential** reliability (including catalog metadata such as minimum Level of Assurance). These uses follow applicable Union law, national implementation of notified schemes, and the rules on **European Digital Identity Wallets** and **Person Identification Data (PID)** (including Commission Implementing Regulation (EU) 2024/2979 where relevant).
       Not present under this wording in ARF 3.0.0. The wording is aligned with the eIDAS and EUDI Wallet legal framework.
+
+    **Longfellow**
+      Zero-knowledge proof system designed by Frigo and shelat, identified by ``longfellow-libzk-v1``.
 
     **Metadata**
       Digital artifact with information about an Organizational Entity (endpoints, public keys, etc.).
@@ -446,6 +452,10 @@ Below is the description of acronyms and definitions which are useful for furthe
     **Electronic Attestation of Person Identification Data**
       An Electronic Attestation of Attributes (EAA) that contains identification data of a natural person and is issued with **national scope** only. The terms **IT-Wallet ID** and **Electronic Attestation of Person Identification Data of national scope** refer to the same national EAA. The qualifier «national scope» distinguishes this EAA from the EUDI **Person Identification Data (PID)**, which is a set of data under the European Digital Identity framework and is **not** an EAA. It enables User authentication and identification towards Relying Parties operating within the national jurisdiction. It does **not** constitute a PID under EU_2024_1183 / EU_2024/2977. It is distinct from the EUDI **PID** and from a **National Identity Provider** or national eID scheme (for example CieID / SPID). The term **National EID** is not a synonym for IT-Wallet ID. 
       Not present in ARF 3.0.0. The term is specific to IT-Wallet.
+
+    **Zero-Knowledge Proof**
+    **ZKP**
+      Cryptographic proof that a statement is true without revealing any information beyond the truth of that statement.
 
 .. note::
    For any term not present in ARF 3.0.0, the IT-Wallet definition is provided as authoritative for the Italian context.

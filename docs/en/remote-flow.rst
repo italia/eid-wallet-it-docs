@@ -42,6 +42,9 @@ A High-Level description of the remote flow, from the User's perspective, is giv
   3. *Request URI Response*: the Relying Party returns a signed Request Object to the Wallet Instance.
   4. *WI Checks*: the Wallet Instance selects exactly one trust path from the ``client_id`` prefix and verifies the Request Object under that path, as specified in :ref:`trust-evaluation:Selection at Presentation` and in Steps 12-15.
 
+     .. note::
+       When the Age Verification attestation is the only credential requested, the Wallet Instance does not select a trust path and does not verify the Request Object signature. See :ref:`age-verification-zkp:Verifier-Trust Exemption`.
+
   5. *Authorization Response*: the Wallet Instance presents the requested information using ``direct_post.jwt``.
   6. *RP Checks*: The Relying Party validates the encrypted response and presented Credentials. Trust in each presented Credential follows :ref:`trust-evaluation:Trust Framework Selection` and is independent of the Relying Party's Trust Framework.
   7. *Relying Party Response*: the Wallet Instance informs the User about the successful authentication with the Relying Party, and the User continues the navigation.
@@ -834,6 +837,9 @@ The following steps describe the high-level flow of a successful presentation us
 
   5. **Wallet Instance Checks**: the Wallet Instance validates the presentation request and checks the calling origin as specified for the selected profile. Relying Party authentication and authorization follow :ref:`trust-evaluation:Selection at Presentation` and :ref:`trust-evaluation:Authorization Decision and Override Rules`, respectively.
 
+     .. note::
+       When the Age Verification attestation is the only credential requested, the Wallet Instance does not authenticate or authorize the Relying Party. See :ref:`age-verification-zkp:Verifier-Trust Exemption`.
+
   6. **User Consent**: the Wallet Instance shows the User the data to be disclosed and asks for consent to release it to the Relying Party, following the :ref:`User consent procedure <remote-presentation-consent>`. This consent, given in the Wallet Instance, authorizes the release of the requested data.
 
   7. **Presentation Response**: after the User authorizes disclosure, the Wallet Instance returns the encrypted presentation response through the platform and the user-agent to the Relying Party Frontend, as specified for the selected profile.
@@ -944,11 +950,14 @@ The Relying Party Backend MUST apply the :ref:`Relying Party verification proced
 ISO/IEC-mdoc Profile
 ^^^^^^^^^^^^^^^^^^^^
 
-In the ISO/IEC-mdoc profile, the presentation request carries a ``DeviceRequest`` and the presentation response carries an encrypted ``DeviceResponse``.
+In the ISO/IEC-mdoc profile, the presentation request carries a ``DeviceRequest`` and the presentation response carries an encrypted ``DeviceResponse``. The DC API protocol of the ISO/IEC-mdoc profile is ``org-iso-mdoc``.
 
 The Relying Party MUST construct the request as specified in Annex C of [`ISO18013-7`_]. Its ``data`` member contains ``deviceRequest``, carrying the encoded ``DeviceRequest``, and ``encryptionInfo``, carrying the nonce and the Relying Party's public key used to encrypt the response.
 
 In accordance with clause 5.3.2 of [`ETSI TS 119 472-2`_], as applied by Annex XII of [`CIR2026/1731`_], each ``DocRequest`` in the ``DeviceRequest`` MUST contain ``readerAuth`` signed with the Wallet-Relying Party Access Certificate, and each ``ItemsRequest`` MUST contain ``requestInfo`` with ``euWrprc`` carrying the Wallet-Relying Party Registration Certificate. The structure of these members is described in :ref:`proximity-flow:mdoc Request`.
+
+.. note::
+  When the Age Verification attestation is the only credential requested, ``readerAuth`` and ``euWrprc`` are not required. See :ref:`age-verification-zkp:Verifier-Trust Exemption`.
 
 The following non-normative example shows how the Relying Party Frontend invokes the DC API with an ISO/IEC-mdoc request.
 
@@ -956,6 +965,9 @@ The following non-normative example shows how the Relying Party Frontend invokes
    :language: javascript
 
 The Wallet Instance MUST process the request as specified in Annex C of [`ISO18013-7`_]. The Session Transcript defined there includes the calling origin and is used for response encryption, mdoc authentication and mdoc reader authentication. Relying Party authentication follows :ref:`trust-evaluation:Selection at Presentation`.
+
+.. note::
+  When the Age Verification attestation is the only credential requested, the Wallet Instance does not authenticate the Relying Party. See :ref:`age-verification-zkp:Verifier-Trust Exemption`.
 
 The Wallet Instance MUST create and encrypt the ``DeviceResponse`` as specified in Annex C of [`ISO18013-7`_], and returns the resulting ``EncryptedResponse`` in ``data.response``. Errors related to the request are also reported in the ``DeviceResponse``, through ``status``, ``documentErrors`` and ``errors``, as described in :ref:`proximity-flow:mdoc Response`. The ``DigitalCredential`` result therefore always contains ``data.response``.
 

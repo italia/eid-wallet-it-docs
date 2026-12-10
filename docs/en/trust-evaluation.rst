@@ -134,6 +134,8 @@ When the presentation follows the National Trust Framework, the Wallet Unit MUST
 * a non-qualified Electronic Attestation of Attributes anchored to the EUDIW Trust Framework by its Rulebook.
 * a Credential of another Member State.
 
+The Relying Party authentication and authorization requirements above do not apply to a request covered by :ref:`age-verification-zkp:Verifier-Trust Exemption`.
+
 Failure Handling
 ^^^^^^^^^^^^^^^^
 

@@ -317,6 +317,8 @@ An mdoc-CBOR Digital Credential MUST be compliant with the following structure:
 .. note::
   Mandatory mDL attributes utilize the standard namespace `org.iso.18013.5.1`. However, it MAY have a domestic namespace, such as `org.iso.18013.5.1.IT`, to include additional attributes defined in this implementation profile. Each namespace within the `nameSpaces` MUST share the same issued document type (`docType`) value, which identifies the nature of the Digital Credential, as defined in the `issuerAuth`.
 
+For an Age Verification attestation, the ``docType`` and the ``issuing_*`` elements follow :ref:`credential-data-model-av:Age Verification Attestation Data Model`, where Section A.4 of [`AV-BLUEPRINT-ANNEX-A`_] prevails over the rules of this section.
+
 The structure of an mdoc-CBOR Credential is further elaborated in the following sections.
 
 Mobile Security Object
