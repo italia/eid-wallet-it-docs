@@ -1,0 +1,9 @@
+{
+    "credential_type": "proof_of_age",
+    "version": "1.0.0",
+    "schemaId": "550e8400-e29b-41d4-a716-446655440000",
+    "zkSystemIds": [
+        "longfellow-libzk-v1_6_1_4096_2945_137e5a75ce72735a37c8a72da1a8a0a5df8d13365c2ae3d2c2bd6a0e7197c7c6",
+        "longfellow-libzk-v1_6_2_4025_2945_b4bb6f01b7043f4f51d8302a30b36e3d4d2d0efc3c24557ab9212ad524a9764e"
+    ]
+}

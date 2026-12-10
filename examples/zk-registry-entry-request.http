@@ -1,0 +1,8 @@
+GET /api/v1/zk-registry/longfellow-libzk-v1_6_1_4096_2945_137e5a75ce72735a37c8a72da1a8a0a5df8d13365c2ae3d2c2bd6a0e7197c7c6 HTTP/1.1
+Host: trust-anchor.eid-wallet.example.it
+Accept: application/jwt
+
+HTTP/1.1 200 OK
+Content-Type: application/jwt
+
+eyJhbGciOiJFUzI1NiIsImtpZCI6ImV4YW1w...

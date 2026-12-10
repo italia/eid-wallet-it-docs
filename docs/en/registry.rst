@@ -16,7 +16,7 @@ The registries and the catalogues used within the IT-Wallet ecosystem have diffe
 The registries for the semantic definition and the discovery of data are detailed in this Section.
 
 In particular, this section provides first an overview of the IT-Wallet registry infrastructure (:ref:`registry:Registries and Catalogues of the Ecosystem`) and its discovery mechanism (:ref:`registry:Registry Discovery Endpoint`).
-Then, it details its components: :ref:`registry:Taxonomy`, :ref:`registry:Claims Registry`, :ref:`registry:Authentic Source Registry`, :ref:`registry:Schema Registry` and :ref:`registry:Digital Credentials Catalog`.
+Then, it details its components: :ref:`registry:Taxonomy`, :ref:`registry:Claims Registry`, :ref:`registry:Authentic Source Registry`, :ref:`registry:Schema Registry`, :ref:`registry:Digital Credentials Catalog` and :ref:`registry:ZK Registry`.
 Finally, it describes their relationships (:ref:`registry:Registry Integration and Cross-References`) and usage journeys (:ref:`registry:Registry Infrastructure Usage Journeys`).
 
 Registries and Catalogues of the Ecosystem
@@ -25,7 +25,7 @@ Registries and Catalogues of the Ecosystem
 The IT-Wallet ecosystem uses several registries and catalogues, at national and at EU level, and they serve two different purposes.
 
 - **Trust purpose**: the content of the registry is consumed by a Trust Evaluator to accept or to reject an entity or an artifact.
-  These registries are Trust Artifacts, they are defined in :ref:`infrastructure-trust:Infrastructure of Trust` and the way they are consumed is defined in :ref:`trust-evaluation:Trust Evaluation Process`.
+  These registries are Trust Artifacts, they are defined in :ref:`infrastructure-trust:Infrastructure of Trust` and the way they are consumed is defined in :ref:`trust-evaluation:Trust Evaluation Process`. The only exception is the :ref:`registry:ZK Registry`, which is defined in this Section.
 - **Semantic and discovery purpose**: the content of the registry defines the attributes, the schemas and the Credential types, or it makes them discoverable. These registries are defined in this Section.
 
 .. note::
@@ -53,6 +53,10 @@ The IT-Wallet ecosystem uses several registries and catalogues, at national and 
      - Trust
      - Federation Trust Anchor and Federation Intermediates
      - :ref:`infrastructure-trust:National Trust Artifacts`
+   * - ZK Registry
+     - Trust
+     - Federation Trust Anchor
+     - :ref:`registry:ZK Registry`
    * - Catalogue of Attributes and Catalogue of Schemes
      - Semantic and discovery
      - European Commission
@@ -66,16 +70,17 @@ The IT-Wallet ecosystem uses several registries and catalogues, at national and 
   The mechanisms that publish the status of a certificate or of an Attestation, such as the Certificate Revocation Lists, the OCSP responders and the Token Status Lists, are not registries and they are not listed in the table above.
   They are described in :ref:`infrastructure-trust:Revocation Mechanisms`.
 
-Five national semantic and discovery registries provide the standardized definitions and discovery data:
+The IT-Wallet ecosystem has six national registries. The first five provide the standardized definitions and discovery data, while the ZK Registry has a trust purpose:
 
 1. **Taxonomy**: Hierarchical classification system organizing Credentials by domain and purpose.
 2. **Claims Registry**: Standardized semantic definitions for individual Credential attributes and data types.
 3. **Authentic Source Registry**: Registered Authentic Source (AS) with their declared capabilities, available claims and verification endpoints.
 4. **Schema Registry**: Authoritative list of Credential Schemas.
 5. **Digital Credentials Catalog**: Available Credential types with their metadata and issuance information.
+6. **ZK Registry**: Zero-knowledge proof systems and circuit bundles used to present a Credential with a Zero-Knowledge Proof.
 
 The national registries are maintained by the Federation Trust Anchor under the Supervisory Body to ensure consistency, security, and regulatory compliance.
-They are populated by the onboarding processes described in :ref:`onboarding-system:Onboarding Processes`, and they are read both during the onboarding and during the operational phases.
+The five semantic and discovery registries are populated by the onboarding processes described in :ref:`onboarding-system:Onboarding Processes`, and they are read both during the onboarding and during the operational phases.
 
 The Entities that **provide** the information are the following:
 
@@ -157,6 +162,7 @@ The JWT payload of the Registry Discovery response MUST contain the following pa
        * **credential_catalog**: URI of the Digital Credentials Catalog collection endpoint. See :ref:`registry:Digital Credentials Catalog Retrieval`.
        * **taxonomy**: URI of the Taxonomy resource.
        * **schema_registry**: URI of the Catalogue of Attestations API root. See :ref:`registry:Catalogue of Attestations`.
+       * **zk_registry**: URI of the ZK Registry endpoint. See :ref:`registry:ZK Registry Retrieval`.
    * - **content_negotiation**
      - REQUIRED. Array of content types supported by the discovery endpoint (e.g., ``["application/json", "application/jwt"]``).
 
@@ -197,6 +203,8 @@ This requirement applies to all the endpoints of the Registry Infrastructure lis
      - Absolute URL published under the ``taxonomy`` key of the discovery document.
    * - Digital Credentials Catalog
      - Absolute URL published under the ``credential_catalog`` key of the discovery document.
+   * - ZK Registry
+     - Absolute URL published under the ``zk_registry`` key of the discovery document.
 
 The Registry Discovery Endpoint is the only one at a fixed well-known path. A client reads it first to obtain the URL of every other component from its signed ``endpoints`` object (see :ref:`registry:Registry Discovery Endpoint`). A client MUST NOT assume a fixed path for the other components. Content negotiation applies to the discovery endpoint and to every component URL it publishes.
 
@@ -1196,6 +1204,167 @@ Section 5.2.2 of [`EUDI-TS 11`_] leaves the Commission authentication mechanism 
 The implementation of ``GET /schemas`` MUST take into account the vulnerabilities described in Section 5.4 of [`EUDI-TS 11`_].
 It SHOULD apply the measures in Section 5.5 and Section 5.6 of [`EUDI-TS 11`_].
 
+ZK Registry
+-----------
+
+The **ZK Registry** is the registry of the zero-knowledge proof systems that Wallet Instances and Relying Parties use to present a Digital Credential with a zero-knowledge proof.
+It has one entry per ZK system. Each entry binds the proof system, its parameters, the credential formats that the circuit bundle applies to, together with the circuit bundle itself.
+
+Relying Parties use the ZK Registry content to accept or to reject a presentation.
+Any zk-SNARK arithmetic circuit depends on the credential format, on the issuer signature header, on the maximum length of the Mobile Security Object and on the number of disclosed attributes. Therefore, the binding between circuits and credential types is many-to-many. The latter is enforced as follows: each entry in the ``credentials`` Array of the :ref:`registry:Digital Credentials Catalog` references all its eligible ZK systems through the field ``zkSystemIds``.
+
+ZK Registry Usage
+^^^^^^^^^^^^^^^^^
+
+The Federation Trust Anchor maintains the ZK Registry, provides its entries and publishes it.
+
+The main Entities interacting with the ZK Registry are:
+
+  - **Wallet Instances**: they check the entry of a ZK system before they generate a proof with it.
+  - **Relying Parties**: they copy the ``system`` and the ``params`` of an entry into their requests, and they use the entries to accept or to reject a presentation.
+
+ZK Registry Structure
+^^^^^^^^^^^^^^^^^^^^^
+
+An entry is a JSON object with the fields of the following table.
+
+.. _table_zk_registry_entry:
+.. list-table:: Fields of a ZK Registry Entry
+   :class: longtable
+   :header-rows: 1
+   :widths: 30 70
+
+   * - **Field Name**
+     - **Description**
+   * - **zkSystemId**
+     - REQUIRED. String. Identifier of the entry, unique within the ZK Registry. It is the value used in the ``zkSystemId`` of requests and responses. The Federation Trust Anchor MUST build it as ``<system>_<p1>_..._<pn>_<circuit_bundle_id>``, where ``<system>`` is the value of ``system``, ``<p1>`` to ``<pn>`` are the values of the members of ``params`` other than the circuit identifier, in the order that the description of ``params`` fixes for the proof system, and ``<circuit_bundle_id>`` is the value of ``circuit_bundle_id``. The Wallet Instance and the Relying Party MUST compare ``zkSystemId`` as an opaque string and MUST NOT parse it, and they take the parameters from ``params``. For ``longfellow-libzk-v1``, the template gives the identifiers of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_].
+   * - **system**
+     - REQUIRED. String. Identifier of the proof system, for example ``longfellow-libzk-v1``.
+   * - **system_spec_uri**
+     - REQUIRED. String. URI of the specification of the proof system, for example the Longfellow draft [`LONGFELLOW`_].
+   * - **params**
+     - REQUIRED. Object. Parameters of the proof system, as the ``params`` of a ``ZkSystemSpec`` of Section 10.2.7 of [`ISO18013-5-2ED`_]. That standard leaves their content out of scope. For ``longfellow-libzk-v1``, the members are the following, as listed in Section A.8 of [`AV-BLUEPRINT-ANNEX-A`_]:
+
+       * **circuit_hash**: REQUIRED. String. SHA-256 digest that identifies the circuit, in hexadecimal.
+       * **num_attributes**: REQUIRED. Integer. Number of disclosed attributes of the circuit.
+       * **version**, **block_enc_hash** and **block_enc_sig**: REQUIRED. Integer. Parameters of the circuit, which identify it together with ``circuit_hash``.
+
+       In ``zkSystemId``, the parameters of ``longfellow-libzk-v1`` are in the order ``version``, ``num_attributes``, ``block_enc_hash``, ``block_enc_sig``.
+   * - **credential_formats**
+     - REQUIRED. Non-empty array of objects, one for each credential format that the circuit bundle applies to. Each object contains the following members:
+
+       * **format**: REQUIRED. String. Identifier of the credential format, for example ``mso_mdoc``.
+       * **constraints**: REQUIRED. Object. Constraints that the circuit imposes on the credential. It is open: its members are specific to each proof system, and this table defines none of them.
+   * - **circuit_bundle**
+     - REQUIRED. Object. Circuit bundle of the entry, with the following members:
+
+       * **circuit_bundle_id**: REQUIRED. String. Identifier of the circuit bundle. A bundle made of more than one circuit has one identifier, computed over the ordered identifiers of its circuits. For ``longfellow-libzk-v1``, ``circuit_bundle_id`` equals ``circuit_hash``.
+       * **files**: REQUIRED. Array of objects, one for each file of the bundle. Each object contains the following members:
+
+         * **uri**: REQUIRED. String. URI of the file, with the integrity suffix of :ref:`registry:Circuit File Distribution`.
+         * **circuit_ids**: CONDITIONAL. Array of strings. REQUIRED only when the circuits of the bundle are in more than one file: the identifiers of the circuits that the file contains.
+   * - **state**
+     - REQUIRED. String. ``ACTIVE`` or ``INACTIVE``, as specified in :ref:`registry:ZK Registry Entry State`.
+   * - **valid_from**
+     - OPTIONAL. String. Full-date as defined in :rfc:`3339`. Start of the validity window of the entry.
+   * - **valid_until**
+     - OPTIONAL. String. Full-date as defined in :rfc:`3339`. End of the validity window of the entry.
+
+The following non-normative example is a ZK Registry entry for ``longfellow-libzk-v1``. The values in angle brackets are placeholders, not values.
+In ``constraints`` of the ``mso_mdoc`` format, the example shows the two members of the Longfellow circuit. ``issuerauth_protected_header`` is the hexadecimal CBOR encoding of the protected header of the issuer signature that the circuit requires. The value ``a10126`` is the encoding of ``{1: -7}``. ``max_mso_length`` is the maximum length of the Mobile Security Object that the circuit accepts. It is derived from the circuit parameters, and the example leaves its value as a placeholder. Other proof systems have their own members.
+
+.. literalinclude:: ../../examples/zk-registry-entry.json
+   :language: JSON
+
+ZK Registry Entry State
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The ``state`` of an entry is ``ACTIVE`` or ``INACTIVE``. The Wallet Instance and the Relying Party MUST use only the entries whose ``state`` is ``ACTIVE``.
+The ``valid_from`` and ``valid_until`` fields give the validity window of the entry.
+
+Circuit File Distribution
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The entry references its circuit files and does not contain them, because inline circuits would add several megabytes to each signed response and each change of a circuit would require a new signature over it. This specification does not fix the host that serves the circuit files.
+
+Each ``uri`` of the ``files`` of the ``circuit_bundle`` MUST carry an integrity suffix, ``#integrity=`` followed by the integrity metadata of the file bytes as defined in Section 3 of [`W3C-SRI`_]. The entry is delivered in a JWT signed by the Federation Trust Anchor, as specified in :ref:`registry:Content Negotiation and Signed Representation`, and the digest in the integrity suffix extends this authenticity to the circuit file.
+
+Longfellow Circuit Identifier Check
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The Wallet Instance and the Relying Party run this check on each circuit file of an entry whose ``system`` is ``longfellow-libzk-v1``, before they use the file. The check takes the circuit file, its ``uri`` and the ``circuit_bundle_id`` of the entry. The computation of the circuit identifier ``circuit_hash`` is the one of [`LONGFELLOW-LIBRARY`_], while the proof system and the proof format are defined in [`LONGFELLOW`_].
+
+1. The Wallet Instance and the Relying Party MUST verify the integrity digest of the file bytes against the integrity suffix of the ``uri``, as defined in :ref:`registry:Circuit File Distribution`. A circuit file that fails this check MUST NOT be used.
+2. It is RECOMMENDED that the Wallet Instance and the Relying Party recompute ``circuit_hash`` from the circuits contained in the file, as defined in the files ``lib/sumcheck/circuit_id.h`` and ``lib/circuits/mdoc/mdoc_circuit_id.cc`` of [`LONGFELLOW-LIBRARY`_].
+3. When ``circuit_hash`` is recomputed, its value MUST equal the ``circuit_bundle_id`` of the entry. A circuit file whose ``circuit_hash`` differs from ``circuit_bundle_id`` MUST NOT be used.
+
+ZK Registry Retrieval
+^^^^^^^^^^^^^^^^^^^^^
+
+The Federation Trust Anchor MUST publish the ZK Registry at one endpoint, whose URL is the absolute URL published under the ``zk_registry`` key of the Registry Discovery document. The endpoint MUST accept HTTP GET on that URL, and on that URL followed by one path segment, the ``zkSystemId`` of an entry percent-encoded as defined in :rfc:`3986`. Without the path segment, the response carries every entry of the ZK Registry. With it, the response carries the entry that has that ``zkSystemId``. The endpoint uses the content negotiation and the signed representation of :ref:`registry:Content Negotiation and Signed Representation`.
+
+A successful response is a JWS in compact serialization. The Federation Trust Anchor MUST sign each response on its own, as stated in :ref:`registry:Digital Credentials Catalog Retrieval`.
+
+All Entries
+"""""""""""
+
+The Federation Trust Anchor MUST respond to a request without the path segment with HTTP 200. The request defines no query parameter and no pagination. The response carries every entry of the ZK Registry, whatever its ``state``, and a client selects the ``ACTIVE`` entries as stated in :ref:`registry:ZK Registry Entry State`.
+
+The payload of the response MUST contain the fields in :ref:`table_zk_registry_collection_payload`.
+
+.. _table_zk_registry_collection_payload:
+.. list-table:: Payload of a ZK Registry Response for All Entries
+   :class: longtable
+   :header-rows: 1
+   :widths: 30 70
+
+   * - **Field Name**
+     - **Description**
+   * - **id**
+     - REQUIRED. Unique identifier of the ZK Registry.
+   * - **version**
+     - REQUIRED. The version of the ZK Registry.
+   * - **last_modified**
+     - REQUIRED. The timestamp indicating when the content of the ZK Registry was last updated.
+   * - **iss**
+     - REQUIRED. Issuer identifier of the ZK Registry.
+   * - **iat**
+     - REQUIRED. Unix time at which this response JWT was issued, as defined in :rfc:`7519`. ``last_modified`` records the last change of the ZK Registry content. ``iat`` records the issuance of this JWT.
+   * - **zk_systems**
+     - REQUIRED. Array of the entries of the ZK Registry. Each element contains the fields of :ref:`table_zk_registry_entry`.
+
+The following non-normative example requests all the entries of the ZK Registry.
+
+.. literalinclude:: ../../examples/zk-registry-request.http
+   :language: http
+
+Single Entry
+""""""""""""
+
+The Federation Trust Anchor MUST respond to a request with the path segment with HTTP 200 when the ``zkSystemId`` identifies an entry of the ZK Registry, and with HTTP 404 when no entry has that ``zkSystemId``.
+
+The payload of the response MUST contain the fields in :ref:`table_zk_registry_entry_payload`.
+
+.. _table_zk_registry_entry_payload:
+.. list-table:: Payload of a ZK Registry Response for a Single Entry
+   :class: longtable
+   :header-rows: 1
+   :widths: 30 70
+
+   * - **Field Name**
+     - **Description**
+   * - **iss**
+     - REQUIRED. Issuer identifier of the ZK Registry. The value MUST be the same as ``iss`` in :ref:`table_zk_registry_collection_payload`.
+   * - **iat**
+     - REQUIRED. See ``iat`` in :ref:`table_zk_registry_collection_payload`.
+   * - **zk_system**
+     - REQUIRED. The ZK Registry entry identified by the path, with the fields of :ref:`table_zk_registry_entry`. The entry MUST be identical to the element of ``zk_systems`` that has the same ``zkSystemId`` in the response for all entries.
+
+The following non-normative example requests the entry of the ZK Registry whose ``zkSystemId`` is ``longfellow-libzk-v1_6_1_4096_2945_137e5a75ce72735a37c8a72da1a8a0a5df8d13365c2ae3d2c2bd6a0e7197c7c6``.
+
+.. literalinclude:: ../../examples/zk-registry-entry-request.http
+   :language: http
+
 Digital Credentials Catalog
 ---------------------------
 
@@ -1280,6 +1449,9 @@ The Data Identifiers that carry this information through the onboarding, and the
    * - ``schemaId``
      - The Attestation Scheme Provider, through the ``SchemaMeta`` registered in the :ref:`registry:Catalogue of Attestations`
      - :ref:`onboarding-system:Schema Provisioning`
+   * - ``zkSystemIds``
+     - The Federation Trust Anchor
+     - Not an onboarding process. See :ref:`registry:ZK Registry Usage`
    * - ``issuers``
      - Each element derives from the Digital Credentials that a Credential Issuer declares in its registration data, with the issuance capabilities it offers for each of them
      - :ref:`onboarding-system:Entity Registration` and :ref:`onboarding-system:Entity Update`
@@ -1456,6 +1628,8 @@ Each element of the ``credentials`` array contains at least the following inform
     - REQUIRED. Unique identifier of the Digital Credential type. For PID it MUST be ``pid`` and for IT-Wallet ID MUST be ``eid``.
   * - **schemaId**
     - REQUIRED. UUID of the ``SchemaMeta`` in the :ref:`registry:Catalogue of Attestations` for this Credential type. It MUST equal the ``id`` of that ``SchemaMeta``.
+  * - **zkSystemIds**
+    - OPTIONAL. Array of strings. Each element is the ``zkSystemId`` of an entry of the :ref:`registry:ZK Registry` that the Credential type admits.
   * - **state**
     - REQUIRED. State of this versioned entry of the Credential type. It MUST be one of:
 
@@ -1557,6 +1731,11 @@ Each element of the ``credentials`` array contains at least the following inform
 .. note::
   The union of ``credential_type`` and ``version`` MUST be unique in the Credential Catalog.
 
+The following non-normative excerpt of a versioned entry shows four of its first-level fields, ``credential_type``, ``version``, ``schemaId`` and ``zkSystemIds``, and omits the others. Its values are illustrative.
+
+.. literalinclude:: ../../examples/zk-registry-catalog-excerpt.json
+   :language: JSON
+
 The following non-normative example is one page of a collection response, decoded as JSON for both the header and the payload.
 
 .. literalinclude:: ../../examples/catalog-example-header.json
@@ -1603,6 +1782,7 @@ As shown in Figure :ref:`fig_registry_relationships`, the registry components ar
 3. **AS Registry** ↔ **DC Catalog**: Credential types reference AS capabilities for data source validation.
 4. **DC Catalog** ↔ **Taxonomy**: Credential entries specify domains and purposes from the taxonomy for discovery and authorization.
 5. **Schema Registry** ↔ **DC Catalog**: Credential types reference to the Schema Registry for data discovery and validation.
+6. **DC Catalog** ↔ **ZK Registry**: Credential types list the ZK Registry entries that they admit, in the ``zkSystemIds`` field of the versioned entry.
 
 .. _fig_registry_relationships:
 .. plantuml:: plantuml/registry-relationships.puml
