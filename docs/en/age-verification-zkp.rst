@@ -35,6 +35,9 @@ The following non-normative example shows a ``DeviceRequest`` with a ``zkRequest
 .. literalinclude:: ../../examples/shared/av-zkp-device-request.txt
    :language: text
 
+.. note::
+  The example keeps the ``version`` ``"1.0"`` of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_]. Section 10.2.2 of [`ISO18013-5-2ED`_] requires the ``version`` ``"1.1"`` when any ``DocRequestInfo`` element, including ``zkRequest``, is present, and in that case requires a ``deviceRequestInfo`` that contains ``useCases``. A ``DeviceRequest`` that carries a ``zkRequest`` therefore has ``version`` ``"1.1"`` and a ``deviceRequestInfo`` under [`ISO18013-5-2ED`_].
+
 Response and Processing
 -----------------------
 
@@ -43,12 +46,20 @@ Response and Processing
 
 The Wallet Instance returns the proof in the ``zkDocuments`` of the ``DeviceResponse`` defined in Section 10.3.4 of [`ISO18013-5-2ED`_] and Section A.8 of [`AV-BLUEPRINT-ANNEX-A`_]. In the ``documentData`` of each ``ZkDocument``, the Wallet Instance MUST include ``msoX5chain`` and MUST set ``zkSystemId`` to the ``zkSystemId`` of one ``ZkSystemSpec`` of the request. The ``msoX5chain`` is needed because the issuer public key is a public input of the proof.
 
+In the ``documentData``, the Wallet Instance MUST carry the disclosed elements in ``issuerSigned`` and MUST NOT include ``deviceSigned``. The values in ``issuerSigned`` are a public input of the proof, and the Relying Party does not know them from its request. Longfellow supports no device-signed elements, because its circuit signs the ``DeviceAuthentication`` with an empty ``DeviceNameSpaces``, as defined in ``lib/circuits/mdoc/mdoc_witness.h`` of [`LONGFELLOW-LIBRARY`_]. The Relying Party MUST build the session transcript embedded in the ``DeviceAuthentication`` from the transport, as specified in :ref:`remote-flow:ISO/IEC-mdoc Profile`, and MUST NOT take it from the response.
+
 The ``proof`` is serialized as specified in Section 7 of [`LONGFELLOW`_].
 
-The following non-normative example shows a ``DeviceResponse`` with ``zkDocuments``, in CBOR diagnostic notation. The values are those of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_], and the certificate chain and the proof are abbreviated.
+.. note::
+  Section 10.3.4 of [`ISO18013-5-2ED`_] adds the member ``docRequestIds`` to ``ZkDocument``, with the positions of the ``DocRequest`` elements that the ``ZkDocument`` satisfies, and recommends its presence. This appendix does not profile ``docRequestIds`` yet, and the example below does not carry it.
+
+The following non-normative example shows a ``DeviceResponse`` with ``zkDocuments``, in CBOR diagnostic notation. The values are those of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_], except ``deviceSigned``, and the certificate chain and the proof are abbreviated.
 
 .. literalinclude:: ../../examples/shared/av-zkp-device-response.txt
    :language: text
+
+.. note::
+  The example of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_] carries ``deviceSigned`` as an empty map, presumably to mirror the empty ``DeviceNameSpaces`` that the Longfellow circuit signs in the ``DeviceAuthentication``. An empty map is not valid under Section 10.3.4 of [`ISO18013-5-2ED`_], because ``ZkNameSpaces`` contains at least one namespace. The example above omits ``deviceSigned``, as required in :ref:`age-verification-zkp:\`\`zkDocuments\`\``.
 
 Wallet Instance Processing
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -60,13 +71,14 @@ The Wallet Instance and the Relying Party MAY cache the content of the ZK Regist
 ZK Proof Verification
 ^^^^^^^^^^^^^^^^^^^^^
 
-The Relying Party Backend MUST perform the following checks on each ``ZkDocument`` of Section 10.3.4 of [`ISO18013-5-2ED`_] and Section A.8 of [`AV-BLUEPRINT-ANNEX-A`_], in this order.
+The Relying Party Backend MUST perform the following checks on each ``ZkDocument`` of Section 10.3.4 of [`ISO18013-5-2ED`_] and Section A.8 of [`AV-BLUEPRINT-ANNEX-A`_], in this order. The checks profile the inspection procedure for ``ZkDocument`` of Section 12.8 of [`ISO18013-5-2ED`_].
 
 1. The ``zkSystemId`` of the ``documentData`` is one of the ``zkSystemId`` values of the request, and it references an ``ACTIVE`` entry of the ZK Registry.
-2. The ``circuit_hash`` of that entry is accepted by the ZK Registry, as specified in :ref:`registry:ZK Registry`.
-3. The ``timestamp`` of the ``documentData`` differs from the clock of the Relying Party Backend by at most five minutes.
-4. The ``msoX5chain`` of the ``documentData`` validates against the Trusted List of Attestation Providers, as specified in :ref:`credential-data-model-av:Issuer Validation`. The Relying Party Backend takes the issuer public key from the validated ``msoX5chain``.
-5. The ``proof`` verifies.
+2. The ``docType`` of the ``documentData`` equals the ``docType`` of the corresponding ``DocRequest``, i.e. ``eu.europa.ec.av.1``.
+3. The ``circuit_hash`` of that entry is accepted by the ZK Registry, as specified in :ref:`registry:ZK Registry`.
+4. The ``timestamp`` of the ``documentData`` differs from the clock of the Relying Party Backend by at most five minutes.
+5. The ``msoX5chain`` of the ``documentData`` validates against the Trusted List of Attestation Providers, as specified in :ref:`credential-data-model-av:Issuer Validation`. The Relying Party Backend takes the issuer public key from the validated ``msoX5chain``.
+6. The ``proof`` verifies with the disclosed elements of ``issuerSigned``, the issuer public key, the session transcript built by the Relying Party and the ``timestamp`` as public inputs.
 
 Notice that the Relying Party Backend does not reject a plain mdoc presentation only because it is not a Zero-Knowledge Proof, as stated in Section A.9 of [`AV-BLUEPRINT-ANNEX-A`_].
 

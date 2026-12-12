@@ -1209,6 +1209,7 @@ ZK Registry
 
 The **ZK Registry** is the registry of the zero-knowledge proof systems that Wallet Instances and Relying Parties use to present a Digital Credential with a zero-knowledge proof.
 It has one entry per ZK system. Each entry binds the proof system, its parameters, the credential formats that the circuit bundle applies to, together with the circuit bundle itself.
+As required by Section 10.2.7 of [`ISO18013-5-2ED`_], the proof system of each entry retains at least all the security and privacy functionality of the mdoc.
 
 Relying Parties use the ZK Registry content to accept or to reject a presentation.
 Any zk-SNARK arithmetic circuit depends on the credential format, on the issuer signature header, on the maximum length of the Mobile Security Object and on the number of disclosed attributes. Therefore, the binding between circuits and credential types is many-to-many. The latter is enforced as follows: each entry in the ``credentials`` Array of the :ref:`registry:Digital Credentials Catalog` references all its eligible ZK systems through the field ``zkSystemIds``.
@@ -1243,7 +1244,7 @@ An entry is a JSON object with the fields of the following table.
    * - **system_spec_uri**
      - REQUIRED. String. URI of the specification of the proof system, for example the Longfellow draft [`LONGFELLOW`_].
    * - **params**
-     - REQUIRED. Object. Parameters of the proof system, as the ``params`` of a ``ZkSystemSpec`` of Section 10.2.7 of [`ISO18013-5-2ED`_]. That standard leaves their content out of scope. For ``longfellow-libzk-v1``, the members are the following, as listed in Section A.8 of [`AV-BLUEPRINT-ANNEX-A`_]:
+     - REQUIRED. Object. Parameters of the proof system, as the ``params`` of a ``ZkSystemSpec`` of Section 10.2.7 of [`ISO18013-5-2ED`_]. That standard leaves their content out of scope, and recommends that their values are only arrays, maps, text strings, integers and booleans. For ``longfellow-libzk-v1``, the members are the following, as listed in Section A.8 of [`AV-BLUEPRINT-ANNEX-A`_]:
 
        * **circuit_hash**: REQUIRED. String. SHA-256 digest that identifies the circuit, in hexadecimal.
        * **num_attributes**: REQUIRED. Integer. Number of disclosed attributes of the circuit.
