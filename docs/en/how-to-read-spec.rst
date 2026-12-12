@@ -69,7 +69,7 @@ The specification is organized into the following major sections:
   Open source releases.
 
 - **Section** :ref:`appendix:Appendix`:
-  Supplementary technical details. Mobile Application Instance, e-Service PDND, the PDND e-Service Template, and Test Plans are sections of this Appendix.
+  Supplementary technical details. Mobile Application Instance, e-Service PDND, the PDND e-Service Template, Zero-Knowledge Proof Systems, and Test Plans are sections of this Appendix.
 
 
 Reading Paths by Role

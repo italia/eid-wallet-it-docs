@@ -138,9 +138,6 @@ The following figure illustrates the low-level flow compliant with ISO 18013-5 f
 **Step 8**: The Relying Party Instance MUST prepare a ``SessionEstablishment`` message containing ``EReaderKey.Pub`` and the encrypted ``DeviceRequest``. Every ``DocRequest`` in the ``DeviceRequest`` MUST contain its own ``readerAuth`` signed over ``ReaderAuthentication``. The ``SessionEstablishment`` envelope MUST NOT be described as signed. The ``SessionEstablishment`` message MUST be encrypted using the session keys derived in the previous step (:ref:`PPR-002 <test-plans-proximity-presentation:Proximity Credential Verifier Test Matrix>`).
 The established session MAY be later terminated based on the conditions as detailed in [`ISO18013-5`_ #12.2.4].
 
-.. note::
-  When the Age Verification attestation is the only credential requested, ``readerAuth`` is not required. See :ref:`age-verification-rulebook:Verifier-Trust Exemption`.
-
 A Zero-Knowledge Proof request and response in this flow are specified in :ref:`zkp-presentation:Zero-Knowledge Proof Presentation`.
 
 Below are non-normative examples using the diagnostic notation of a CBOR-encoded EUDIW and National ``DeviceRequest``. Each decoded request is encrypted inside ``SessionEstablishment``.
@@ -171,9 +168,6 @@ The Wallet Instance validating the *mdoc reader* certificate chain MUST select e
 
 **Step 11**: After successful *mdoc reader* authentication, the Wallet Instance MUST execute authorization under the selected path before consent.
 Authentication and Authorization for that path are specified in :ref:`trust-evaluation:Selection at Presentation`.
-
-.. note::
-  When the Age Verification attestation is the only credential requested, the Wallet Instance does not authenticate or authorize the Relying Party. See :ref:`age-verification-rulebook:Verifier-Trust Exemption`.
 
 Authentication and binding failures are terminal.
 

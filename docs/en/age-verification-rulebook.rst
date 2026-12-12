@@ -5,7 +5,7 @@
 Age Verification Attestation Rulebook
 =====================================
 
-This rulebook defines the Age Verification attestation, which is the Proof of Age attestation of [`AV-BLUEPRINT-ANNEX-A`_]. The data model of the attestation is specified in [`AV-BLUEPRINT-ANNEX-A`_], and its architecture in [`AV-BLUEPRINT-ARCHITECTURE`_]. This rulebook cites them instead of duplicating their content.
+This rulebook defines the Age Verification attestation, which is the Proof of Age attestation of [`AV-BLUEPRINT-ANNEX-A`_]. The data model of the attestation is specified in [`AV-BLUEPRINT-ANNEX-A`_], and its architecture in [`AV-BLUEPRINT-ARCHITECTURE`_]. This rulebook cites them instead of duplicating their content. The structure of this rulebook follows the EUDI attestation rulebook template, version 1.6 [`EUDI-RULEBOOK-TEMPLATE`_].
 
 Introduction
 ------------
@@ -60,7 +60,10 @@ Conditional Attributes and Metadata
 
 The Age Verification attestation defines no conditional attributes and no metadata, so its attributes are those of the tables above.
 
-This chapter profiles the encoding of the Proof of Age attestation of [`AV-BLUEPRINT-ANNEX-A`_] for IT-Wallet.
+Attestation Encoding
+--------------------
+
+The encoding of the Proof of Age attestation of [`AV-BLUEPRINT-ANNEX-A`_] for IT-Wallet is as follows.
 
 The Age Verification attestation MUST be encoded in mdoc-CBOR format and MUST adopt unchanged the document type and namespace ``eu.europa.ec.av.1``, the attribute set and the crypto suites of Sections A.4.1, A.4.2 and A.7 of [`AV-BLUEPRINT-ANNEX-A`_]. For the document type and the attribute set, Section A.4 of [`AV-BLUEPRINT-ANNEX-A`_] prevails over :ref:`credential-data-model:mdoc-CBOR Credential Format`, so the Age Verification attestation carries no ``issuing_*`` element. The rest of the mdoc-CBOR Credential Format applies.
 
@@ -72,7 +75,7 @@ The following non-normative example is an Age Verification attestation in mdoc-C
 Attestation Usage
 -----------------
 
-This section profiles the usage of the Proof of Age attestation of [`AV-BLUEPRINT-ANNEX-A`_] for IT-Wallet, by each role that uses it. The requirements of the Relying Party are in :ref:`age-verification-rulebook:Relying Party`, those of the Wallet Instance in :ref:`age-verification-rulebook:Wallet Instance`, and those of the Attestation Provider in :ref:`age-verification-rulebook:Attestation Provider`.
+The usage of the Proof of Age attestation of [`AV-BLUEPRINT-ANNEX-A`_] for IT-Wallet is set out by role. The requirements of the Relying Party are in :ref:`age-verification-rulebook:Relying Party`, those of the Wallet Instance in :ref:`age-verification-rulebook:Wallet Instance`, those of the Attestation Provider in :ref:`age-verification-rulebook:Attestation Provider`, and those of the Federation Trust Anchor in :ref:`age-verification-rulebook:Federation Trust Anchor`.
 
 Relying Party
 ^^^^^^^^^^^^^
@@ -86,7 +89,7 @@ The Relying Party MUST set ``zkRequired`` to ``false``, so that the plain mdoc f
 Wallet Instance
 ^^^^^^^^^^^^^^^
 
-The Wallet Instance MUST support the presentation of the Age Verification attestation with a Longfellow Zero-Knowledge Proof, as specified in :ref:`zkp-presentation:Longfellow`. When the Wallet Instance cannot generate a Zero-Knowledge Proof, or the Relying Party does not request one, the Wallet Instance MUST present the Age Verification attestation as a plain mdoc, as specified in :ref:`remote-flow:Remote Flow` and :ref:`proximity-flow:Proximity Flow`.
+The Wallet Instance MUST support the presentation of the Age Verification attestation with a Longfellow Zero-Knowledge Proof, as specified in :ref:`zk-proof-systems:Longfellow`. When the Wallet Instance cannot generate a Zero-Knowledge Proof, or the Relying Party does not request one, the Wallet Instance MUST present the Age Verification attestation as a plain mdoc, as specified in :ref:`remote-flow:Remote Flow` and :ref:`proximity-flow:Proximity Flow`.
 
 Relying Party-Trust Exemption
 """""""""""""""""""""""""""""
@@ -113,7 +116,12 @@ Attestation Provider
 
 The Attestation Provider MUST issue the Age Verification attestation, as defined in Annex A of [`AV-BLUEPRINT-ANNEX-A`_], in batches with a ``batch_size`` of at least 10. Section 3.4.1 of [`AV-BLUEPRINT-ARCHITECTURE`_] requires the system to support the issuance of attestations in batches.
 
-The ``batch_size`` in ``batch_credential_issuance`` is one value per Credential Issuer, as specified in :ref:`credential-issuer-metadata:Metadata for openid_credential_issuer`. A Credential Issuer that issues the Age Verification attestation MSUT issue this Credential type in batches. Because this rulebook requires batch issuance, the ``batch_credential_issuance`` parameter is REQUIRED in the metadata of the Credential Issuer, as specified in the same section.
+The ``batch_size`` in ``batch_credential_issuance`` is one value per Credential Issuer, as specified in :ref:`credential-issuer-metadata:Metadata for openid_credential_issuer`. A Credential Issuer that issues the Age Verification attestation MUST issue this Credential type in batches. Because this rulebook requires batch issuance, the ``batch_credential_issuance`` parameter is REQUIRED in the metadata of the Credential Issuer, as specified in the same section.
+
+Federation Trust Anchor
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The Federation Trust Anchor MUST list in the ``zkSystemIds`` of the Catalog entry of ``eu.europa.ec.av.1`` at least one ``ACTIVE`` ZK Registry entry, and only entries whose ``system`` is ``longfellow-libzk-v1``, as specified in :ref:`registry:Digital Credentials Catalog Structure`.
 
 Trust Anchors
 -------------

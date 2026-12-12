@@ -1238,7 +1238,7 @@ An entry is a JSON object with the fields of the following table.
    * - **Field Name**
      - **Description**
    * - **zkSystemId**
-     - REQUIRED. String. Identifier of the entry, unique within the ZK Registry. It is the value used in the ``zkSystemId`` of requests and responses. The Federation Trust Anchor MUST build it as ``<system>_<p1>_..._<pn>_<circuit_bundle_id>``, where ``<system>`` is the value of ``system``, ``<p1>`` to ``<pn>`` are the values of the members of ``params`` other than the circuit identifier, in the order that the description of ``params`` fixes for the proof system, and ``<circuit_bundle_id>`` is the value of ``circuit_bundle_id``. The Wallet Instance and the Relying Party MUST compare ``zkSystemId`` as an opaque string and MUST NOT parse it, and they take the parameters from ``params``. For ``longfellow-libzk-v1``, the template gives the identifiers of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_].
+     - REQUIRED. String. Identifier of the entry, unique within the ZK Registry. It is the value used in the ``zkSystemId`` of requests and responses. The Federation Trust Anchor MUST build it as ``<system>_<p1>_..._<pn>_<circuit_bundle_id>``, where ``<system>`` is the value of ``system``, ``<p1>`` to ``<pn>`` are the values of the members of ``params`` other than the circuit identifier, in the order that the section of the proof system in :ref:`zk-proof-systems:Zero-Knowledge Proof Systems` fixes, and ``<circuit_bundle_id>`` is the value of ``circuit_bundle_id``. The Wallet Instance and the Relying Party MUST compare ``zkSystemId`` as an opaque string and MUST NOT parse it, and they take the parameters from ``params``. For ``longfellow-libzk-v1``, the template gives the identifiers of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_].
    * - **system**
      - REQUIRED. String. Identifier of the proof system, for example ``longfellow-libzk-v1``.
    * - **system_spec_uri**
@@ -1249,8 +1249,6 @@ An entry is a JSON object with the fields of the following table.
        * **circuit_hash**: REQUIRED. String. SHA-256 digest that identifies the circuit, in hexadecimal.
        * **num_attributes**: REQUIRED. Integer. Number of disclosed attributes of the circuit.
        * **version**, **block_enc_hash** and **block_enc_sig**: REQUIRED. Integer. Parameters of the circuit, which identify it together with ``circuit_hash``.
-
-       In ``zkSystemId``, the parameters of ``longfellow-libzk-v1`` are in the order ``version``, ``num_attributes``, ``block_enc_hash``, ``block_enc_sig``.
    * - **credential_formats**
      - REQUIRED. Non-empty array of objects, one for each credential format that the circuit bundle applies to. Each object contains the following members:
 
@@ -1271,7 +1269,9 @@ An entry is a JSON object with the fields of the following table.
    * - **valid_until**
      - OPTIONAL. String. Full-date as defined in :rfc:`3339`. End of the validity window of the entry.
 
-The following non-normative example is a ZK Registry entry for ``longfellow-libzk-v1``. The values in angle brackets are placeholders, not values.
+The section of each proof system in :ref:`zk-proof-systems:Zero-Knowledge Proof Systems` defines its circuit identifier check and the order of its parameters in ``zkSystemId``.
+
+The following non-normative example is a ZK Registry entry for ``longfellow-libzk-v1``, whose proof system is specified in :ref:`zk-proof-systems:Longfellow`. The values in angle brackets are placeholders, not values.
 In ``constraints`` of the ``mso_mdoc`` format, the example shows the two members of the Longfellow circuit. ``issuerauth_protected_header`` is the hexadecimal CBOR encoding of the protected header of the issuer signature that the circuit requires. The value ``a10126`` is the encoding of ``{1: -7}``. ``max_mso_length`` is the maximum length of the Mobile Security Object that the circuit accepts. It is derived from the circuit parameters, and the example leaves its value as a placeholder. Other proof systems have their own members.
 
 .. literalinclude:: ../../examples/zk-registry-entry.json
@@ -1289,15 +1289,6 @@ Circuit File Distribution
 The entry references its circuit files and does not contain them, because inline circuits would add several megabytes to each signed response and each change of a circuit would require a new signature over it. This specification does not fix the host that serves the circuit files.
 
 Each ``uri`` of the ``files`` of the ``circuit_bundle`` MUST carry an integrity suffix, ``#integrity=`` followed by the integrity metadata of the file bytes as defined in Section 3 of [`W3C-SRI`_]. The entry is delivered in a JWT signed by the Federation Trust Anchor, as specified in :ref:`registry:Content Negotiation and Signed Representation`, and the digest in the integrity suffix extends this authenticity to the circuit file.
-
-Longfellow Circuit Identifier Check
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-The Wallet Instance and the Relying Party run this check on each circuit file of an entry whose ``system`` is ``longfellow-libzk-v1``, before they use the file. The check takes the circuit file, its ``uri`` and the ``circuit_bundle_id`` of the entry. The computation of the circuit identifier ``circuit_hash`` is the one of [`LONGFELLOW-LIBRARY`_], while the proof system and the proof format are defined in [`LONGFELLOW`_].
-
-1. The Wallet Instance and the Relying Party MUST verify the integrity digest of the file bytes against the integrity suffix of the ``uri``, as defined in :ref:`registry:Circuit File Distribution`. A circuit file that fails this check MUST NOT be used.
-2. It is RECOMMENDED that the Wallet Instance and the Relying Party recompute ``circuit_hash`` from the circuits contained in the file, as defined in the files ``lib/sumcheck/circuit_id.h`` and ``lib/circuits/mdoc/mdoc_circuit_id.cc`` of [`LONGFELLOW-LIBRARY`_].
-3. When ``circuit_hash`` is recomputed, its value MUST equal the ``circuit_bundle_id`` of the entry. A circuit file whose ``circuit_hash`` differs from ``circuit_bundle_id`` MUST NOT be used.
 
 ZK Registry Retrieval
 ^^^^^^^^^^^^^^^^^^^^^
