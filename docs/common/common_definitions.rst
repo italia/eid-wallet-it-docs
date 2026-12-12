@@ -59,6 +59,7 @@
 .. _ISO18013-5-2ED: https://github.com/ISOWG10/ISO-18013/blob/main/Working%20Documents/Working%20Draft%20ISO_IEC_18013-5_second-edition_CD_ballot_resolution_v3.pdf
 .. _AV-BLUEPRINT-ANNEX-A: https://ageverification.dev/av-doc-technical-specification/docs/annexes/annex-A/annex-A-av-profile/
 .. _AV-BLUEPRINT-ARCHITECTURE: https://ageverification.dev/av-doc-technical-specification/docs/architecture-and-technical-specifications/
+.. _EUDI-RULEBOOK-TEMPLATE: https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/main/template/attestation-rulebook-template.md
 .. _LONGFELLOW: https://www.ietf.org/archive/id/draft-irtf-cfrg-longfellow-00.html
 .. _LONGFELLOW-LIBRARY: https://github.com/google/longfellow-zk/tree/1424f50e4eacd50354f6743e57fb7a3a390ca7d7
 .. _ISO18013-7: https://www.iso.org/standard/92626.html

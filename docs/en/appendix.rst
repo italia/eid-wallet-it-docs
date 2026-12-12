@@ -13,7 +13,6 @@ Appendix
     mobile-application-instance.rst
     e-service-pdnd.rst
     e-service-pdnd-template.rst
-    age-verification-zkp.rst
     test-plans.rst
 
 .. only:: latex

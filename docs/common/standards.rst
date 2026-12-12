@@ -106,6 +106,8 @@ Digital Credential Data Format
       - EU Age Verification Blueprint, Annex A "Age Verification Profile" (normative). No version label.
     * - `AV-BLUEPRINT-ARCHITECTURE`_
       - EU Age Verification Blueprint, "Operational, Security, Product, and Architecture Specifications". No version label.
+    * - `EUDI-RULEBOOK-TEMPLATE`_
+      - EUDI Wallet attestation rulebook template, version 1.6.
 
 
 Digital Credential Issuance

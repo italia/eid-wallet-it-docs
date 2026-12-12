@@ -17,6 +17,8 @@ In this section the following flows are described:
 - :ref:`remote-flow:Remote Flow`, where the User presents a Digital Credential to a web Relying Party Instance. The user-agent and the Wallet Instance can be on the same device (**Same Device Flow**) or on different devices (**Cross Device Flow**).
 - :ref:`proximity-flow:Proximity Flow`, where the User presents a Digital Credential to a mobile Relying Party Instance. The User interacts with a Verifier using proximity technologies such as QR Codes and Bluetooth Low Energy (BLE).
 
+The Zero-Knowledge Proof Presentation, specified in :ref:`zkp-presentation:Zero-Knowledge Proof Presentation`, profiles the request and the response of the :ref:`remote-flow:ISO/IEC-mdoc Profile` and of the :ref:`proximity-flow:Proximity Flow` for mdoc-CBOR Credentials.
+
 Identity matching, after cryptographic verification of a presented Digital Credential, is specified in :ref:`identity-matching`. Identity matching is not a presentation flow.
 Offline presentation and the storage of the bound private keys are specified in :ref:`wallet-solution-requirements:Keystore Requirements`.
 
@@ -26,5 +28,6 @@ Offline presentation and the storage of the bound private keys are specified in 
 
   remote-flow.rst
   proximity-flow.rst
+  zkp-presentation.rst
   identity-matching.rst
 

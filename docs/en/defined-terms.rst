@@ -457,6 +457,12 @@ Below is the description of acronyms and definitions which are useful for furthe
     **ZKP**
       Cryptographic proof that a statement is true without revealing any information beyond the truth of that statement.
 
+    **ZK system**
+      A proof system with its parameters, identified by a ``zkSystemId``, that a Relying Party can request and a Wallet Instance can use for a ZKP presentation.
+
+    **ZKP presentation**
+      Presentation of an mdoc in which the holder proves statements over its issuer-signed data with a Zero-Knowledge Proof, carried in ``zkRequest`` and ``zkDocuments``, instead of revealing the Mobile Security Object and the issuer signature.
+
 .. note::
    For any term not present in ARF 3.0.0, the IT-Wallet definition is provided as authoritative for the Italian context.
 

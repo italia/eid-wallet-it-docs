@@ -139,7 +139,9 @@ The following figure illustrates the low-level flow compliant with ISO 18013-5 f
 The established session MAY be later terminated based on the conditions as detailed in [`ISO18013-5`_ #12.2.4].
 
 .. note::
-  When the Age Verification attestation is the only credential requested, ``readerAuth`` is not required. See :ref:`age-verification-zkp:Verifier-Trust Exemption`.
+  When the Age Verification attestation is the only credential requested, ``readerAuth`` is not required. See :ref:`age-verification-rulebook:Verifier-Trust Exemption`.
+
+A Zero-Knowledge Proof request and response in this flow are specified in :ref:`zkp-presentation:Zero-Knowledge Proof Presentation`.
 
 Below are non-normative examples using the diagnostic notation of a CBOR-encoded EUDIW and National ``DeviceRequest``. Each decoded request is encrypted inside ``SessionEstablishment``.
 
@@ -165,16 +167,13 @@ The following non-normative example is the National Trust Framework ``DeviceRequ
 
 **Step 10**: Upon receiving the ``SessionEstablishment`` message, the Wallet Instance MUST decrypt it using the shared session key. The Wallet Instance MUST validate either every ``readerAuth`` in every ``DocRequest`` or the ``readerAuthAll`` over its ``ReaderAuthentication`` data. The unprotected COSE ``x5chain`` header (label ``33``) MUST contain the end-entity reader certificate first and the certificate chain up to but excluding the selected Trust Anchor.
 
-.. note::
-  When the Age Verification attestation is the only credential requested, the Wallet Instance does not validate ``readerAuth`` or ``readerAuthAll``, and ignores them when present. See :ref:`age-verification-zkp:Verifier-Trust Exemption`.
-
 The Wallet Instance validating the *mdoc reader* certificate chain MUST select exactly one trust path before authorization: EUDIW uses the WRPAC and applicable Lists of Trusted Entities according to :ref:`trust-evaluation:EUDIW Authentication`. National uses the Relying Party authentication certificate and Authentication Trust Anchor.
 
 **Step 11**: After successful *mdoc reader* authentication, the Wallet Instance MUST execute authorization under the selected path before consent.
 Authentication and Authorization for that path are specified in :ref:`trust-evaluation:Selection at Presentation`.
 
 .. note::
-  When the Age Verification attestation is the only credential requested, the Wallet Instance does not authenticate or authorize the Relying Party. See :ref:`age-verification-zkp:Verifier-Trust Exemption`.
+  When the Age Verification attestation is the only credential requested, the Wallet Instance does not authenticate or authorize the Relying Party. See :ref:`age-verification-rulebook:Verifier-Trust Exemption`.
 
 Authentication and binding failures are terminal.
 
@@ -185,9 +184,6 @@ For EUDIW intermediation, the Wallet Instance MUST display the intermediated Rel
 For the National direct path it MUST use validated Trust Mark transparency claims (:ref:`trust-evaluation:Authorization`, and :ref:`trust-evaluation:User Transparency`).
 
 **Step 12**: The User reviews the validated path-specific transparency data and requested attributes and then approves or refuses the presentation. The Wallet Instance MUST NOT require the User approval before authentication and authorization succeed, except where an expressly permitted authorization override applies.
-
-.. note::
-  When the Age Verification attestation is the only credential requested, the User approves or refuses the presentation without Relying Party authentication and authorization, and the Wallet Instance shows that the Relying Party is not verified. See :ref:`age-verification-zkp:Verifier-Trust Exemption`.
 
 .. admonition:: Box C
 
