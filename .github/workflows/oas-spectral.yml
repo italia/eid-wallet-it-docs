@@ -17,7 +17,7 @@ on:
 jobs:
   spectral-oas3:
     name: Run Spectral on OAS3
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Check out repository
@@ -25,13 +25,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install Yarn
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y yarn
-
       - name: Install Spectral CLI
-        run: yarn global add @stoplight/spectral-cli
+        run: npm install -g @stoplight/spectral-cli
 
       - name: Download the latest Spectral Ruleset of the National Interoperability Model (Italian Guidelines Full)
         run: wget https://github.com/italia/api-oas-checker-rules/releases/latest/download/spectral.yml -O spectral.yml
