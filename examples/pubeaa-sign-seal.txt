@@ -4,8 +4,7 @@ AccessCertificate cert = {
     serialNumber: "0x6354A56B5D...",
 
     signature: AlgorithmIdentifier {
-      oid: "1.2.840.113549.1.1.11",                       // sha256WithRSAEncryption
-      params: NULL
+      oid: "1.2.840.10045.4.3.2"                          // ecdsa-with-SHA256
     },
 
     issuer: DistinguishedName {                           // Issuer attributes for legal person
@@ -29,8 +28,8 @@ AccessCertificate cert = {
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: "1.2.840.113549.1.1.1",                      // rsaEncryption
-        params: NULL
+        oid: "1.2.840.10045.2.1",                         // id-ecPublicKey
+        params: "1.2.840.10045.3.1.7"                   // P-256
       },
 
       subjectPublicKey: "BASE64(SPKI_PUBLIC_KEY_BYTES)"
@@ -140,8 +139,7 @@ AccessCertificate cert = {
   },
 
   signatureAlgorithm: AlgorithmIdentifier {
-    oid: "1.2.840.113549.1.1.11",                         // MUST match/align with tbsCertificate.signature
-    params: NULL
+    oid: "1.2.840.10045.4.3.2"                            // ecdsa-with-SHA256; MUST match/align with tbsCertificate.signature
   },
 
   signatureValue: "BASE64(SIGN(issuerPrivateKey, DER(tbsCertificate)))"
