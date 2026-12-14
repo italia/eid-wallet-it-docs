@@ -5,111 +5,129 @@
 Zero-Knowledge Proof Presentation
 =================================
 
-The **ZKP Presentation** is a profile of the ``DeviceRequest`` and ``DeviceResponse`` of [`ISO18013-5-2ED`_], as used by the :ref:`remote-flow:ISO/IEC-mdoc Profile` of the DC API and by the :ref:`proximity-flow:Proximity Flow`, for mdoc-CBOR Credentials.
+The **ZKP Presentation** profiles the Zero-Knowledge Proof extension of the ``DeviceRequest`` and ``DeviceResponse`` of [`ISO18013-5-2ED`_] for mdoc-CBOR Credentials. It applies to the :ref:`remote-flow:ISO/IEC-mdoc Profile` of the DC API and to the :ref:`proximity-flow:Proximity Flow`, when the Wallet Instance can produce a Zero-Knowledge Proof for a requested document and the Relying Party can verify it.
 
-This section applies when the Wallet Instance can produce a Zero-Knowledge Proof for a requested document and the Relying Party can verify it.
+In a ZKP Presentation, the Relying Party lists in the request the ZK systems that it accepts. The Wallet Instance selects one of them, and returns the disclosed elements together with a proof that they come from a valid Credential bound to the Wallet Instance, instead of the Mobile Security Object and the issuer signature. The Relying Party verifies the proof against the issuer public key and the session transcript.
 
-The content of ``deviceSigned``, the public inputs and the proof checks of each ZK system are specified in its section of :ref:`zk-proof-systems:Zero-Knowledge Proof Systems`.
+Each ZK system is an entry of the :ref:`registry:ZK Registry`. Its proof system specifies the content of ``issuerSigned`` and ``deviceSigned``, the public inputs and the proof verification, in its section of :ref:`zk-proof-systems:Zero-Knowledge Proof Systems`. Whether a Credential type requires a Zero-Knowledge Proof is specified in its rulebook.
 
 .. note::
-  [`OpenID4VP`_] is out of scope, because no ZK request is defined for it.
+  [`OpenID4VP`_] is out of scope, because it defines no Zero-Knowledge Proof request.
 
 ``zkRequest``
 -------------
 
-The ``zkRequest`` is defined in Section 10.2.7 of [`ISO18013-5-2ED`_], and the ZKP Presentation adds the following rules.
+A Relying Party that requests a Zero-Knowledge Proof MUST carry a ``zkRequest``, as defined in Section 10.2.7 of [`ISO18013-5-2ED`_], in the ``requestInfo`` of each ``ItemsRequest`` of the ``DeviceRequest``. The table below defines the ``zkRequest`` data elements.
 
-The Relying Party sends the ``zkRequest``, and the Wallet Instance receives it.
+.. list-table:: ``zkRequest`` members
+    :widths: 25 75
+    :header-rows: 1
 
-A Relying Party that requests a Zero-Knowledge Proof carries the ``zkRequest`` in the ``requestInfo`` of each ``ItemsRequest`` of the ``DeviceRequest``. The ``zkRequest`` is used in the DC API, as specified in :ref:`remote-flow:ISO/IEC-mdoc Profile`, and in the proximity flow, as specified in :ref:`proximity-flow:Proximity Flow`.
+    * - **Member**
+      - **Description**
+    * - ``systemSpecs``
+      - REQUIRED. Non-empty array of ``ZkSystemSpec``, one for each accepted ZK Registry entry.
+    * - ``zkRequired``
+      - REQUIRED. Boolean. If ``true``, only a ``ZkDocument`` satisfies the ``DocRequest``. It MUST be set as the rulebook of the Credential type requires.
+    * - ``ZkSystemSpec.zkSystemId``
+      - REQUIRED. String. It MUST be set to the ``zkSystemId`` of the ZK Registry entry. Two ``ZkSystemSpec`` with a different ``system`` or ``params`` MUST NOT have the same ``zkSystemId`` within a ``DeviceRequest``.
+    * - ``ZkSystemSpec.system``
+      - REQUIRED. String. It MUST be set to the ``system`` of the ZK Registry entry.
+    * - ``ZkSystemSpec.params``
+      - REQUIRED. Map. It MUST be set to the ``params`` of the ZK Registry entry. [`ISO18013-5-2ED`_] makes it optional; this specification requires it, because ``params`` identifies the circuit.
 
-The ``zkSystemId`` of each ``ZkSystemSpec`` is the identifier of an entry of the :ref:`registry:ZK Registry`.
+The Relying Party MUST list only the ZK Registry entries that are ``ACTIVE``, as specified in :ref:`registry:ZK Registry Entry State`, and that the Catalog entry of the Credential type references in ``zkSystemIds``, as specified in :ref:`registry:Digital Credentials Catalog Structure`.
 
-The Relying Party MUST list only the ZK Registry entries that are ``ACTIVE``, as specified in :ref:`registry:ZK Registry Entry State`, and that are referenced by the ``zkSystemIds`` of the Catalog entry of the Credential type, as specified in :ref:`registry:Digital Credentials Catalog Structure`. For each listed entry, the Relying Party MUST copy its ``system`` and ``params`` into the ``ZkSystemSpec``.
-
-The following non-normative example shows a ``DeviceRequest`` with a ``zkRequest``, in CBOR diagnostic notation. The values are taken from the Age Verification use case, as in Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_]. The third and fourth ``ZkSystemSpec`` are omitted.
+The following non-normative example is a ``DeviceRequest`` with a ``zkRequest``, in CBOR diagnostic notation. It is taken from Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_] for the Age Verification attestation, and omits the third and fourth ``ZkSystemSpec``.
 
 .. literalinclude:: ../../examples/shared/av-zkp-device-request.txt
    :language: text
 
 .. note::
-  The example keeps the ``version`` ``"1.0"`` of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_]. Section 10.2.2 of [`ISO18013-5-2ED`_] requires the ``version`` ``"1.1"`` when any ``DocRequestInfo`` element, including ``zkRequest``, is present, and in that case requires a ``deviceRequestInfo`` that contains ``useCases``. A ``DeviceRequest`` that carries a ``zkRequest`` therefore has ``version`` ``"1.1"`` and a ``deviceRequestInfo`` under [`ISO18013-5-2ED`_].
-
-``zkDocuments``
----------------
-
-The ``zkDocuments`` are defined in Section 10.3.4 of [`ISO18013-5-2ED`_], and the ZKP Presentation adds the following rules.
-
-The Wallet Instance returns the proof in the ``zkDocuments`` of the ``DeviceResponse``, as specified for the DC API in :ref:`remote-flow:ISO/IEC-mdoc Profile` and for the proximity flow in :ref:`proximity-flow:Proximity Flow`.
-
-The Wallet Instance MUST include the ``msoX5chain`` in the ``documentData`` of each ``ZkDocument``. The ``msoX5chain`` is needed because the issuer public key is a public input of the proof.
-
-The Wallet Instance MUST set the ``zkSystemId`` of the ``documentData`` to the ``zkSystemId`` of one ``ZkSystemSpec`` of the request.
-
-.. note::
-  Section 10.3.4 of [`ISO18013-5-2ED`_] adds the member ``docRequestIds`` to ``ZkDocument``, with the positions of the ``DocRequest`` elements that the ``ZkDocument`` satisfies, and recommends its presence. This section does not profile ``docRequestIds``, and the example below omits it.
-
-The following non-normative example shows a ``DeviceResponse`` with ``zkDocuments``, in CBOR diagnostic notation. The values are taken from the Age Verification use case, as in Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_]. The example omits ``deviceSigned``, and it abbreviates the certificate chain and the proof.
-
-.. literalinclude:: ../../examples/shared/av-zkp-device-response.txt
-   :language: text
+  The example keeps the ``version`` ``"1.0"`` of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_]. Section 10.2.2 of [`ISO18013-5-2ED`_] requires the ``version`` ``"1.1"`` and a ``deviceRequestInfo`` that contains ``useCases`` when any ``DocRequestInfo`` element, such as ``zkRequest``, is present.
 
 Wallet Instance Processing
 --------------------------
 
-The Wallet Instance runs this algorithm before proving, to decide whether each ``ZkSystemSpec`` of the ``zkRequest`` references a ZK Registry entry that it can use for the proof. The algorithm applies to the ``zkRequest`` of the DC API, as specified in :ref:`remote-flow:ISO/IEC-mdoc Profile`, and of the proximity flow, as specified in :ref:`proximity-flow:Proximity Flow`.
+Prior to generating the response, the Wallet Instance runs the following algorithm on the ``zkRequest`` to select the ``ZkSystemSpec`` elements that reference a ZK Registry entry it can use.
 
 Inputs
 ^^^^^^
 
-- ``ZkSystemSpecs``: the list of ``ZkSystemSpec`` elements of the ``zkRequest``, as specified in :ref:`zkp-presentation:\`\`zkRequest\`\``.
-- ``Registry``: the content of the ZK Registry, as specified in :ref:`registry:ZK Registry`.
+- ``ZkSystemSpecs``: the ``ZkSystemSpec`` elements of the ``zkRequest``.
+- ``Registry``: the content of the :ref:`registry:ZK Registry`.
 
-The Wallet Instance and the Relying Party MAY keep the content of the ``Registry`` for at most 24 hours, and MAY use the kept content instead of retrieving the ``Registry`` for each presentation.
+The Wallet Instance and the Relying Party MAY keep the content of the ``Registry`` for at most 24 hours, and MAY use it instead of retrieving the ``Registry`` for each presentation.
 
 Outputs
 ^^^^^^^
 
-The working variable is:
-
-- ``Entry``: the entry of the ``Registry`` selected for the ``ZkSystemSpec`` under evaluation, as specified in step 1.
-
-The output variables are:
-
-- ``RemainingZkSystemSpecs``: the ``ZkSystemSpec`` elements of the ``ZkSystemSpecs`` that are not discarded by steps 1 to 4.
-- ``Result``: ``PASSED`` when ``RemainingZkSystemSpecs`` holds at least one ``ZkSystemSpec``, and ``FAILED`` when it holds none.
-
-The consequence of the result ``FAILED`` for the presentation is not specified in this section.
+- ``RemainingZkSystemSpecs``: the ``ZkSystemSpec`` elements that pass steps 1 to 4.
+- ``Result``: ``PASSED`` when ``RemainingZkSystemSpecs`` is not empty, ``FAILED`` otherwise. The consequence of ``FAILED`` is specified in the rulebook of the Credential type.
 
 Steps
 ^^^^^
 
-Steps 1 to 4 run for each ``ZkSystemSpec`` of the ``ZkSystemSpecs``. A ``ZkSystemSpec`` that fails a step is discarded, and the remaining steps are not run for it. The algorithm continues with the other ``ZkSystemSpec`` elements.
+Steps 1 to 4 run for each ``ZkSystemSpec``. A ``ZkSystemSpec`` that fails a step is discarded, and the algorithm continues with the next one.
 
-1. **Select the entry.** Select the entry of the ``Registry`` whose ``zkSystemId`` equals the ``zkSystemId`` of the ``ZkSystemSpec``, as specified in :ref:`registry:ZK Registry Structure`. If no entry matches, the ``ZkSystemSpec`` is discarded.
-2. **Check the state.** The Wallet Instance MUST check that the ``state`` of the ``Entry`` is ``ACTIVE``, as specified in :ref:`registry:ZK Registry Entry State`. If the ``state`` is not ``ACTIVE``, the ``ZkSystemSpec`` is discarded.
-3. **Check the system.** The Wallet Instance MUST check that the ``system`` of the ``ZkSystemSpec`` matches the ``system`` of the ``Entry``. If they do not match, the ``ZkSystemSpec`` is discarded.
-4. **Check the parameters.** The Wallet Instance MUST check that the ``params`` of the ``ZkSystemSpec`` match the ``params`` of the ``Entry``. If they do not match, the ``ZkSystemSpec`` is discarded.
-5. **Return the result.** The Result is ``PASSED`` or ``FAILED``, as defined in Outputs.
+1. **Select the entry.** The Wallet Instance selects the ``Entry`` of the ``Registry`` whose ``zkSystemId`` equals the ``zkSystemId`` of the ``ZkSystemSpec``. If none matches, the ``ZkSystemSpec`` is discarded.
+2. **Check the state.** The Wallet Instance MUST check that the ``state`` of the ``Entry`` is ``ACTIVE``, as specified in :ref:`registry:ZK Registry Entry State`.
+3. **Check the system.** The Wallet Instance MUST check that the ``system`` of the ``ZkSystemSpec`` equals the ``system`` of the ``Entry``.
+4. **Check the parameters.** The Wallet Instance MUST check that the ``params`` of the ``ZkSystemSpec`` equal the ``params`` of the ``Entry``.
+5. **Return the result.** The Wallet Instance returns ``RemainingZkSystemSpecs`` and ``Result``.
+
+The Wallet Instance then applies the checks of the proof system of the selected entry, in its section of :ref:`zk-proof-systems:Zero-Knowledge Proof Systems`.
+
+``zkDocuments``
+---------------
+
+The Wallet Instance MUST returns each proven in Zero-Knowledge document as a ``ZkDocument`` in the ``zkDocuments`` array of the ``DeviceResponse``, as defined in Section 10.3.4 of [`ISO18013-5-2ED`_]. As required there, the Wallet Instance MAY return a ``ZkDocument`` instead of a ``Document`` only when the ``zkRequest`` of the ``DocRequest`` lists the ZK system used. The table below defines the ``zkDocuments`` data structure.
+
+.. list-table:: ``ZkDocument`` members
+    :widths: 25 75
+    :header-rows: 1
+
+    * - **Member**
+      - **Description**
+    * - ``documentData``
+      - REQUIRED. ``ZkDocumentData`` encoded as tagged CBOR bytes (``#6.24``). It contains the members below, over which the proof is computed.
+    * - ``documentData.docType``
+      - REQUIRED. String. It MUST be set to the ``docType`` of the satisfied ``DocRequest``.
+    * - ``documentData.zkSystemId``
+      - REQUIRED. String. It MUST be set to the ``zkSystemId`` of one ``ZkSystemSpec`` of the ``zkRequest``.
+    * - ``documentData.timestamp``
+      - REQUIRED. ``tdate``. Time at which the Wallet Instance performs the time-dependent validity checks of the Credential.
+    * - ``documentData.issuerSigned``
+      - OPTIONAL. Disclosed issuer-signed elements, each as ``elementIdentifier`` and ``elementValue``. The proof system specifies whether it is present.
+    * - ``documentData.deviceSigned``
+      - OPTIONAL. Disclosed device-signed elements. The proof system specifies whether it is present.
+    * - ``documentData.msoX5chain``
+      - REQUIRED. Certificate chain of the issuer. [`ISO18013-5-2ED`_] makes it optional; this specification requires it, because the issuer public key is a public input of the proof.
+    * - ``proof``
+      - REQUIRED. Byte string. The proof, encoded as its proof system specifies.
+    * - ``docRequestIds``
+      - OPTIONAL. Positions of the ``DocRequest`` elements that the ``ZkDocument`` satisfies. Section 10.3.4 of [`ISO18013-5-2ED`_] recommends it. This specification does not profile it yet.
+
+The following non-normative example is a ``DeviceResponse`` with ``zkDocuments``, in CBOR diagnostic notation. It is taken from Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_] for the Age Verification attestation. It omits ``deviceSigned`` and ``docRequestIds``, and abbreviates the certificate chain and the proof.
+
+.. literalinclude:: ../../examples/shared/av-zkp-device-response.txt
+   :language: text
 
 ZK Proof Verification
 ---------------------
 
-The checks profile the inspection procedure for ``ZkDocument`` of Section 12.8 of [`ISO18013-5-2ED`_].
+The Relying Party Backend MUST perform the following checks on each ``ZkDocument``, in this order. They profile the inspection procedure for ``ZkDocument`` of Section 12.8 of [`ISO18013-5-2ED`_].
 
-The Relying Party Backend MUST perform the following checks on each ``ZkDocument`` returned in the ``zkDocuments``, in this order.
-
-1. **Check the request.** The ``zkSystemId`` of the ``documentData`` is one of the ``zkSystemId`` values of the ``zkRequest``. That ``zkSystemId`` references an ``ACTIVE`` entry of the :ref:`registry:ZK Registry`.
+1. **Check the request.** The ``zkSystemId`` of the ``documentData`` is one of those of the ``zkRequest``, and references an ``ACTIVE`` entry of the :ref:`registry:ZK Registry`.
 2. **Check the document type.** The ``docType`` of the ``documentData`` equals the ``docType`` of the corresponding ``DocRequest``.
 3. **Check the timestamp.** The ``timestamp`` of the ``documentData`` differs from the clock of the Relying Party Backend by at most five minutes.
-4. **Check the issuer.** The ``msoX5chain`` of the ``documentData`` validates against the signing trust anchor of the Credential type, as its rulebook specifies. The Relying Party Backend takes the issuer public key from the validated ``msoX5chain``.
-5. **Verify the proof.** The ``proof`` is verified as specified in the section of the ZK system of the entry in :ref:`zk-proof-systems:Zero-Knowledge Proof Systems`. For ``longfellow-libzk-v1``, this is specified in :ref:`zk-proof-systems:Longfellow`.
+4. **Check the issuer.** The ``msoX5chain`` validates against the trust anchor that the rulebook of the Credential type specifies. The issuer public key is taken from the validated ``msoX5chain``.
+5. **Verify the proof.** The ``proof`` verifies as its proof system specifies in :ref:`zk-proof-systems:Zero-Knowledge Proof Systems`, with the session transcript of :ref:`zkp-presentation:Session Transcript`.
 
 Session Transcript
-------------------
+^^^^^^^^^^^^^^^^^^
 
-The Relying Party MUST build the session transcript embedded in the ``DeviceAuthentication`` from the flow in use. The Relying Party MUST NOT take the session transcript from the response.
+The proof covers the ``DeviceAuthentication``, which embeds the session transcript. The Relying Party MUST build the session transcript from the flow in use:
 
-For the DC API, the session transcript is as specified in :ref:`remote-flow:ISO/IEC-mdoc Profile`, with the handover of Annex C of [`ISO18013-7`_].
-
-For the proximity flow, the session transcript is the ``SessionTranscript`` of Section 9.1.5.1 "Session transcript" of [`ISO18013-5`_], as used in :ref:`proximity-flow:Proximity Flow`.
+- for the DC API, as specified in :ref:`remote-flow:ISO/IEC-mdoc Profile`, with the handover of Annex C of [`ISO18013-7`_];
+- for the proximity flow, as the ``SessionTranscript`` of Section 9.1.5.1 of [`ISO18013-5`_].

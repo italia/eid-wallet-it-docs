@@ -7,8 +7,6 @@ Zero-Knowledge Proof Systems
 
 This appendix specifies the mechanisms of the proof systems that the :ref:`zkp-presentation:Zero-Knowledge Proof Presentation` uses. A ``ZkSystemSpec`` refers to a proof system through an entry of the :ref:`registry:ZK Registry`.
 
-Each proof system has one section in this appendix.
-
 Longfellow
 ----------
 
@@ -26,9 +24,9 @@ The ``proof`` is serialized as specified in Section 7 of [`LONGFELLOW`_].
 Longfellow Disclosed Elements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The Wallet Instance MUST carry the disclosed elements in ``issuerSigned`` in the ``documentData`` of each ``ZkDocument``. The values in ``issuerSigned`` are a public input of the proof, and the Relying Party cannot know them from its request.
+The Wallet Instance MUST carry the disclosed elements in ``issuerSigned`` in the ``documentData`` of each ``ZkDocument``. The values in ``issuerSigned`` are a public input of the proof.
 
-The Wallet Instance MUST NOT include ``deviceSigned`` in the ``documentData``. Longfellow supports no device-signed elements, because its circuit signs the ``DeviceAuthentication`` with an empty ``DeviceNameSpaces``, as defined in ``lib/circuits/mdoc/mdoc_witness.h`` of [`LONGFELLOW-LIBRARY`_].
+The Wallet Instance MUST NOT include ``deviceSigned`` in the ``documentData``. Longfellow supports no device-signed elements, because its arithmetic circuit alredy uses the signd ``DeviceAuthentication`` as defined in ``lib/circuits/mdoc/mdoc_witness.h`` of [`LONGFELLOW-LIBRARY`_].
 
 .. note::
   The example of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_] carries ``deviceSigned`` as an empty map. An empty map is not valid under Section 10.3.4 of [`ISO18013-5-2ED`_], because ``ZkNameSpaces`` contains at least one namespace. The example of :ref:`zkp-presentation:\`\`zkDocuments\`\`` omits ``deviceSigned``, as this subsection requires.
