@@ -58,7 +58,7 @@ Each structure in the tables below MUST include the components of its table, exc
     * - **system**
       - *(tstr)*. ZK system type. The Relying Party MUST set ``system`` to the ``system`` of the ZK Registry entry. The value SHOULD be collision resistant. [`ISO18013-5-2ED`_ #10.2.7]
     * - **params**
-      - *(map)*. Parameters of the ZK system, with ``tstr`` keys. The Relying Party MUST include in ``params`` every member of the ``params`` of the ZK Registry entry, with the same value. Its values are as specified for the ``params`` of that entry, in :ref:`table_zk_registry_entry`. The Relying Party MAY add members only when the rulebook of the Credential type defines them. [`ISO18013-5-2ED`_ #10.2.7] makes ``params`` optional. This specification requires ``params``. The reason is that ``params`` identifies the circuit.
+      - *(map)*. Parameters of the ZK system, with ``tstr`` keys. The Relying Party MUST include in ``params`` every member of the ``params`` of the ZK Registry entry other than ``circuit_uri``, with the same value. Its values are as specified for the ``params`` of that entry, in :ref:`table_zk_registry_entry`. The Relying Party MAY add members only when the rulebook of the Credential type defines them. [`ISO18013-5-2ED`_ #10.2.7] makes ``params`` optional. This specification requires ``params``. The reason is that ``params`` identifies the circuit.
 
 The Relying Party MUST list only the ZK Registry entries that are ``ACTIVE``, as specified in :ref:`registry:ZK Registry Entry State`, and that the Catalog entry of the Credential type references in ``zkSystemIds``, as specified in :ref:`registry:Digital Credentials Catalog Structure`.
 
@@ -97,7 +97,7 @@ Steps 1 to 4 run for each ``ZkSystemSpec``. A ``ZkSystemSpec`` that fails a step
 1. **Select the entry.** The Wallet Instance selects the ``Entry`` of the ``Registry`` whose ``zkSystemId`` equals the ``zkSystemId`` of the ``ZkSystemSpec``. If none matches, the ``ZkSystemSpec`` is discarded.
 2. **Check the state.** The Wallet Instance MUST check that the ``state`` of the ``Entry`` is ``ACTIVE``, as specified in :ref:`registry:ZK Registry Entry State`.
 3. **Check the system.** The Wallet Instance MUST check that the ``system`` of the ``ZkSystemSpec`` equals the ``system`` of the ``Entry``.
-4. **Check the parameters.** The Wallet Instance MUST check that every member of the ``params`` of the ``Entry`` is present in the ``params`` of the ``ZkSystemSpec`` with the same value. Additional members are allowed only when the rulebook of the Credential type defines them.
+4. **Check the parameters.** The Wallet Instance MUST check that every member of the ``params`` of the ``Entry`` other than ``circuit_uri`` is present in the ``params`` of the ``ZkSystemSpec`` with the same value. Additional members are allowed only when the rulebook of the Credential type defines them.
 5. **Return the result.** The Wallet Instance returns ``RemainingZkSystemSpecs`` and ``Result``.
 
 The Wallet Instance then applies the checks of the proof system of the selected entry, in its section of :ref:`zk-proof-systems:Zero-Knowledge Proof Systems`.

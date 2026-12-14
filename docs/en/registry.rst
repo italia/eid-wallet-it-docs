@@ -77,7 +77,7 @@ The IT-Wallet ecosystem has six national registries. The first five provide the 
 3. **Authentic Source Registry**: Registered Authentic Source (AS) with their declared capabilities, available claims and verification endpoints.
 4. **Schema Registry**: Authoritative list of Credential Schemas.
 5. **Digital Credentials Catalog**: Available Credential types with their metadata and issuance information.
-6. **ZK Registry**: Zero-knowledge proof systems and circuit bundles used to present a Credential with a Zero-Knowledge Proof.
+6. **ZK Registry**: Zero-knowledge proof systems and circuits used to present a Credential with a Zero-Knowledge Proof.
 
 The national registries are maintained by the Federation Trust Anchor under the Supervisory Body to ensure consistency, security, and regulatory compliance.
 The five semantic and discovery registries are populated by the onboarding processes described in :ref:`onboarding-system:Onboarding Processes`, and they are read both during the onboarding and during the operational phases.
@@ -1208,7 +1208,7 @@ ZK Registry
 -----------
 
 The **ZK Registry** is the registry of the zero-knowledge proof systems that Wallet Instances and Relying Parties use to present a Digital Credential with a zero-knowledge proof.
-It has one entry per ZK system. Each entry binds the proof system, its parameters, the credential formats that the circuit bundle applies to, together with the circuit bundle itself.
+It has one entry per ZK system. Each entry binds the proof system, its parameters, including the reference to its circuit file, and the credential formats that the circuit applies to.
 
 Relying Parties use the ZK Registry content to accept or to reject a presentation.
 Any zk-SNARK arithmetic circuit depends on the credential format, on the issuer signature header, on the maximum length of the Mobile Security Object and on the number of disclosed attributes. Therefore, the binding between circuits and credential types is many-to-many. The latter is enforced as follows: each entry in the ``credentials`` Array of the :ref:`registry:Digital Credentials Catalog` references all its eligible ZK systems through the field ``zkSystemIds``.
@@ -1221,7 +1221,7 @@ The Federation Trust Anchor maintains the ZK Registry, provides its entries and 
 The main Entities interacting with the ZK Registry are:
 
   - **Wallet Instances**: they check the entry of a ZK system before they generate a proof with it.
-  - **Relying Parties**: they copy the ``system`` and the ``params`` of an entry into their requests, and they use the entries to accept or to reject a presentation.
+  - **Relying Parties**: they copy the ``system`` and the ``params`` of an entry, except ``circuit_uri``, into their requests, and they use the entries to accept or to reject a presentation.
 
 ZK Registry Structure
 ^^^^^^^^^^^^^^^^^^^^^
@@ -1240,30 +1240,19 @@ An entry is a JSON object with the fields of the following table.
      - REQUIRED. String. Identifier of the entry, unique within the ZK Registry and assigned by the Federation Trust Anchor. It is the value used in the ``zkSystemId`` of requests and responses. The Wallet Instance and the Relying Party MUST compare ``zkSystemId`` as an opaque string and MUST NOT parse it, and they take the parameters from ``params``.
    * - **system**
      - REQUIRED. String. Identifier of the proof system, for example ``longfellow-libzk-v1``.
-   * - **system_spec_uri**
-     - REQUIRED. String. URI of the specification of the proof system, for example the Longfellow draft [`LONGFELLOW`_].
    * - **params**
-     - REQUIRED. Object. Parameters of the proof system, as the ``params`` of a ``ZkSystemSpec`` of Section 10.2.7 of [`ISO18013-5-2ED`_]. That standard leaves their content out of scope, and recommends that their values are only arrays, maps, text strings, integers and booleans. Its members are specific to each proof system, except the following one, which applies to every proof system:
+     - REQUIRED. Object. Parameters of the proof system, as the ``params`` of a ``ZkSystemSpec`` of Section 10.2.7 of [`ISO18013-5-2ED`_]. That standard leaves their content out of scope, and recommends that their values are only arrays, maps, text strings, integers and booleans. The following members apply to every proof system:
 
-       * **num_attributes**: OPTIONAL. Integer. Maximum number of attributes that the verification logic of the circuit can disclose. Each proof system specifies, in its section of :ref:`zk-proof-systems:Zero-Knowledge Proof Systems`, whether the member is required and how the number of disclosed attributes relates to it.
+       * **circuit_hash**: REQUIRED. String. Identifier of the circuit of the entry, computed as its proof system specifies.
+       * **circuit_uri**: REQUIRED. String. URI of the circuit file of the entry, with the integrity suffix of :ref:`registry:Circuit File Distribution`. The Relying Party does not copy it into the ``params`` of a ``ZkSystemSpec``.
+       * **num_attributes**: OPTIONAL. Integer. Maximum number of attributes that the verification logic of the circuit can disclose. Each proof system specifies whether the member is required and how the number of disclosed attributes relates to it.
 
-       For ``longfellow-libzk-v1``, the other members are the following, as listed in Section A.8 of [`AV-BLUEPRINT-ANNEX-A`_]:
-
-       * **circuit_hash**: REQUIRED. String. SHA-256 digest that identifies the circuit, in hexadecimal.
-       * **version**, **block_enc_hash** and **block_enc_sig**: REQUIRED. Integer. Parameters of the circuit, which identify it together with ``circuit_hash``.
+       Each proof system specifies its other members in its section of :ref:`zk-proof-systems:Zero-Knowledge Proof Systems`.
    * - **credential_formats**
-     - REQUIRED. Non-empty array of objects, one for each credential format that the circuit bundle applies to. Each object contains the following members:
+     - REQUIRED. Non-empty array of objects, one for each credential format that the circuit applies to. Each object contains the following members:
 
        * **format**: REQUIRED. String. Identifier of the credential format, for example ``mso_mdoc``.
        * **constraints**: OPTIONAL. Object. Constraints that the circuit imposes on the credential. Its members are specific to each proof system.
-   * - **circuit_bundle**
-     - REQUIRED. Object. Circuit bundle of the entry, with the following members:
-
-       * **circuit_bundle_id**: REQUIRED. String. Identifier of the circuit bundle. A bundle made of more than one circuit has one identifier, computed over the ordered identifiers of its circuits. For ``longfellow-libzk-v1``, ``circuit_bundle_id`` equals ``circuit_hash``.
-       * **files**: REQUIRED. Array of objects, one for each file of the bundle. Each object contains the following members:
-
-         * **uri**: REQUIRED. String. URI of the file, with the integrity suffix of :ref:`registry:Circuit File Distribution`.
-         * **circuit_ids**: CONDITIONAL. Array of strings. REQUIRED only when the circuits of the bundle are in more than one file: the identifiers of the circuits that the file contains.
    * - **state**
      - REQUIRED. String. ``ACTIVE`` or ``INACTIVE``, as specified in :ref:`registry:ZK Registry Entry State`.
    * - **valid_from**
@@ -1288,9 +1277,9 @@ The ``valid_from`` and ``valid_until`` fields give the validity window of the en
 Circuit File Distribution
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The entry references its circuit files and does not contain them, because inline circuits would add several megabytes to each signed response and each change of a circuit would require a new signature over it. This specification does not fix the host that serves the circuit files.
+The entry references its circuit file and does not contain it, because inline circuits would add several megabytes to each signed response and each change of a circuit would require a new signature over it. This specification does not fix the host that serves the circuit file.
 
-Each ``uri`` of the ``files`` of the ``circuit_bundle`` MUST carry an integrity suffix, ``#integrity=`` followed by the integrity metadata of the file bytes as defined in Section 3 of [`W3C-SRI`_]. The entry is delivered in a JWT signed by the Federation Trust Anchor, as specified in :ref:`registry:Content Negotiation and Signed Representation`, and the digest in the integrity suffix extends this authenticity to the circuit file.
+The ``circuit_uri`` of the ``params`` MUST carry an integrity suffix, ``#integrity=`` followed by the integrity metadata of the file bytes as defined in Section 3 of [`W3C-SRI`_]. The entry is delivered in a JWT signed by the Federation Trust Anchor, as specified in :ref:`registry:Content Negotiation and Signed Representation`, and the digest in the integrity suffix extends this authenticity to the circuit file.
 
 ZK Registry Retrieval
 ^^^^^^^^^^^^^^^^^^^^^
