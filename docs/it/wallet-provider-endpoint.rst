@@ -78,7 +78,7 @@ Richiesta di Revoca dell'Istanza di Wallet
 Per revocare un'Istanza di Wallet attiva, una richiesta di revoca DEVE essere inviata utilizzando il metodo HTTP PATCH con Content-Type impostato su ``application/json``. Il corpo della richiesta DEVE contenere un parametro ``status`` impostato su ``REVOKED`` (:ref:`WP_147 <wallet-instance-optional-testcases>`).
 
 .. note::
-  Mentre PATCH è il metodo consigliato, la richiesta di revoca PUÒ anche essere inviata utilizzando il metodo POST, a seconda delle preferenze di implementazione.
+  Mentre PATCH è il metodo consigliato, la richiesta di revoca PUÒ anche essere inviata utilizzando il metodo PUT, a seconda delle preferenze di implementazione.
 
 Risposta alla Revoca dell'Istanza di Wallet
 """""""""""""""""""""""""""""""""""""""""""
