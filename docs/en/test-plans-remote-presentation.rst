@@ -21,7 +21,7 @@ This section provides the set of test cases designed for technical implementers 
     - **Expected Result**
   * - RPR-01
     - Same Device Flow
-    - Verify HTTP redirect (302) URL.
+    - Verify the HTML page exposes an href with the Authorization Request URL.
     - Relying Party issues a correct URL using the base url provided within its metadata.
   * - RPR-02
     - Cross Device Flow

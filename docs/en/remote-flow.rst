@@ -67,7 +67,7 @@ The details of each step shown in the previous picture are described below.
 
 The Relying Party MUST support both of the following remote flows (:ref:`RPR-84 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`):
 
-* **Same Device**: the Relying Party MUST provide the Wallet Instance with an HTTP URL using a redirect (``302``) or an HTML href (:ref:`RPR-01 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`).
+* **Same Device**: the Relying Party MUST provide an HTML page with an href that carries the Authorization Request URL (:ref:`RPR-01 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`).
 * **Cross Device**: the Relying Party MUST provide a ``QR Code`` which the User frames with the device camera or with the Wallet Instance (:ref:`RPR-03 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`).
 
 The Relying Party SHOULD invoke the Wallet Instance of the Wallet Solution that the User chooses.
@@ -85,7 +85,7 @@ When ``authorization_endpoint`` is absent, or when its value is not an HTTPS URL
 
 When the Relying Party does not support the Selection Page, or when Wallet metadata retrieval fails, the Relying Party MUST invoke the Wallet Instance with the scheme required above for that path.
 
-For a redirect flow, the Relying Party provides the user-agent with a JavaScript page inspecting the status endpoint and the Wallet Instance with a URL containing the Authorization Request. The Request Object is passed by reference only. The URL MUST contain ``client_id`` and ``request_uri``. The URL MUST NOT contain ``request``, as detailed in `OPENID4VC-HAIP`_.
+The Relying Party provides the user-agent with an HTML page that shows the QR Code or the href button pointing to the Authorization Request URL. That page MAY include JavaScript that inspects the status endpoint. The Request Object is passed by reference only. The URL MUST contain ``client_id`` and ``request_uri``. The URL MUST NOT contain ``request``, as detailed in `OPENID4VC-HAIP`_.
 
   In the **Cross Device Flow**, the Authorization Request is presented as a QR Code displayed to the User. The User scans the QR Code using the Wallet Instance and retrieves a URL.
   Below is represented a non-normative example of a QR Code issued by the Relying Party.
@@ -115,15 +115,15 @@ For a redirect flow, the Relying Party provides the user-agent with a JavaScript
 
   An official, self-contained HTML template for this **Cross Device** QR code page—including header, footer, accessibility, multilingual copy, and a configurable demonstrative payload—is provided in the :ref:`official-resources:HTML Components` section (**IT-Wallet Presentation QR Code Page**). It is linked from the wallet cards on the **IT-Wallet Selection Page** in the same section.
 
-  Conversely, in the **Same Device Flow**, the Relying Party uses an HTTP response redirect (with status code set to 302) or an HTML page with an href button (:ref:`WP_076–077 <wallet-credential-presentation-testcases>`).
+  Conversely, in the **Same Device Flow**, the Relying Party shows the User an HTML page with an href button that carries the Authorization Request URL (:ref:`WP_076–077 <wallet-credential-presentation-testcases>`). The User opens the Wallet Instance by activating that href.
   
     * For the EUDIW path, the URL uses ``client_id`` with the ``x509_hash`` prefix, ``eu-eaap://`` invocation, and ``request_uri``. 
     * For the National path it uses the ``openid_federation`` prefix.
   
   Below is a non-normative example with Request Object by reference:
 
-  .. literalinclude:: ../../examples/shared/remote-flow-same-device.http
-     :language: http
+  .. literalinclude:: ../../examples/shared/remote-flow-same-device.html
+     :language: html
 
 
 **Step 8**: The Wallet Instance evaluates the trust with the Relying Party using exactly the framework selected by the ``client_id`` prefix (:ref:`WP_078–080 <wallet-credential-presentation-testcases>`). 

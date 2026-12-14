@@ -642,6 +642,7 @@ Same-device
 
 - L'Utente clicca l':ref:`functionalities:Engagement Button` reso disponibile nel Touchpoint del Verificatore di Attestati Elettronici.
 - L’Utente seleziona la Soluzione Wallet con la quale procedere, attraverso un’interfaccia che DEVE seguire le indicazioni e le funzionalità previste per la Selection Page descritta nella sezione :ref:`functionalities:Autenticazione`.
+- L'Utente apre l'Istanza del Wallet attivando l'href sulla pagina HTML fornita dal Verificatore di Attestati Elettronici.
 - L'Utente accede all'Istanza del Wallet utilizzando la modalità di sblocco precedentemente impostata.
 - L'Utente prende visione dei propri dati di identificazione personale e/o degli Attributi richiesti per la presentazione, del nome del Verificatore di Attestati Elettronici che li richiede e delle relative eventuali informative. L'Utente sceglie se presentare o meno eventuali dati non obbligatori ai fini della presentazione (Divulgazione Selettiva). L'Utente dà il proprio consenso per poter proseguire oppure annulla l'operazione.
 - L'Utente autorizza l'operazione utilizzando la modalità di sblocco precedentemente impostata.

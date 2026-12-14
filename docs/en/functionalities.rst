@@ -643,6 +643,7 @@ Same-Device Mode
 
 - The User clicks the :ref:`functionalities:Engagement Button` provided on the Relying Party's Touchpoint.
 - The User selects the Wallet Solution to proceed with, through an interface that MUST follow the instructions and functionalities provided for the Selection Page described in the :ref:`functionalities:Authentication` section.
+- The User opens the Wallet Instance by activating the href on the HTML page provided by the Relying Party.
 - The User accesses their Wallet Instance using the unlock method previously set.
 - The User reviews the requested personal identification data and/or EAA data, the name of the requesting Relying Party, and any related policy. The User decides whether to present any non-mandatory data (Selective Disclosure). The User provides consent to proceed or cancels the operation.
 - The User authorizes the operation using the unlock method previously set.

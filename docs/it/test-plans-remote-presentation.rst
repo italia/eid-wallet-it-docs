@@ -21,7 +21,7 @@ Questa sezione fornisce l’insieme dei casi di test progettati per implementato
     - Risultato Atteso
   * - RPR-01
     - Flusso stesso dispositivo
-    - Verifica URL di redirect HTTP (302).
+    - Verifica che la pagina HTML esponga un href con l'URL dell'Authorization Request.
     - Il Relying Party emette un URL corretto utilizzando la base url fornita nei suoi metadati.
   * - RPR-02
     - Flusso tra dispositivi

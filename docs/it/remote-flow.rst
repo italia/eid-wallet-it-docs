@@ -66,7 +66,7 @@ I dettagli di ogni passaggio mostrato nell'immagine precedente sono descritti di
 
 La Relying Party DEVE supportare i seguenti flussi remoti (:ref:`RPR-84 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`):
 
-* **Same Device**: la Relying Party DEVE fornire un indirizzo HTTP all'Istanza del Wallet utilizzando un *redirect* (``302``) o un href HTML nella pagina web (:ref:`RPR-01 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
+* **Same Device**: la Relying Party DEVE fornire una pagina HTML con un href che trasporta l'URL dell'Authorization Request (:ref:`RPR-01 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
 * **Cross Device**: la Relying Party DEVE fornire un Codice QR che l'Utente inquadra con la fotocamera del proprio dispositivo oppure con l'Istanza del Wallet (:ref:`RPR-03 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
 
 La Relying Party DOVREBBE invocare l'Istanza del Wallet della Soluzione Wallet scelta dall'Utente.
@@ -84,7 +84,7 @@ Quando ``authorization_endpoint`` è assente, oppure quando il suo valore non è
 
 Quando la Relying Party non supporta la Selection Page, o quando il recupero dei metadata del Wallet non riesce, la Relying Party DEVE invocare l'Istanza del Wallet con lo schema richiesto sopra per quel percorso.
 
-La Relying Party fornisce allo user-agent una pagina JavaScript che ispeziona lo *state endpoint* e all'Istanza del Wallet un URL contenente l'Authorization Request. Il Request Object è passato solo per riferimento. L'URL DEVE contenere ``client_id`` e ``request_uri``. L'URL NON DEVE contenere ``request``, come dettagliato in `OPENID4VC-HAIP`_. 
+La Relying Party fornisce allo user-agent una pagina HTML che mostra il Codice QR o il pulsante href che punta all'URL dell'Authorization Request. Quella pagina PUÒ includere codice JavaScript che ispeziona lo Status Endpoint. Il Request Object è passato solo per riferimento. L'URL DEVE contenere ``client_id`` e ``request_uri``. L'URL NON DEVE contenere ``request``, come dettagliato in `OPENID4VC-HAIP`_.
 
   Nel **Flusso Cross Device**, l'URI dell'Authorization Request viene presentato attraverso un Codice QR mostrato all'Utente. L'Utente scansiona il Codice QR utilizzando l'Istanza del Wallet e recupera un URL.
   Di seguito è rappresentato un esempio non normativo di un Codice QR emesso dalla Relying Party.
@@ -114,15 +114,15 @@ La Relying Party fornisce allo user-agent una pagina JavaScript che ispeziona lo
 
   Un template HTML ufficiale e autoconsistente per questa pagina QR **Cross Device**—con header, footer, accessibilità, testi multilingua e payload dimostrativo configurabile—è disponibile nella sezione :ref:`official-resources:Componenti HTML` (**IT-Wallet Presentation QR Code Page**). È raggiungibile dalle card della **IT-Wallet Selection Page** nella stessa sezione.
 
-  Mentre, nel **Flusso Same Device**, la Relying Party risponde tramite HTTP Response Redirect (con codice di stato impostato a ``302``) o mostra all'utente una pagina html con un pulsante href (:ref:`WP_076–077 <wallet-credential-presentation-testcases>`).
+  Mentre, nel **Flusso Same Device**, la Relying Party mostra all'Utente una pagina HTML con un pulsante href che trasporta l'URL dell'Authorization Request (:ref:`WP_076–077 <wallet-credential-presentation-testcases>`). L'Utente apre l'Istanza del Wallet attivando quell'href.
 
     * Nel percorso EUDIW, l'URL usa ``client_id`` con il prefisso ``x509_hash``, l'invocazione ``eu-eaap://`` e ``request_uri``.
     * Nel percorso nazionale usa il prefisso ``openid_federation``.
 
   Di seguito è riportato un esempio non normativo per un Request Object by reference:
 
-  .. literalinclude:: ../../examples/shared/remote-flow-same-device.http
-     :language: http
+  .. literalinclude:: ../../examples/shared/remote-flow-same-device.html
+     :language: html
 
 
 **Passaggio 8**: L'Istanza del Wallet valuta la trust con la Relying Party usando esattamente il framework selezionato dal prefisso di ``client_id`` (:ref:`WP_078–080 <wallet-credential-presentation-testcases>`).
