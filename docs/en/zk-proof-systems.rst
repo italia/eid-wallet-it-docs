@@ -12,24 +12,21 @@ Longfellow
 
 The Longfellow proof system of [`LONGFELLOW`_] applies to mdoc-CBOR Credentials in the ZKP Presentation.
 
-Longfellow Proof System
-^^^^^^^^^^^^^^^^^^^^^^^
+Longfellow Request and Response
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The ``system`` of the ZK Registry entries and of the ``ZkSystemSpec`` elements for this proof system is ``longfellow-libzk-v1``. Its ``params`` and the construction of its ``zkSystemId`` are as specified in :ref:`registry:ZK Registry Structure`.
+The ``system`` of the ZK Registry entries and of the ``ZkSystemSpec`` elements for this proof system is ``longfellow-libzk-v1``. Its ``params`` are the ones of the ZK Registry entry, as specified in :ref:`registry:ZK Registry Structure`.
 
-In ``zkSystemId``, the parameters of ``longfellow-libzk-v1`` are in the order ``version``, ``num_attributes``, ``block_enc_hash``, ``block_enc_sig``.
+For ``longfellow-libzk-v1``, the ``num_attributes`` member of ``params`` is REQUIRED. Its value is the number of attributes that the circuit supports, as defined by the ``num_attributes`` field of ``ZkSpecStruct`` in ``lib/circuits/mdoc/mdoc_zk.h`` of [`LONGFELLOW-LIBRARY`_]. The ``num_attributes`` of the ``params`` MUST equal the number of requested attributes.
 
 The ``proof`` is serialized as specified in Section 7 of [`LONGFELLOW`_].
 
-Longfellow Disclosed Elements
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
 The Wallet Instance MUST carry the disclosed elements in ``issuerSigned`` in the ``documentData`` of each ``ZkDocument``. The values in ``issuerSigned`` are a public input of the proof.
 
-The Wallet Instance MUST NOT include ``deviceSigned`` in the ``documentData``. Longfellow supports no device-signed elements, because its arithmetic circuit alredy uses the signd ``DeviceAuthentication`` as defined in ``lib/circuits/mdoc/mdoc_witness.h`` of [`LONGFELLOW-LIBRARY`_].
+The Wallet Instance MUST NOT include ``deviceSigned`` in the ``documentData``. Longfellow supports no device-signed elements, because its arithmetic circuit already uses the signed ``DeviceAuthentication`` as defined in ``lib/circuits/mdoc/mdoc_witness.h`` of [`LONGFELLOW-LIBRARY`_].
 
 .. note::
-  The example of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_] carries ``deviceSigned`` as an empty map. An empty map is not valid under Section 10.3.4 of [`ISO18013-5-2ED`_], because ``ZkNameSpaces`` contains at least one namespace. The example of :ref:`zkp-presentation:\`\`zkDocuments\`\`` omits ``deviceSigned``, as this subsection requires.
+  The example of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_] carries ``deviceSigned`` as an empty map. An empty map is not valid under Section 10.3.4 of [`ISO18013-5-2ED`_], because ``ZkNameSpaces`` contains at least one namespace. The example of :ref:`zkp-presentation:ZKResponse` omits ``deviceSigned``, as this subsection requires.
 
 Longfellow Circuit Identifier Check
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -45,7 +42,7 @@ Longfellow Wallet Instance Verifications
 
 The Wallet Instance performs the following verifications for the Longfellow system before it generates the proof, in this order, as part of :ref:`zkp-presentation:Wallet Instance Processing`.
 
-1. **Select the ZkSystemSpec.** The Wallet Instance MUST select a ``ZkSystemSpec`` whose ``num_attributes`` equals the number of disclosed elements.
+1. **Select the ZkSystemSpec.** The Wallet Instance MUST select a ``ZkSystemSpec`` whose ``num_attributes`` equals the number of requested elements. When no ``ZkSystemSpec`` passes this step, the ``Result`` of :ref:`zkp-presentation:Wallet Instance Processing` is ``FAILED``.
 2. **Check the circuit file.** The Wallet Instance runs the :ref:`zk-proof-systems:Longfellow Circuit Identifier Check` on each circuit file of the entry of the selected ``ZkSystemSpec``, before it uses the file.
 
 Longfellow Relying Party Verifications
@@ -55,4 +52,5 @@ The Relying Party Backend performs the following verifications on each ``ZkDocum
 
 1. **Check the circuit hash.** The ``circuit_hash`` of the entry that the ``zkSystemId`` of the ``documentData`` references is accepted by the ZK Registry, as specified in :ref:`registry:ZK Registry`.
 2. **Check the circuit file.** The Relying Party Backend runs the :ref:`zk-proof-systems:Longfellow Circuit Identifier Check` on each circuit file of that entry, before it uses the file.
-3. **Verify the proof.** The ``proof`` verifies with the disclosed elements of ``issuerSigned``, the issuer public key, the session transcript built as specified in :ref:`zkp-presentation:Session Transcript` and the ``timestamp`` as public inputs.
+3. **Check the number of disclosed elements.** The number of elements in ``issuerSigned`` MUST equal the ``num_attributes`` of that entry.
+4. **Verify the proof.** The ``proof`` verifies with the disclosed elements of ``issuerSigned``, the issuer public key, the session transcript built as specified in :ref:`zkp-presentation:Session Transcript` and the ``timestamp`` as public inputs.

@@ -1209,7 +1209,6 @@ ZK Registry
 
 The **ZK Registry** is the registry of the zero-knowledge proof systems that Wallet Instances and Relying Parties use to present a Digital Credential with a zero-knowledge proof.
 It has one entry per ZK system. Each entry binds the proof system, its parameters, the credential formats that the circuit bundle applies to, together with the circuit bundle itself.
-As required by Section 10.2.7 of [`ISO18013-5-2ED`_], the proof system of each entry retains at least all the security and privacy functionality of the mdoc.
 
 Relying Parties use the ZK Registry content to accept or to reject a presentation.
 Any zk-SNARK arithmetic circuit depends on the credential format, on the issuer signature header, on the maximum length of the Mobile Security Object and on the number of disclosed attributes. Therefore, the binding between circuits and credential types is many-to-many. The latter is enforced as follows: each entry in the ``credentials`` Array of the :ref:`registry:Digital Credentials Catalog` references all its eligible ZK systems through the field ``zkSystemIds``.
@@ -1238,22 +1237,25 @@ An entry is a JSON object with the fields of the following table.
    * - **Field Name**
      - **Description**
    * - **zkSystemId**
-     - REQUIRED. String. Identifier of the entry, unique within the ZK Registry. It is the value used in the ``zkSystemId`` of requests and responses. The Federation Trust Anchor MUST build it as ``<system>_<p1>_..._<pn>_<circuit_bundle_id>``, where ``<system>`` is the value of ``system``, ``<p1>`` to ``<pn>`` are the values of the members of ``params`` other than the circuit identifier, in the order that the section of the proof system in :ref:`zk-proof-systems:Zero-Knowledge Proof Systems` fixes, and ``<circuit_bundle_id>`` is the value of ``circuit_bundle_id``. The Wallet Instance and the Relying Party MUST compare ``zkSystemId`` as an opaque string and MUST NOT parse it, and they take the parameters from ``params``. For ``longfellow-libzk-v1``, the template gives the identifiers of Section A.11 of [`AV-BLUEPRINT-ANNEX-A`_].
+     - REQUIRED. String. Identifier of the entry, unique within the ZK Registry and assigned by the Federation Trust Anchor. It is the value used in the ``zkSystemId`` of requests and responses. The Wallet Instance and the Relying Party MUST compare ``zkSystemId`` as an opaque string and MUST NOT parse it, and they take the parameters from ``params``.
    * - **system**
      - REQUIRED. String. Identifier of the proof system, for example ``longfellow-libzk-v1``.
    * - **system_spec_uri**
      - REQUIRED. String. URI of the specification of the proof system, for example the Longfellow draft [`LONGFELLOW`_].
    * - **params**
-     - REQUIRED. Object. Parameters of the proof system, as the ``params`` of a ``ZkSystemSpec`` of Section 10.2.7 of [`ISO18013-5-2ED`_]. That standard leaves their content out of scope, and recommends that their values are only arrays, maps, text strings, integers and booleans. For ``longfellow-libzk-v1``, the members are the following, as listed in Section A.8 of [`AV-BLUEPRINT-ANNEX-A`_]:
+     - REQUIRED. Object. Parameters of the proof system, as the ``params`` of a ``ZkSystemSpec`` of Section 10.2.7 of [`ISO18013-5-2ED`_]. That standard leaves their content out of scope, and recommends that their values are only arrays, maps, text strings, integers and booleans. Its members are specific to each proof system, except the following one, which applies to every proof system:
+
+       * **num_attributes**: OPTIONAL. Integer. Maximum number of attributes that the verification logic of the circuit can disclose. Each proof system specifies, in its section of :ref:`zk-proof-systems:Zero-Knowledge Proof Systems`, whether the member is required and how the number of disclosed attributes relates to it.
+
+       For ``longfellow-libzk-v1``, the other members are the following, as listed in Section A.8 of [`AV-BLUEPRINT-ANNEX-A`_]:
 
        * **circuit_hash**: REQUIRED. String. SHA-256 digest that identifies the circuit, in hexadecimal.
-       * **num_attributes**: REQUIRED. Integer. Number of disclosed attributes of the circuit.
        * **version**, **block_enc_hash** and **block_enc_sig**: REQUIRED. Integer. Parameters of the circuit, which identify it together with ``circuit_hash``.
    * - **credential_formats**
      - REQUIRED. Non-empty array of objects, one for each credential format that the circuit bundle applies to. Each object contains the following members:
 
        * **format**: REQUIRED. String. Identifier of the credential format, for example ``mso_mdoc``.
-       * **constraints**: REQUIRED. Object. Constraints that the circuit imposes on the credential. It is open: its members are specific to each proof system, and this table defines none of them.
+       * **constraints**: OPTIONAL. Object. Constraints that the circuit imposes on the credential. Its members are specific to each proof system.
    * - **circuit_bundle**
      - REQUIRED. Object. Circuit bundle of the entry, with the following members:
 
@@ -1269,7 +1271,7 @@ An entry is a JSON object with the fields of the following table.
    * - **valid_until**
      - OPTIONAL. String. Full-date as defined in :rfc:`3339`. End of the validity window of the entry.
 
-The section of each proof system in :ref:`zk-proof-systems:Zero-Knowledge Proof Systems` defines its circuit identifier check and the order of its parameters in ``zkSystemId``.
+The section of each proof system in :ref:`zk-proof-systems:Zero-Knowledge Proof Systems` defines its circuit identifier check.
 
 The following non-normative example is a ZK Registry entry for ``longfellow-libzk-v1``, whose proof system is specified in :ref:`zk-proof-systems:Longfellow`. The values in angle brackets are placeholders, not values.
 In ``constraints`` of the ``mso_mdoc`` format, the example shows the two members of the Longfellow circuit. ``issuerauth_protected_header`` is the hexadecimal CBOR encoding of the protected header of the issuer signature that the circuit requires. The value ``a10126`` is the encoding of ``{1: -7}``. ``max_mso_length`` is the maximum length of the Mobile Security Object that the circuit accepts. It is derived from the circuit parameters, and the example leaves its value as a placeholder. Other proof systems have their own members.
