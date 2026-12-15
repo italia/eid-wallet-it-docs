@@ -5,13 +5,18 @@
 Remote Flow
 ===========
 
-This section describes the remote presentation of a Digital Credential from a Wallet Instance to a web Relying Party Instance.
+This section describes the remote presentation of a Digital Credential from a Wallet Instance to a web Relying Party Instance, through :ref:`remote-flow:Non-API-Mediated Presentation` and :ref:`remote-flow:API-Mediated Presentation`.
+For requests that use [`OpenID4VP`_], the Trust Framework is selected through the ``client_id`` prefix, as specified in :ref:`trust-evaluation:Selection at Presentation`.
 
-Remote presentation uses [`OpenID4VP`_], profiled by [`OPENID4VC-HAIP`_] and [`ETSI TS 119 472-2`_], as required by [`CIR2024/2982`_].
-The Trust Framework is selected through the ``client_id`` prefix, as specified in :ref:`trust-evaluation:Selection at Presentation`.
-[`ETSI TS 119 472-2`_] clause 6 prevails over [`OPENID4VC-HAIP`_] where the two sources differ.
+.. _remote-url-presentation:
 
-The remote flow has two forms. In the Same Device flow the user-agent and the Wallet Instance are on the same device. In the Cross Device flow they are on different devices. The normative invocation rules are specified in Steps 4-7.
+Non-API-Mediated Presentation
+-----------------------------
+
+The non-API-mediated flows reference [`OPENID4VC-HAIP`_] and [`ETSI TS 119 472-2`_], as required by [`CIR2024/2982`_].
+For the non-API-mediated flows, [`ETSI TS 119 472-2`_] clause 6 prevails over [`OPENID4VC-HAIP`_] where the two sources differ.
+
+The remote flow has two forms. In the Same Device Flow the user-agent and the Wallet Instance are on the same device. In the Cross Device Flow they are on different devices. The normative invocation rules are specified in Steps 4-7.
 
 .. _fig_High-Level-Flow-Presentation:
 .. plantuml:: plantuml/credential-presentation-remote-high-level-flow.puml
@@ -30,7 +35,7 @@ The remote flow has two forms. In the Same Device flow the user-agent and the Wa
 
 A High-Level description of the remote flow, from the User's perspective, is given below and shown in :ref:`fig_High-Level-Flow-Presentation`:
 
-  1. *Authorization Request*: the Wallet Instance obtains a URL in the Same Device flow or a QR Code in the Cross Device flow. The URL contains ``client_id`` and ``request_uri``. The normative URL content is specified in Steps 4-7.
+  1. *Authorization Request*: the Wallet Instance obtains a URL in the Same Device Flow or a QR Code in the Cross Device Flow. The URL contains ``client_id`` and ``request_uri``. The normative URL content is specified in Steps 4-7.
 
   2. *Request URI Request*: the Wallet Instance reads ``client_id``, ``request_uri``, and optional ``request_uri_method`` from the outer Authorization Request before retrieving the Request Object. Retrieval is specified in Steps 9-11.
 
@@ -75,7 +80,7 @@ The User SHOULD indicate the Wallet Solution on the Selection Page described in 
 
 When the Selection Page is supported, the User selects the Wallet Solution. The Relying Party then retrieves the Wallet metadata as described in :ref:`wallet-metadata-retrieval:Wallet Metadata Retrieval Flow`.
 
-When ``authorization_endpoint`` is present in the Wallet metadata and its value is an HTTPS URL, that URL is a universal link. The operating system associates that URL with the installed Wallet Instance and starts that Wallet Instance when the User opens it. The Relying Party SHOULD place that URL in the HTML href of the Same Device flow or in the QR Code of the Cross Device flow.
+When ``authorization_endpoint`` is present in the Wallet metadata and its value is an HTTPS URL, that URL is a universal link. The operating system associates that URL with the installed Wallet Instance and starts that Wallet Instance when the User opens it. The Relying Party SHOULD place that URL in the HTML href of the Same Device Flow or in the QR Code of the Cross Device Flow.
 
 When ``authorization_endpoint`` is absent, or when its value is not an HTTPS URL, on the EUDIW path the Relying Party MUST use ``eu-eaap://``.
 The Wallet Instance MUST support ``eu-eaap://`` for its ``authorization_endpoint`` ([`ETSI TS 119 472-2`_] clause 6.4.1, OIDFVP-HAIP-REDIRECTS-03).
@@ -208,6 +213,8 @@ The Wallet Instance MUST NOT retry verification with evidence from the other pat
 
 A failed evaluation terminates processing. The Wallet Instance MUST NOT trigger a retry under the other framework (:ref:`WP_087 <wallet-credential-presentation-testcases>`).
 
+.. _remote-presentation-consent:
+
 **Steps 16-17 (User Consent)**: Before disclosure, the Wallet Instance MUST display the verified Relying Party. The Wallet Instance MUST display the verified Service. The Wallet Instance MUST display the intended use or purpose. The Wallet Instance MUST display the requested Credentials from the authoritative authorization artifact. The Wallet Instance MUST display the requested attributes from the authoritative authorization artifact. On the National path, the Wallet Instance MUST also display the Federation Intermediate when applicable. In an EUDIW intermediated flow, the Wallet Instance MUST display the intermediated Relying Party. The Wallet Instance MUST NOT display Intermediary trade names. The User authorizes and consents to presentation by selecting the data to release (:ref:`WP_088 <wallet-credential-presentation-testcases>`).
 
 **Step 18 (Authorization Response)**: The Wallet Instance provides the encrypted Authorization Response to the Relying Party using an HTTP POST with response mode ``direct_post.jwt``.
@@ -227,6 +234,8 @@ A failed evaluation terminates processing. The Wallet Instance MUST NOT trigger 
 
 .. note::
   When returning a requested Credential in ``mso_mdoc`` format in the ``vp_token``, the Wallet Instance MUST cryptographically bind the mdoc presentation to the current OpenID4VP transaction, as defined in `OpenID4VP`_ Appendix B.2.
+
+.. _remote-presentation-verification:
 
 **Steps 19-22 (RP Checks)**: The Relying Party verifies the encrypted Authorization Response, extracts the ``vp_token``, and validates its overall format and each presentation against the DCQL query.
 
@@ -272,6 +281,8 @@ If all verifications succeed, the Relying Party updates the User session.
 
 **Steps 28-29**: In the Same Device Flow, the user-agent is redirected to the redirect URI to continue the navigation with the protected resource made available to the User (:ref:`WP_094 <wallet-credential-presentation-testcases>`). The Relying Party MUST consider the transaction completed only if the redirect back is received in the same user session in which the flow was initiated. Otherwise the Relying Party MUST reject the presentation.
 In the Cross Device Flow, completion does not depend on that redirect.
+
+.. _remote-presentation-logging:
 
 .. note::
     During each Credential presentation transaction executed through the remote flow, the Wallet Instance MUST create and maintain a corresponding transaction record in the transaction log (see :ref:`wallet-instance-dashboard:Wallet Instance Dashboard and Transaction Logging`).
@@ -374,7 +385,7 @@ Request URI Response
 The Relying Party issues the signed Request Object using the content type set to ``application/oauth-authz-req+jwt``. For the content of the Request Object see Section :ref:`remote-flow:Request Object`.
 
 Request URI Endpoint Errors
-----------------------------
+"""""""""""""""""""""""""""
 
 When the Relying Party encounters errors while issuing the Request Object from the ``request_uri`` endpoint, it MUST return an error response with ``application/json`` as the content type.
 The response MUST include the following parameters:
@@ -598,7 +609,7 @@ When an SD-JWT is presented, the KB-JWT signature MUST be verified by the same p
 
 
 Authorization Response Errors
------------------------------
+"""""""""""""""""""""""""""""
 
 There are cases where the Wallet Instance cannot validate the Request Object or the Request Object results invalid. This error occurs if the Request Object is successfully fetched from the url provided in the parameter ``request_uri`` but fails the validation checks. This could be due to incorrect signatures, malformed claims, or other validation failures, such as the revocation of the Relying Party.
 
@@ -657,7 +668,7 @@ Even if an adversary manages to steal the random value used in the request to th
   The ``redirect_uri`` parameter is subject to :ref:`endpoint-mix-up-protection` (:ref:`WP_094a <wallet-credential-presentation-testcases>`).
 
 Relying Party Response Errors
---------------------------------
+"""""""""""""""""""""""""""""
 
 If any validation check, performed by the Relying Party on the Authorization Response from the Wallet Instance, fails, the Response URI endpoint MUST return an error response. The structure of this error response depends on the specific nature of the error encountered. The response MUST use ``application/json`` as the content type.
 The response MUST include the following parameters:
@@ -731,7 +742,7 @@ The request url SHOULD include a parameter with a random value. The HTTP respons
 * **200 OK**. The Wallet Instance has provided the presentation to the Relying Party's ``response_uri`` endpoint and the User authentication is successful. The Relying Party updates the session cookie allowing the user-agent to access to the protected resource. A redirect URL is provided carrying the location where the user-agent is intended to navigate.
 
 Status Endpoint Errors
-------------------------
+""""""""""""""""""""""
 
 If instead any validation check performed by the Relying Party fails, the QRCode page SHOULD be updated with an error message. Moreover, the status endpoint MUST return an error response, whose structure depends on the nature of the error. The response MUST use ``application/json`` as the content type.
 The response MUST include the following parameters:
@@ -763,7 +774,7 @@ The ``redirect_uri`` value MUST be used with an HTTP method GET by the user-agen
 
 
 Redirect URI Errors
------------------------------
+"""""""""""""""""""
 
 When the user-agent is redirected to the Redirect URI provided by the Relying Party, several errors may occur that prevent the successful completion of the process. These errors are critical as they directly impact the User experience by hindering the seamless flow of information between the Wallet Instance and the Relying Party. Handling these errors requires clear communication to the User within the returned navigation web page. Relying Party MUST implement the error handling and validation mechanisms for Redirect URIs defined in this specification. Below are potential errors related to the Redirect URI. The error response MUST use ``application/json`` as the content type.
 The response MUST include the following parameters:
@@ -793,3 +804,164 @@ The following table lists the HTTP Status Codes and related error codes that MUS
    * - ``503 Service Unavailable``
      - ``temporarily_unavailable``
      - The request cannot be fulfilled because the service is temporarily unavailable (e.g., due to maintenance or overload). (:rfc:`6749#section-4.1.2.1`).
+
+API-Mediated Presentation
+-------------------------
+
+API-mediated presentation uses the :term:`Digital Credentials API` (DC API) defined in [`W3C Digital Credentials`_]. The API mediates the exchange between the Relying Party Frontend and the Wallet Instance. The selected presentation profile specifies the requirements for that exchange.
+
+Annex XII, point (1), of [`CIR2026/1731`_] specifies two profiles for API-mediated presentation:
+
+- **OpenID4VP**, as defined in Appendix A of [`OpenID4VP`_] and profiled by Section 5.2 of [`OPENID4VC-HAIP`_]. It exchanges presentation requests and responses according to [`OpenID4VP`_] and can carry SD-JWT VC or mdoc-CBOR presentations.
+- **ISO/IEC-mdoc**, as defined in Annex C of [`ISO18013-7`_]. It uses the ``DeviceRequest`` and ``DeviceResponse`` structures defined in [`ISO18013-5`_] for Credentials in mdoc-CBOR format.
+
+.. _fig_dc_api_presentation:
+
+.. plantuml:: plantuml/credential-presentation-dc-api-flow.puml
+   :width: 99%
+   :alt: The figure illustrates the API-Mediated Presentation flow.
+   :caption: `High Level API-Mediated Protocol Flow. <https://www.plantuml.com/plantuml/svg/ZLHDRnen4BtxLumumKfKJT8lxQ5AInKLgP5GegWzv6Ay0rXuxQt72oM_lcDxsOKMLJs1F6_UU_Dcu9Q2zA6j3NpLwmrymnqQ-BIOJ--nqZ9W1GkFX3R8e9s5E-FsGj1MsqPwMKCjVzqZaLpZetv1kBfvVL9SCBDMkf4sB6HLQRk6Qo6a2ix3w8dGZq0IjA8PS33wBet1y6pdbfrPXGcpFySqHeQLytMgEJeljamyPKCsP7fvNdv0SuXEehd3ixtppWQqLSBwPlLFy6UfjWDsAKGBqu-nguIhLr0KPr4zuCyMAHG5ZEEim7FpyqGmF7SjIqZXG_3IKYvpTTbN6u_i1kFdGEipxG1SbPS1Hw5Mbd0TtV5MOMvtJYLSKOXMnhgZomGWRGMAjn43S5wljHN2KQ8iuIOofhaMw6jD53jZnoCQL5a0nWpvKHGbLDmTf07biM8T7RzkdEFsISumcg3KIJ3hGMEQi3Baau3ZHIIPDMV6sAONFthRb_0cUklYXozez0xz8Thvpp4dGkmxghUHwa_zsGRLbZZ03ECqtlLfp9oD4gV3ftULtu4u0hJTr2mWsx1XrHSa3ecKSTHwx8XZAEylt1KraOprkst8lnQO4Ts2qud4vVDxQuR3I3Vs8MTrSkOyGjtmlDqABp9FpkwKuzMhGr_CYMOIl7pSgwv9gvutEZjUR0ck3Sp0GTpoxut_dSHl>`_
+
+The following steps describe the high-level flow of a successful presentation using the API defined in [`W3C Digital Credentials`_], as shown in :ref:`fig_dc_api_presentation`.
+
+  1. **Presentation Request**: following a User action, the Relying Party prepares the presentation request data for the transaction according to the selected profile. For OpenID4VP, it is the Request Object specified in :ref:`remote-flow:OpenID4VP Profile`. For ISO/IEC-mdoc, it is the request specified in :ref:`remote-flow:ISO/IEC-mdoc Profile`.
+
+  2. **API Invocation**: the Relying Party Frontend invokes the DC API by calling ``navigator.credentials.get()``. The user-agent passes the presentation request and the calling origin, which identifies the website that invoked the API, to the platform (see :ref:`remote-flow:DC API Request and Response`).
+
+  3. **User Permission and Selection**: using available EAA type information, the platform presents the digital credential chooser, which shows the User the Credentials that satisfy the presentation request, or the Wallet Instances that can fulfil it. The User selects the Credential(s) to present, or the Wallet Instance, and grants permission to proceed.
+
+  4. **Request Delivery**: the platform passes the presentation request and the calling origin to the selected Wallet Instance, or to the Wallet Instance holding the selected Credential(s).
+
+  5. **Wallet Instance Checks**: the Wallet Instance validates the presentation request and checks the calling origin as specified for the selected profile. Relying Party authentication and authorization follow :ref:`trust-evaluation:Selection at Presentation` and :ref:`trust-evaluation:Authorization Decision and Override Rules`, respectively.
+
+  6. **User Consent**: the Wallet Instance shows the User the data to be disclosed and asks for consent to release it to the Relying Party, following the :ref:`User consent procedure <remote-presentation-consent>`. This consent, given in the Wallet Instance, authorizes the release of the requested data.
+
+  7. **Presentation Response**: after the User authorizes disclosure, the Wallet Instance returns the encrypted presentation response through the platform and the user-agent to the Relying Party Frontend, as specified for the selected profile.
+
+  8. **Relying Party Completion**: the Relying Party Frontend extracts the encrypted presentation response from the DC API result and forwards it to the Relying Party Backend for the transaction initiated in the user-agent. The Relying Party Backend verifies the response as specified for the selected profile, completes the transaction and returns its verification result to the Relying Party Frontend, which informs the User of the outcome.
+
+The Wallet Instance records the transaction, including the outcome it can observe, according to the logging requirements defined for :ref:`non-API-mediated presentation <remote-presentation-logging>`, applying them to the equivalent phases of API-mediated presentation.
+
+.. note::
+
+   The high-level flow shows logical interactions for Same Device and supported Cross Device Flows. In the Cross Device Flow, the user-agent and the Wallet Instance run on different devices, and the platform shown in the figure represents the platforms of both devices. The user-agent communicates with the device hosting the Wallet Instance through a cross-device protocol that establishes a secure channel and enforces physical proximity, as described in Section 10.6 of [`W3C Digital Credentials`_].
+
+.. note::
+
+  This section covers invocation of the DC API by the Relying Party Frontend through the user-agent. Invocation by a native Relying Party application through equivalent platform APIs, such as Android Credential Manager, is outside the scope of this section.
+
+The following subsections specify the flow in detail. :ref:`remote-flow:DC API Request and Response` specifies how the presentation request and response pass through the DC API and how a failed call is handled. :ref:`remote-flow:OpenID4VP Profile` and :ref:`remote-flow:ISO/IEC-mdoc Profile` specify, for each profile, the content of the presentation request and response, protocol errors and the related checks.
+
+DC API Request and Response
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Following a User action, the Relying Party Frontend MUST call ``navigator.credentials.get()`` as specified in [`W3C Digital Credentials`_]. Each entry in ``digital.requests`` contains a ``protocol`` identifier and the corresponding request in ``data``, constructed as specified by the selected profile.
+
+The following non-normative example shows the structure of the invocation.
+
+.. literalinclude:: ../../examples/shared/dc-api-request-structure.js
+   :language: javascript
+
+On success, the user-agent returns a ``DigitalCredential`` to the Relying Party Frontend as defined in [`W3C Digital Credentials`_]. Its ``protocol`` member identifies which of the protocols offered in ``digital.requests`` was used, and ``data.response`` contains the encrypted presentation response.
+
+The following non-normative example shows the structure of the ``DigitalCredential`` result.
+
+.. literalinclude:: ../../examples/shared/dc-api-response-structure.json
+   :language: json
+
+Instead of returning a ``DigitalCredential``, the DC API call can fail with an error, as specified in [`W3C Digital Credentials`_]. This happens, for example, when the User cancels the digital credential chooser or the Wallet Instance cancels the flow. Since these cancellations cannot be distinguished from other failures, a failed call does not tell the Relying Party whether the User has a Wallet Instance or a matching Credential. A protocol error is different: it is returned inside a ``DigitalCredential`` result, as specified by the selected profile.
+
+Before accepting a presentation, the Relying Party Backend decrypts and verifies the response for the pending transaction as specified by the selected profile. The status check is specified in :ref:`credential-revocation:Checking Credentials Statuses`.
+
+OpenID4VP Profile
+^^^^^^^^^^^^^^^^^
+
+In the OpenID4VP profile, the presentation request carries a signed Request Object and the presentation response carries an encrypted Authorization Response.
+
+The following non-normative example shows how the Relying Party Frontend invokes the DC API with a signed National Request Object.
+
+.. literalinclude:: ../../examples/shared/dc-api-invocation.js
+   :language: javascript
+
+In accordance with Section 5.2 of [`OPENID4VC-HAIP`_], Wallet Solutions MUST support both signed requests using JWS Compact Serialization (``openid4vp-v1-signed``) and multisigned requests using JWS JSON Serialization (``openid4vp-v1-multisigned``), as defined in Appendix A.3.2 of [`OpenID4VP`_], and Relying Parties MUST support at least one of these request types. In accordance with OIDFVP-HAIP-API-03 in clause 6.5.1 of [`ETSI TS 119 472-2`_], as applied by Annex XII of [`CIR2026/1731`_], Wallet Solutions MUST NOT support unsigned requests (``openid4vp-v1-unsigned``) for presentations under this profile.
+
+The Relying Party MUST construct the Request Object using the parameters described in :ref:`remote-flow:Request Object` and the adaptations and encoding specified in Appendices A.2 and A.3.2 of [`OpenID4VP`_].
+
+The Relying Party MUST set ``response_mode`` to ``dc_api.jwt`` and include ``expected_origins`` as a non-empty array of origin strings identifying the Relying Party Frontends permitted to invoke the API with the Request Object.
+
+The following non-normative example shows the decoded header and payload of the signed National Request Object passed in ``data.request`` of the preceding invocation example.
+
+.. literalinclude:: ../../examples/shared/remote-flow-4.json
+   :language: json
+
+.. literalinclude:: ../../examples/shared/dc-api-national-request-payload.json
+   :language: json
+
+The Wallet Instance MUST process the Request Object according to Appendix A.3.2 of [`OpenID4VP`_] and validate the calling origin against ``expected_origins`` according to Appendix A.2.
+
+.. note::
+
+   Section 5.2 of [`OPENID4VC-HAIP`_] also requires wallets to support unsigned requests. The exclusion of unsigned requests in this profile applies because Annex XII of [`CIR2026/1731`_] modifies [`OPENID4VC-HAIP`_] on this point.
+
+.. _dc-api-multisigned-parameter-placement:
+
+.. note::
+
+   The placement of ``verifier_info`` in multisigned requests is subject to conflicting requirements. OpenID4VP Appendix A.3.2.2 requires this parameter, when present, exclusively in the respective signature's protected header. However, [`ETSI TS 119 472-2`_], as applied by Annex XII of [`CIR2026/1731`_], requires it in the Request Object's JWT body. Clarification is therefore needed on its placement in multisigned requests.
+
+If the Wallet Instance cannot fulfil the request, it can return a protocol error instead of a successful Authorization Response. The Wallet Instance and the Relying Party MUST handle protocol errors according to Appendix A.4 and the privacy considerations in Section 15.9.2 of [`OpenID4VP`_]. When a protocol error is returned through the API, ``data.error`` contains the error code.
+
+The following non-normative example shows the ``data`` object containing a protocol error.
+
+.. literalinclude:: ../../examples/shared/dc-api-error.json
+   :language: json
+
+The Wallet Instance MUST create the successful Authorization Response according to Appendix A.4 of [`OpenID4VP`_]. The encrypted Authorization Response uses JWE Compact Serialization.
+
+The Wallet Instance MUST encrypt the successful Authorization Response according to Section 8.3 of [`OpenID4VP`_] and the response-encryption requirements in Section 5 of [`OPENID4VC-HAIP`_]. The metadata retrieval, validation and key-identification requirements in :ref:`remote-flow:Request Object` and the response-encryption algorithm requirements in :ref:`remote-flow:Authorization Response` apply.
+
+The following non-normative example shows the ``DigitalCredential`` result returned to the Relying Party Frontend. The encrypted response is truncated.
+
+.. literalinclude:: ../../examples/shared/dc-api-response.json
+   :language: json
+
+The encrypted Authorization Response contains ``vp_token``, which carries the requested presentations. The requirements for ``vp_token`` content, Credential encoding and batch Credential handling in :ref:`remote-flow:Authorization Response` apply.
+
+The Wallet Instance MUST construct, and the Relying Party MUST verify, the format-specific presentation bindings defined in Appendices A.4, B.2.6.2 and B.3.6 of [`OpenID4VP`_]. For SD-JWT VC, the KB-JWT contains the request nonce, and its audience is the calling origin prefixed with ``origin:``. For mdoc-CBOR, the Session Transcript contains a DC API handover with the calling origin, the request nonce and the JWK thumbprint of the response encryption key.
+
+The following non-normative example shows the KB-JWT claims corresponding to the preceding request example.
+
+.. literalinclude:: ../../examples/shared/dc-api-kb-jwt-payload.json
+   :language: json
+
+The following non-normative example shows the handover information for an mdoc presentation. It uses CBOR diagnostic notation and includes the calculated JWK thumbprint and handover-information hash.
+
+.. literalinclude:: ../../examples/shared/dc-api-mdoc-handover.txt
+   :language: text
+
+The Relying Party Backend MUST apply the :ref:`Relying Party verification procedure <remote-presentation-verification>`. The Relying Party Backend MUST validate the presentation bindings against the expected origin and nonce stored for the pending transaction. Reuse of an accepted presentation is prevented as specified in Section 14.1 and Appendix A.5 of [`OpenID4VP`_].
+
+ISO/IEC-mdoc Profile
+^^^^^^^^^^^^^^^^^^^^
+
+In the ISO/IEC-mdoc profile, the presentation request carries a ``DeviceRequest`` and the presentation response carries an encrypted ``DeviceResponse``.
+
+The Relying Party MUST construct the request as specified in Annex C of [`ISO18013-7`_]. Its ``data`` member contains ``deviceRequest``, carrying the encoded ``DeviceRequest``, and ``encryptionInfo``, carrying the nonce and the Relying Party's public key used to encrypt the response.
+
+In accordance with clause 5.3.2 of [`ETSI TS 119 472-2`_], as applied by Annex XII of [`CIR2026/1731`_], each ``DocRequest`` in the ``DeviceRequest`` MUST contain ``readerAuth`` signed with the Wallet-Relying Party Access Certificate, and each ``ItemsRequest`` MUST contain ``requestInfo`` with ``euWrprc`` carrying the Wallet-Relying Party Registration Certificate. The structure of these members is described in :ref:`proximity-flow:mdoc Request`.
+
+The following non-normative example shows how the Relying Party Frontend invokes the DC API with an ISO/IEC-mdoc request.
+
+.. literalinclude:: ../../examples/shared/dc-api-mdoc-invocation.js
+   :language: javascript
+
+The Wallet Instance MUST process the request as specified in Annex C of [`ISO18013-7`_]. The Session Transcript defined there includes the calling origin and is used for response encryption, mdoc authentication and mdoc reader authentication. Relying Party authentication follows :ref:`trust-evaluation:Selection at Presentation`.
+
+The Wallet Instance MUST create and encrypt the ``DeviceResponse`` as specified in Annex C of [`ISO18013-7`_], and returns the resulting ``EncryptedResponse`` in ``data.response``. Errors related to the request are also reported in the ``DeviceResponse``, through ``status``, ``documentErrors`` and ``errors``, as described in :ref:`proximity-flow:mdoc Response`. The ``DigitalCredential`` result therefore always contains ``data.response``.
+
+The following non-normative example shows the ``DigitalCredential`` result returned to the Relying Party Frontend.
+
+.. literalinclude:: ../../examples/shared/dc-api-mdoc-response.json
+   :language: json
+
+The Relying Party MUST decrypt the response as specified in Annex C of [`ISO18013-7`_] and MUST verify the presentation according to the applicable verification procedures in [`ISO18013-5`_].
