@@ -1892,7 +1892,7 @@ covering both the <strong>Remote Flow</strong> and the <strong>Proximity Flow</s
 <tr class="row-odd"><td><p>WP_143g</p></td>
 <td><p>Wallet Instance Attestation (WIA) Issuance, Lifecycle, Security</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">iss</span></code> parameter verification</p></td>
-<td><p>Wallet Provider verifies that the <code class="docutils literal notranslate"><span class="pre">iss</span></code> parameter in the Wallet Instance Attestation (WIA) Request JWT matches its own URL identifier.</p></td>
+<td><p>Wallet Provider accepts an opaque <code class="docutils literal notranslate"><span class="pre">iss</span></code> identifying the Wallet Instance and rejects a request whose <code class="docutils literal notranslate"><span class="pre">iss</span></code> is unknown or identifies a different Wallet Instance.</p></td>
 </tr>
 <tr class="row-even"><td><p>WP_144</p></td>
 <td><p>Wallet Instance Attestation (WIA) Issuance, Lifecycle, Security</p></td>
