@@ -39,8 +39,7 @@ OCSPResponse response = {
                 ]
             },
             signatureAlgorithm: AlgorithmIdentifier {
-                oid: "1.2.840.113549.1.1.11",            // sha256WithRSAEncryption
-                params: NULL
+                oid: "1.2.840.10045.4.3.2"               // ecdsa-with-SHA256
             },
             signatureValue: "BASE64(SIGN(responderPrivateKey, DER(tbsResponseData)))",
             certs: [
