@@ -975,6 +975,9 @@ Notification endpoint
 
 The Notification Endpoint is used by the Wallet to notify the Credential Issuer of certain events for issued Credentials, such as if the Credential was successfully stored in the Wallet Instance.
 
+.. note::
+  Within IT-Wallet, the Notification Endpoint is used only to notify the issuance outcome through the ``event`` values defined in Section 11.1 of [`OpenID4VCI`_]. The deletion of a stored Digital Credential by the User is not notified to the Credential Issuer and does not change the validity status of the Digital Credential. See :ref:`credential-revocation:Deletion of a Digital Credential by the User`.
+
 To uphold privacy, the ``event_description`` in the notification SHOULD NOT contain any information that could disclose User behavior or reveal the status of the personal device (e.g., storage space full).
 
 This endpoint MUST be protected using a DPoP Access Token. TLS for the confidentiality of the HTTP transport is REQUIRED according to Section 11 of [`OpenID4VCI`_].
@@ -1058,17 +1061,19 @@ In the following table are listed HTTP Status Codes and related error codes that
       - The Credential Issuer cannot fulfill the request within the defined time interval.
 
 
-Data Correction using credential_failure
-........................................
+Data Correction at Issuance
+...........................
 
-According to `OpenID4VCI`_ Section 11, in all other unsuccessful cases ``event`` MUST use ``credential_failure``. Additional Notification Request parameters MAY be defined and used. The Credential Issuer MUST ignore any unrecognized parameters.
+According to `OpenID4VCI`_ Section 11.1, ``credential_deleted`` is used when the unsuccessful Credential issuance was caused by a user action. Additional Notification Request parameters MAY be defined and used. The Credential Issuer MUST ignore any unrecognized parameters.
 
-For holder-initiated data correction, the Wallet Instance SHOULD send a Notification Request with ``event=credential_failure`` and include additional parameters to signal the data correction context. At minimum:
+When the User detects incorrect data before the Digital Credential is stored and refuses it, the issuance is unsuccessful because of a user action. For this holder-initiated data correction, the Wallet Instance SHOULD send a Notification Request with ``event=credential_deleted`` and include additional parameters to signal the data correction context. At minimum:
 
 - ``event_description``: concise human-readable description of the discrepancy.
 - ``failure_reason`` (OPTIONAL): a short machine-readable code, e.g., ``data_correction_requested``.
 - ``correction_details`` (OPTIONAL): object with minimal fields indicating impacted attributes without sensitive values (e.g., attribute identifiers only).
 
-In the case of receiving a Credential failure that includes a stated reason, the Credential Issuer SHOULD forward the User's message containing that reason to the Authentic Source. It is RECOMMENDED to use PDND specific endpoints, provided by Authentic Source, to facilitate this data exchange.
+When a Notification Request for data correction includes a stated reason, the Credential Issuer SHOULD forward the User's message containing that reason to the Authentic Source. It is RECOMMENDED to use PDND specific endpoints, provided by Authentic Source, to facilitate this data exchange.
+
+For a Digital Credential already stored in the Wallet Instance, the data correction follows :ref:`credential-revocation:Status Update related to the User`.
 
 

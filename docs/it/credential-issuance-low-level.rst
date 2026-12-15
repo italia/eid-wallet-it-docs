@@ -436,7 +436,7 @@ Di seguito è riportato un esempio non normativo di una risposta di successo con
 Refresh Token Flow
 ------------------
 
-Per utilizzare gli Endpoint Deferred, Credential Request e Notification, l'Istanza del Wallet DEVE presentare un Access Token DPoP valido al Credential Issuer. Quando questi endpoint sono utilizzati nel Deferred Flow, per la riemissione o la notifica dell'eliminazione di un Attestato Elettronico, l'Access Token potrebbe scadere. L'Access Token è progettato per avere una breve durata, e queste azioni POSSONO verificarsi giorni dopo (:ref:`WP_066b <wallet-credential-issuance-testcases>`). Per affrontare questo problema, la specifica RACCOMANDA l'uso dei Refresh Token.
+Per utilizzare gli Endpoint Deferred, Credential Request e Notification, l'Istanza del Wallet DEVE presentare un Access Token DPoP valido al Credential Issuer. Quando questi endpoint sono utilizzati nel Deferred Flow o per la riemissione di un Attestato Elettronico, l'Access Token potrebbe scadere. L'Access Token è progettato per avere una breve durata, e queste azioni POSSONO verificarsi giorni dopo (:ref:`WP_066b <wallet-credential-issuance-testcases>`). Per affrontare questo problema, la specifica RACCOMANDA l'uso dei Refresh Token.
 
 Un Access Token ottenuto come risultato di un Refresh Token Flow DEVE essere limitato ai seguenti endpoint.
 

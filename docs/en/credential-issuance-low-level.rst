@@ -445,7 +445,7 @@ Below is a non-normative example of a successful response containing a batch of 
 Refresh Token Flow
 ------------------
 
-To use the Deferred, Credential Request, and Notification endpoints, the Wallet Instance MUST present a valid DPoP Access Token to the Credential Issuer. When these endpoints are used in the Deferred Flow, for re-issuing or notifying the deletion of a Digital Credential, the Access Token might expire. The Access Token is designed to be short-lived, and these actions MAY occur days later (:ref:`WP_066b <wallet-credential-issuance-testcases>`). To address this, the specification RECOMMENDS the use of Refresh Tokens.
+To use the Deferred, Credential Request, and Notification endpoints, the Wallet Instance MUST present a valid DPoP Access Token to the Credential Issuer. When these endpoints are used in the Deferred Flow or for re-issuing a Digital Credential, the Access Token might expire. The Access Token is designed to be short-lived, and these actions MAY occur days later (:ref:`WP_066b <wallet-credential-issuance-testcases>`). To address this, the specification RECOMMENDS the use of Refresh Tokens.
 
 An Access Token obtained as a result of a Refresh Token flow MUST be limited to the following endpoints.
 
