@@ -13,6 +13,7 @@ Appendix
     mobile-application-instance.rst
     e-service-pdnd.rst
     e-service-pdnd-template.rst
+    zk-proof-systems.rst
     test-plans.rst
 
 .. only:: latex

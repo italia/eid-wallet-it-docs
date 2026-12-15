@@ -1,0 +1,8 @@
+GET /api/v1/zk-registry HTTP/1.1
+Host: trust-anchor.eid-wallet.example.it
+Accept: application/jwt
+
+HTTP/1.1 200 OK
+Content-Type: application/jwt
+
+eyJhbGciOiJFUzI1NiIsImtpZCI6ImV4YW1w...

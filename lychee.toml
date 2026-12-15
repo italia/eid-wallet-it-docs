@@ -40,6 +40,7 @@ exclude = [
   "^https://www\\.f5\\.com/",
   "^https://www\\.tuv-nederland\\.nl/",
   "^https://www\\.iso\\.org/standard/91155\\.html$",
+  "^https://www\\.iso\\.org/standard/92626\\.html$",
   # External: ICAO site frequently times out under automated checks
   "^https://www\\.icao\\.int/",
   # PlantUML render URLs: generated encoded content, not stable HTTP endpoints
