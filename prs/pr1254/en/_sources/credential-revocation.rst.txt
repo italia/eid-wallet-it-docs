@@ -164,7 +164,6 @@ Entities Involved
 
 The Credential Issuer MUST directly manage the validity status of Digital Credentials it has issued. Other actors MAY trigger the Digital Credential revocation/suspension process.
 
-  - Users, through their Wallet Instance.
   - Users, through the web service provided by the Issuer.
   - The Authentic Source, when Credential attributes are updated or change validity status.
   - The Wallet Provider, when revoking a Wallet Instance.
@@ -177,7 +176,7 @@ The following figure shows an entity relationships diagram relating to the Updat
 .. plantuml:: plantuml/credential-revocation-entities.puml
     :width: 99%
     :alt: The figure illustrates the Entities involved in Credential Revocation Flow.
-    :caption: `Entities involved in Credential Revocation Flow. <https://www.plantuml.com/plantuml/svg/RPJDZjCm4CVlUOgX5ne9QIzxH6ZPR1150gfs4U8KkV5GHgHsv8-KW7XtngcJXhYLAjUJcVd_vYDzi4uOvqyDbCgH8xH0gjDDXv9_G65G8ZyG3UomqxLmf1MyQ_GvUq6gRhn4U5tStnNtLQ5FhLRi_2RBtc-Uoch_NExApy_VjkKwpx8j6glLsbiqhs3rXOyLduDe3_giI1r1qf4SIzMJgbrnwAFsIWhJhy-YQT1LjhSEJnpzTRZ3VhYlSlYJ0NycaD6V51UfQhn6RA8b88JlHw744Iq4kfSMdY97CUUudRirkYF9DOsfjz4mfevt2mjf44h26G_0aXtL61J-PjbLG7Zt8uZNbTNU3FHlHnFi1rEY4TeAmZb31-_uxZHm16oizMW6nLEiD9WxqP0CxMSYvmF0f5wLlou4sj1lbDL1opu0J9PfNKQ6lMz38LQR_d5m_k0brM5nOf1ZsqRYPU1Jb_9voJHmSh9huoFxg3BSx7-LfCCQ7iV1s6MFPt9ntQhhkh52ccxKBhHoWfITDpWefMtCiXqsSTMNUmAhy2BzH5YkOfu6pHRt2Tc0SwgvVspSbFj64Va5Ai59fMxpsIYO-4_QdxIZx_sjUSW0Jrg552b3cc8X3MRwwubb92z7ccCs9DzA4SurJyhpgSroPdaaIpP-cNN3OCUmqxMZxhB_aIXwfZirTVHkxssBIdB40n_-rFm3>`_
+    :caption: `Entities involved in Credential Revocation Flow. <https://www.plantuml.com/plantuml/svg/RLHDZzCm4BtdLmovq4X8UzaZGikcGGG9g9f5Q4-H6vjYaTYHFr82uhypTfmq6xTIvSvuPjwRbvS-Q4EKiLqBXJ3SSAQ1Yq6s0wFu0tB5ACCBqiAH3R8XXai17rfvILvnqRIMCdYRtz_bztKkkruAB7wN91_BVL5NJyMn-FhqV2XsMP8ScD9IxAncwWsat_18yVIW8yYBuE8Cb9-vGQXcGTKfjZvAAoXHu-v2sfQPMe_Qi0wxl_iOAX-d6VnD03yBaRcU2rnIDEpQKOQCe-2-duaWPrpTiNkjOHzuv2zut9pTApbmYZlDemyXCOyEiOODD111uS9EW903RvX3-9SaLm1YpKy7tjHQMkNPlvzJKFbKXE5a1MACuYThC3OIi0DAhQsxGCGkREhI0savTV8Z8sCTWGMzBdvF3AJYVnYjJvAEWS2KMUmoSwXixnRHKesFllYJfRnnnWbD1dEbbnCH5vMozShSyyHXAzjDt6SK7-aNcyGFor_tioORZLTmmMxrrMw848-RiNCf344lhGLsIB6CIN9aRR3wrYUGkXVf5zlw0TkYffLnzmmJRCrgNRy85sRVM2ARI4LqOgZR_7G0Z0Ois5-auJ_6oETg-T-OESJEtivOAMnxIjovGvdTevTgAtWMc4LstKujaTZP6R8nV9ZC6nY5ofk6cEIugwpkcQ3OyO27xTh_>`_
 
 
 .. .. Figure:: ../../images/entity-involved-credential-revocation.svg
@@ -194,7 +193,6 @@ Status Update Flows
 This section describes the main flows for managing Digital Credential Status Updates by the Issuer, in particular Status Update:
 
   - related to the User.
-  - triggered by a Wallet Instance.
   - triggered by a Wallet Provider.
   - triggered by an Authentic Source.
 
@@ -204,19 +202,21 @@ This section describes the main flows for managing Digital Credential Status Upd
 Status Update related to the User
 """""""""""""""""""""""""""""""""
 
-Users MAY change their Digital Credential validity status by:
+Users MAY change the validity status of their Digital Credentials through the channels provided by the Credential Issuer, such as the Issuer's web portal. Deleting a Digital Credential from the Wallet Instance does not change its validity status, as specified in :ref:`credential-revocation:Deletion of a Digital Credential by the User`.
 
-  1. Deleting the Digital Credential from their Wallet Instance: the Wallet Instance SHOULD prompt the User to be optionally notify the Credential Issuer about the User's intention to revoke the Digital Credential. When the User uses this functionality, the notification to be sent to the Credential Issuer MUST use the Notification Endpoint provided by the Issuer, as described in Section :ref:`credential-revocation:Status Update by Wallet Instance`.
-  2. Using the Issuer's web portal:
+When Users use the Issuer's web portal:
 
-    a. Users MAY access a secure area with at least the same Level of Assurance used during the issuance phase.
-    b. The Issuer MUST allow Users to:
+  a. Users MAY access a secure area with at least the same Level of Assurance used during the issuance phase.
+  b. The Issuer MUST allow Users to:
 
-      - View all their Digital Credentials contained in the Issuer's database.
-      - Verify data authenticity.
-      - View and update validity status (revoke their Digital Credentials and, if it is supported by the Issuer, suspend them).
+    - View all their Digital Credentials contained in the Issuer's database.
+    - Verify data authenticity.
+    - View and update validity status (revoke their Digital Credentials and, if it is supported by the Issuer, suspend them).
 
-In addition, when Users detect incorrect data in an issued Digital Credential, the Wallet Instance SHOULD initiate a data correction request via the Notification Endpoint as specified in :ref:`credential-issuance-endpoint:Data Correction using credential_failure`. Upon confirmation of the discrepancy, the Issuer SHOULD follow the :ref:`credential-issuance-low-level:Re-Issuance Flow`.
+When the revoked Credential is the PID/IT-Wallet ID, the Credential Issuer MUST send a notification of this event to the User within 24 hours.
+For any other Credential different from the PID/IT-Wallet ID, the Credential Issuer SHOULD send a notification of this event to the User. The notification to the User MAY be implemented in several ways, such as using a User's email address, telephone number, or any other verified and secure communication channel. The notification to the User MUST also include all the information about the Credential revocation status. The method used for the notification to the User is out of scope of the current technical implementation profile. When the revocation occurs, the Credential Issuer MUST update the status of the Digital Credential accordingly.
+
+When Users detect incorrect data in a Digital Credential stored in the Wallet Instance, they request the correction through the official support channel.
 
 .. note::
   If the User activates another Wallet Instance from the same Wallet Provider and using the same Wallet Solution and obtains a new PID/IT-Wallet ID, the previous PID/IT-Wallet ID MUST be revoked. In case of PID revocation the previous Wallet Instance MUST transition to operational status.
@@ -227,17 +227,16 @@ The User's death triggers a change in the validity status of the User's identifi
 .. note::
   Future versions of this technical specification will define how the information to (Q)EAA Issuers are propagated, according to national regulation. Moreover, automated procedures for Credential revocation due to illegal activities will be defined in future specifications.
 
-Status Update by Wallet Instance
-""""""""""""""""""""""""""""""""
+Deletion of a Digital Credential by the User
+""""""""""""""""""""""""""""""""""""""""""""
 
-When the User deletes a Digital Credential from the Wallet Instance, the Wallet Instance by default MUST NOT notify the Credential Issuer of this deletion event. Deleting a Digital Credential from the Wallet Instance only removes the local copy and does not change the validity status at the Issuer.
+When the User deletes a Digital Credential from the Wallet Instance, the deletion only removes the Digital Credential from the User's device. The deletion does not change the validity status of the Digital Credential at the Credential Issuer. A valid Digital Credential remains valid until it expires or until the Credential Issuer changes its status.
 
-The Wallet Instance MAY inform the User, prior to deletion, that deletion is a local action and does not imply revocation at the Issuer. The Wallet Instance MAY implement, under the User's explicit consent at deletion time, a notification feature to inform the Credential Issuer of the User's intention to revoke the Digital Credential.
+The Wallet Instance MUST NOT notify the Credential Issuer of the deletion. The Notification Endpoint carries only the issuance outcome, as specified in :ref:`credential-issuance-endpoint:Notification endpoint`.
 
-If the User wants the Issuer to revoke a Digital Credential, the User SHOULD explicitly confirm this intention via the Wallet Instance's deletion prompt (when available). The Wallet Instance MUST then notify the Credential Issuer. Alternatively, the User MAY use the Issuer's web portal or other Issuer-provided channels.
+Before the deletion, the Wallet Instance MAY inform the User that the deletion is a local action and that the Digital Credential remains valid at the Credential Issuer. The Wallet Instance MAY also inform the User that the revocation can be requested through the channels provided by the Credential Issuer, as specified in :ref:`credential-revocation:Status Update related to the User`.
 
-When the revoked Credential is the PID/IT-Wallet ID, the Credential Issuer MUST send a notification of this event to the User within 24 hours.
-For any other Credential different from the PID/IT-Wallet ID, the Credential Issuer SHOULD send a notification of this event to the User. The notification to the User MAY be implemented in several ways, such as using a User's email address, telephone number, or any other verified and secure communication channel. The notification to the User MUST also include all the information about the Credential revocation status. The method used for the notification to the User is out of scope of the current technical implementation profile. When the revocation occurs, the Credential Issuer MUST update the status of the Digital Credential accordingly. When the Notification Response sent by the Credential Issuer is successfully received by the Wallet Instance, the Wallet Instance MUST delete the Digital Credential.
+If the User wants the Digital Credential to be revoked, the User requests the revocation through those channels. For the PID, the PID Provider MUST revoke the PID upon the explicit request of the User, according to Article 5(4)(a) of [`EU_2024/2977`_].
 
 Status Update by Wallet Providers
 """""""""""""""""""""""""""""""""
@@ -289,10 +288,10 @@ Batch Credential Lifecycle Management
 
 When multiple Digital Credentials are issued together in a single batch, their lifecycle remains fully granular:
 
-  * **Grouped triggers, independent updates**: regardless of the actor that triggers a batch status update (e.g. the Wallet Instance via Notification Endpoint with ``event=credential_deleted``, Wallet Provider via updating Wallet Instance and Key Attestation status list) the status updating is handled as one or more separate status changes.  The Credential Issuer updates each Credential's status individually (for instance, by flipping its status-list bit to ``INVALID`` or ``SUSPENDED``). The Wallet Instance MUST NOT trigger batch status updates when the User deletes local Credentials. Upon deletion, the Wallet Instance MAY, under the User's explicit consent, notify the Credential Issuer of the User's intention to revoke the affected Credential(s).
+  * **Grouped triggers, independent updates**: each batch status update is handled as separate status changes. The actor that triggers it can be, for example, the Wallet Provider via updating Wallet Instance and Key Attestation status list. The Credential Issuer updates each Credential's status individually (for instance, by flipping its status-list bit to ``INVALID`` or ``SUSPENDED``). The deletion of local Credentials by the User does not trigger a batch status update, as specified in :ref:`credential-revocation:Deletion of a Digital Credential by the User`.
 
 .. note::
-  As the Wallet UI typically surfaces a batch as one Credential (e.g., 3 uses remaining), a User-driven deletion in the Wallet removes the entire batch locally. By default it does not request revocation at the Issuer. The Wallet MAY offer the User an optional prompt to request revocation at the Issuer as part of the deletion flow.
+  As the Wallet UI typically surfaces a batch as one Credential (e.g., 3 uses remaining), a User-driven deletion in the Wallet removes the entire batch locally. It does not change the validity status of the Credentials of the batch at the Issuer.
 
 
 Validity Verification Mechanisms
