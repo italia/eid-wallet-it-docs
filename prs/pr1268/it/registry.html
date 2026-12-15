@@ -912,6 +912,61 @@ Content-Type: application/json
 </div>
 <p>I bundle di localizzazione DEVONO essere disponibili all'URI composto aggiungendo il codice locale e <code class="docutils literal notranslate"><span class="pre">.json</span></code> al valore <code class="docutils literal notranslate"><span class="pre">localization.base_uri</span></code> (es. <code class="docutils literal notranslate"><span class="pre">https://trust-registry.eid-wallet.example.it/.well-known/l10n/claims/it.json</span></code>).</p>
 </section>
+<section id="regole-per-la-denominazione-dei-claim">
+<h3><span class="section-number">7.3.3. </span>Regole per la denominazione dei claim<a class="headerlink" href="#regole-per-la-denominazione-dei-claim" title="Link to this heading">¶</a></h3>
+<p>Prima di definire un nuovo claim per un’Attestazione Elettronica di Attributi, il Claim Registry <strong>DEVE</strong> essere consultato per verificare se esista già un claim che rappresenti il medesimo concetto semantico. Un claim esistente <strong>DEVE</strong> essere riutilizzato ogniqualvolta abbia il significato richiesto, in assenza di standard esterni.</p>
+<p>Quando nel Claim Registry non è disponibile un claim adeguato e non esistono standard esterni specifici (ad esempio, il registro IANA per SD-JWT VC o ISO 18013-5 per mdoc-cbor), il nome di un nuovo claim <strong>DEVE</strong> rispettare le regole seguenti:</p>
+<ol class="arabic">
+<li><p><strong>Il nome del claim DEVE utilizzare il formato `snake_case`</strong>: DEVE contenere esclusivamente parole in minuscolo separate da underscore. Non DEVONO essere utilizzati né il CamelCase né i trattini.</p>
+<p>Gli esempi seguenti illustrano nomi di claim conformi (✓) e non conformi (✗):</p>
+<ul class="simple">
+<li><p>✓ <cite>degree_level</cite></p></li>
+<li><p>✓ <cite>graduation_date</cite></p></li>
+<li><p>✗ <cite>DegreeLevel</cite> (CamelCase)</p></li>
+<li><p>✗ <cite>degree-level</cite> (trattino)</p></li>
+<li><p>✗ <cite>DEGREE_LEVEL</cite> (maiuscolo)</p></li>
+</ul>
+</li>
+<li><p><strong>Il nome del claim DEVE essere in inglese</strong>. La descrizione semantica e l’etichetta visualizzata nell’interfaccia utente DEVONO essere fornite almeno in italiano.</p>
+<p>Gli esempi seguenti illustrano nomi di claim conformi (✓) e non conformi (✗):</p>
+<ul class="simple">
+<li><p>✓ <cite>graduation_date</cite> → Etichetta UI: &quot;Data conseguimento&quot;</p></li>
+<li><p>✓ <cite>institution_name</cite> → Etichetta UI: &quot;Istituto&quot;</p></li>
+<li><p>✗ <cite>data_laurea</cite> (nome in italiano)</p></li>
+<li><p>✗ <cite>denominazione_corso</cite> (nome in italiano)</p></li>
+</ul>
+</li>
+<li><p><strong>Un claim DEVE rappresentare un solo concetto semantico</strong>. Le informazioni correlate DEVONO essere rappresentate mediante claim distinti oppure, ove appropriato, mediante proprietà di un oggetto strutturato.</p>
+<p>Gli esempi seguenti illustrano nomi e strutture di claim conformi (✓) e non conformi (✗):</p>
+<ul class="simple">
+<li><p>✓ <cite>given_name</cite> + <cite>family_name</cite> (claim distinti)</p></li>
+<li><p>✓ <cite>place_of_birth</cite>: <cite>{ country, region, locality }</cite> (oggetto strutturato)</p></li>
+<li><p>✗ <cite>full_name</cite> (aggregazione di due informazioni distinte)</p></li>
+<li><p>✗ <cite>birth_info</cite>: <cite>&quot;1990-01-01 Roma&quot;</cite> (stringa composita)</p></li>
+</ul>
+</li>
+<li><p><strong>Quando il claim è specifico di un dominio, DEVE essere aggiunto un prefisso di dominio. Un prefisso NON DEVE essere aggiunto a un claim generico riutilizzabile in più domini</strong>.</p>
+<p>Gli esempi seguenti illustrano nomi di claim conformi (✓) e non conformi (✗):</p>
+<ul class="simple">
+<li><p>✓ <cite>edu_degree_level</cite> (dominio dell’istruzione)</p></li>
+<li><p>✓ <cite>badge_type</cite> (dominio lavorativo/di accesso)</p></li>
+<li><p>✓ <cite>email_address</cite> (generico, senza prefisso)</p></li>
+<li><p>✓ <cite>tax_id_code</cite> (universale, senza prefisso)</p></li>
+</ul>
+</li>
+<li><p><strong>I nomi dei claim DEVONO essere sempre scritti per esteso, fatta eccezione per gli acronimi e le sigle definiti dagli standard tecnici applicabili</strong>.</p>
+<p>Gli esempi seguenti illustrano nomi di claim conformi (✓) e non conformi (✗):</p>
+<ul class="simple">
+<li><p>✓ <cite>institution_name</cite></p></li>
+<li><p>✓ <cite>graduation_date</cite></p></li>
+<li><p>✓ <cite>tax_id_code</cite> (acronimo standard)</p></li>
+<li><p>✗ <cite>inst_name</cite></p></li>
+<li><p>✗ <cite>grad_dt</cite></p></li>
+</ul>
+</li>
+</ol>
+<p>A un claim già presente nel Claim Registry <strong>PUÒ</strong> essere associato un alias. L’alias <strong>DEVE</strong> risolversi nel claim registrato e <strong>NON DEVE</strong> modificarne il nome canonico né il significato semantico.</p>
+</section>
 </section>
 <section id="registro-delle-fonti-autentiche">
 <h2><span class="section-number">7.4. </span>Registro delle Fonti Autentiche<a class="headerlink" href="#registro-delle-fonti-autentiche" title="Link to this heading">¶</a></h2>
@@ -2232,7 +2287,7 @@ Domini, Classi, Credenziali specifiche e Finalità di verifica aggiuntive <stron
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>typ</strong></p></td>
-<td><p>OBBLIGATORIO. DEVE essere impostato su <code class="docutils literal notranslate"><span class="pre">JOSE</span></code>.</p></td>
+<td><p>OBBLIGATORIO. DEVE essere impostato su <code class="docutils literal notranslate"><span class="pre">it-wallet-credential-catalog+jwt</span></code>.</p></td>
 <td><p>[<span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7515.html"><strong>RFC 7515</strong></a> Section 4.1.9].</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>alg</strong></p></td>
@@ -2246,10 +2301,6 @@ Domini, Classi, Credenziali specifiche e Finalità di verifica aggiuntive <stron
 <tr class="row-odd"><td><p><strong>x5c</strong></p></td>
 <td><p>OPZIONALE. Contiene il Certificato X.509 della chiave pubblica o la catena di certificati [<span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5280.html"><strong>RFC 5280</strong></a>] corrispondente alla chiave utilizzata per firmare digitalmente il JWS. Quando il parametro di intestazione <cite>kid</cite> è presente, DEVE fare riferimento alla stessa chiave pubblica crittografica foglia utilizzata con il Certificato X.509.</p></td>
 <td><p>[<span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7515.html"><strong>RFC 7515</strong></a> Section 4.1.6.].</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>cty</strong></p></td>
-<td><p>OBBLIGATORIO. DEVE essere impostato su <code class="docutils literal notranslate"><span class="pre">application/json</span></code>.</p></td>
-<td><p>[<span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7515.html"><strong>RFC 7515</strong></a> Section 4.1.6.].</p></td>
 </tr>
 </tbody>
 </table>
@@ -2267,7 +2318,7 @@ Domini, Classi, Credenziali specifiche e Finalità di verifica aggiuntive <stron
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>id</strong></p></td>
-<td><p>OBBLIGATORIO. Identificatore univoco del Catalogo delle Credenziali Digitali (es. <code class="docutils literal notranslate"><span class="pre">urn:credential-catalog:it-wallet</span></code>).</p></td>
+<td><p>OBBLIGATORIO. Identificativo univoco del Digital Credentials Catalog (ad es., <code class="docutils literal notranslate"><span class="pre">urn:credential-catalog:it-wallet</span></code>). È mantenuto per retrocompatibilità con le implementazioni precedenti.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>version</strong></p></td>
 <td><p>OBBLIGATORIO. Versione del formato del Catalogo delle Credenziali Digitali.</p></td>
@@ -2419,10 +2470,9 @@ Domini, Classi, Credenziali specifiche e Finalità di verifica aggiuntive <stron
 </div>
 <p>Il corrispondente esempio di Catalogo delle Credenziali Digitali decodificato in JSON sia per l'intestazione che per il payload è il seguente:</p>
 <div class="highlight-JSON notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;typ&quot;</span><span class="p">:</span><span class="s2">&quot;JOSE&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;alg&quot;</span><span class="p">:</span><span class="s2">&quot;ES256&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;kid&quot;</span><span class="p">:</span><span class="s2">&quot;e9bc097a-ce51-4036-9562-d2ade882db0d&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;cty&quot;</span><span class="p">:</span><span class="s2">&quot;application/json&quot;</span>
+<span class="w">    </span><span class="nt">&quot;typ&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;it-wallet-credential-catalog+jwt&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;alg&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ES256&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;kid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;e9bc097a-ce51-4036-9562-d2ade882db0d&quot;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -3602,6 +3652,7 @@ I principali Percorsi di seguito illustrano le interazioni con l'Infrastruttura 
 <li><a class="reference internal" href="#registro-dei-claims">7.3. Registro dei Claims</a><ul>
 <li><a class="reference internal" href="#utilizzo-del-registro-dei-claims">7.3.1. Utilizzo del Registro dei Claims</a></li>
 <li><a class="reference internal" href="#struttura-del-registro-dei-claims">7.3.2. Struttura del Registro dei Claims</a></li>
+<li><a class="reference internal" href="#regole-per-la-denominazione-dei-claim">7.3.3. Regole per la denominazione dei claim</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#registro-delle-fonti-autentiche">7.4. Registro delle Fonti Autentiche</a><ul>
@@ -3671,7 +3722,7 @@ I principali Percorsi di seguito illustrano le interazioni con l'Infrastruttura 
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 04/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 15/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

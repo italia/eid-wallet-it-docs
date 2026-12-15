@@ -1,7 +1,23 @@
 {
-  "default": "authentication-failed",
+  "default": "required-data-missing",
   "param": "error",
   "errors": {
+    "required-data-missing": {
+      "code": "required_data_missing",
+      "pyeudiw": [],
+      "it": {
+        "title": "Non siamo riusciti a recuperare i dati necessari",
+        "guidance": "Non abbiamo ricevuto i dati necessari per completare la richiesta. Verifica di aver autorizzato la condivisione dei dati e di possedere i documenti e i requisiti necessari per accedere.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "We were unable to retrieve the required data",
+        "guidance": "We did not receive the data needed to complete the request. Check that you have authorized data sharing and that you have the documents and requirements needed to access.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
     "consent-denied": {
       "code": "access_denied",
       "pyeudiw": [
@@ -71,6 +87,22 @@
       "en": {
         "title": "Wallet Instance issue",
         "guidance": "The Wallet Instance is not responding correctly. Close and reopen the app, make sure you have the latest version, then try again. If the problem persists, contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "required-attributes-missing": {
+      "code": "required_attributes_missing",
+      "pyeudiw": [],
+      "it": {
+        "title": "Non possiedi gli attestati richiesti per questo servizio",
+        "guidance": "Nella tua Istanza del Wallet non risultano gli Attributi contenuti in uno o più Attestati Elettronici necessari per accedere. Verifica di avere i documenti richiesti e riprova.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "You do not hold the attestations required for this service",
+        "guidance": "Your Wallet Instance does not contain the Attributes from one or more Electronic Attestations needed to access this service. Check that you have the required documents and try again.",
         "action": "Try again",
         "assistance": "Contact support"
       }

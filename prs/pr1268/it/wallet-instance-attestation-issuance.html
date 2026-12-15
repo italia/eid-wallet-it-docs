@@ -378,7 +378,7 @@
 <li><p>Il <code class="docutils literal notranslate"><span class="pre">client_data</span></code> DEVE essere ricostruito utilizzando il <code class="docutils literal notranslate"><span class="pre">nonce</span></code> e la chiave pubblica <code class="docutils literal notranslate"><span class="pre">jwk</span></code>. Il valore del parametro <code class="docutils literal notranslate"><span class="pre">hardware_signature</span></code> viene quindi convalidato utilizzando la chiave pubblica della Cryptographic Hardware Key registrata associata all'Istanza del Wallet (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-optional-testcases"><span class="std std-ref">WP_143e</span></a>).</p></li>
 <li><p>L'<code class="docutils literal notranslate"><span class="pre">integrity_assertion</span></code> DEVE essere convalidato secondo le linee guida del produttore del dispositivo. I controlli specifici eseguiti dal Fornitore di Wallet sono dettagliati nella documentazione del produttore del sistema operativo  (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-optional-testcases"><span class="std std-ref">WP_143f</span></a>).</p></li>
 <li><p>Il dispositivo in uso DEVE essere privo di difetti di sicurezza noti e soddisfare i requisiti minimi di sicurezza definiti dal Fornitore di Wallet.</p></li>
-<li><p>L'URL nel parametro <code class="docutils literal notranslate"><span class="pre">iss</span></code> DEVE corrispondere all'identificatore URL del Fornitore di Wallet  (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-optional-testcases"><span class="std std-ref">WP_143g</span></a>).</p></li>
+<li><p>L'identificativo opaco nel parametro <code class="docutils literal notranslate"><span class="pre">iss</span></code> DEVE identificare l'Istanza del Wallet  (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-optional-testcases"><span class="std std-ref">WP_143g</span></a>).</p></li>
 </ol>
 </div></blockquote>
 <p>Al completamento con successo di tutte le verifiche, il Fornitore di Wallet emette una Wallet Instance Attestation che soddisfa <a class="reference internal" href="wallet-solution-requirements.html#wia-time-to-live"><span class="std std-ref">la durata della Wallet Instance Attestation</span></a> (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-testcases"><span class="std std-ref">WP_028</span></a>, <a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-optional-testcases"><span class="std std-ref">WP_144</span></a>).</p>
@@ -444,7 +444,7 @@
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 04/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 15/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

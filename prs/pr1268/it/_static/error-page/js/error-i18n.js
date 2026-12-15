@@ -7,7 +7,7 @@
 
 var ERROR_CATALOG = null;
 var ERROR_SLUG = null;
-var DEFAULT_ERROR_SLUG = 'authentication-failed';
+var DEFAULT_ERROR_SLUG = 'required-data-missing';
 
 function getBasePath() {
   var path = window.location.pathname;

@@ -91,15 +91,21 @@
       </div>
     </header>
     <main id="main-content" class="container my-4 flex-grow-1" aria-labelledby="error-main-title">
+      <!--
+        Testo mostrato prima del caricamento JS e quando ?error= è assente o lo slug è sconosciuto:
+        voce "default" in locales/errors.json (required-data-missing).
+        Gli altri errori si caricano con ?error=<slug> (chiavi di "errors" in locales/errors.json),
+        ad es. ?error=consent-denied, ?error=authentication-failed.
+      -->
       <div class="error-page-body">
         <h1 id="error-main-title" class="error-page-description">
-          Autenticazione non riuscita
+          Non siamo riusciti a recuperare i dati necessari
         </h1>
         <div class="error-page-icon" aria-hidden="true">
           <img src="../shared-ui/img/error-icon.svg" alt="" width="160" height="133" aria-hidden="true">
         </div>
         <p id="error-guidance" class="error-page-guidance">
-          Si è verificato un errore durante il processo di autenticazione. Riprova oppure contatta l'assistenza se il problema persiste.
+          Non abbiamo ricevuto i dati necessari per completare la richiesta. Verifica di aver autorizzato la condivisione dei dati e di possedere i documenti e i requisiti necessari per accedere.
         </p>
         <div class="error-page-actions">
           <a href="/" id="error-cta" class="btn btn-primary error-page-cta">Riprova</a>
