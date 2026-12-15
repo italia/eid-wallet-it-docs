@@ -86,7 +86,7 @@ Wallet Instance Revocation Request
 To revoke an active Wallet Instance, a revocation request MUST be sent using the HTTP PATCH method with Content-Type set to ``application/json``. The request body MUST contain a ``status`` parameter set to ``REVOKED`` (:ref:`WP_147 <wallet-instance-optional-testcases>`).
 
 .. note::
-  While PATCH is the recommended method, the revocation request MAY also be sent using the POST method, depending on implementation preferences.
+  While PATCH is the recommended method, the revocation request MAY also be sent using the PUT method, depending on implementation preferences.
 
 Wallet Instance Revocation Response
 """""""""""""""""""""""""""""""""""
