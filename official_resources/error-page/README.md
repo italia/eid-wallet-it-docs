@@ -17,7 +17,7 @@ L'header (`header-title-section`) è allineato a discovery, selection e QR code 
 
 - **Conforme alle linee guida PA**: basata su Bootstrap Italia
 - **Multilingua**: italiano e inglese (chrome + catalogo errori)
-- **Errori parametrizzati**: `?error=<slug>` con fallback `authentication-failed`
+- **Errori parametrizzati**: `?error=<slug>` con fallback `required-data-missing`
 - **Accessibile**: skip-link, ruoli ARIA, gestione del focus e supporto da tastiera
 - **Responsive**: layout adattabile a diverse dimensioni di schermo
 - **Identità visiva**: colori e stile ufficiali del Sistema IT-Wallet; pittogramma `../shared-ui/img/error-icon.svg`
@@ -30,6 +30,7 @@ Poiché la pagina carica i file di localizzazione via `fetch`, va servita tramit
 cd official_resources
 python3 -m http.server 8000
 # http://localhost:8000/error-page/error_page.html
+# http://localhost:8000/error-page/error_page.html?error=required-data-missing
 # http://localhost:8000/error-page/error_page.html?error=consent-denied
 ```
 
@@ -38,7 +39,7 @@ python3 -m http.server 8000
 | Parametro | Valore | Comportamento |
 |-----------|--------|---------------|
 | `error` | slug (es. `consent-denied`) | Seleziona la voce in `locales/errors.json` |
-| *(assente / sconosciuto)* | — | Usa `default` → `authentication-failed` |
+| *(assente / sconosciuto)* | — | Usa `default` → `required-data-missing` |
 
 ### URL di test (preview PR)
 
@@ -48,10 +49,12 @@ Lingua UI: usare il dropdown ITA/ENG in pagina (`localStorage`). I path `/it/` e
 
 ```
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=required-data-missing
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=consent-denied
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=authentication-failed
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=wallet-rejected
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=wallet-malfunction
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=required-attributes-missing
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=presentation-invalid
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=presentation-unsupported-format
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=request-expired
@@ -67,10 +70,12 @@ https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/err
 
 ```
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=required-data-missing
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=consent-denied
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=authentication-failed
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=wallet-rejected
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=wallet-malfunction
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=required-attributes-missing
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=presentation-invalid
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=presentation-unsupported-format
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=request-expired
@@ -103,10 +108,12 @@ Ogni slug espone:
 
 | Slug | Codice tipico | Origine principale |
 |------|---------------|--------------------|
+| `required-data-missing` | `required_data_missing` | Default di pagina (parametro assente o slug sconosciuto) |
 | `consent-denied` | `access_denied` | Wallet user denies sharing (SVG mock + pyeudiw) |
-| `authentication-failed` | `authentication_failed` | Default; status poll aggregato |
+| `authentication-failed` | `authentication_failed` | Status poll aggregato |
 | `wallet-rejected` | `wallet_rejected` | Authorization Error Response wallet ≠ `access_denied` |
 | `wallet-malfunction` | `wallet_malfunction` | Specifica Auth (malfunzionamento Istanza Wallet) |
+| `required-attributes-missing` | `required_attributes_missing` | functionalities.rst, presentazione: l'Utente non possiede gli Attributi richiesti |
 | `presentation-invalid` | `invalid_request` | `ValidationError`, `VPExpired`, `VPRevoked`, … |
 | `presentation-unsupported-format` | `invalid_request` | `MissingHandler` / `vp_format not supported` |
 | `request-expired` | `expired` | Sessione / request JWT scaduta |
@@ -116,6 +123,25 @@ Ogni slug espone:
 | `technical` | `invalid_request` | Errore tecnico generico (spec + pyeudiw) |
 | `network` | `network_error` | Assenza di rete / HTTP client failures |
 | `server-error` | `server_error` | `_handle_500`, storage / internal state |
+
+In `functionalities.rst` (IT e EN) le casistiche del touchpoint del Verificatore di Attestati Elettronici, sezione «Errori di presentazione», sono queste:
+
+| Casistica | Slug | Attore |
+|-----------|------|--------|
+| L'Utente non possiede gli Attributi richiesti | `required-attributes-missing` | Fornitore di Wallet |
+| I servizi del Fornitore di Wallet e/o del Verificatore non rispondono (errore tecnico o assenza di connessione) | `wallet-malfunction`, `network`, `technical`, `server-error` | Fornitore di Wallet, Verificatore |
+| Non sono stati ricevuti i dati necessari per completare la richiesta | `required-data-missing` | Verificatore di Attestati Elettronici |
+| L'Utente non acconsente alla condivisione dei dati | `consent-denied` | Verificatore di Attestati Elettronici |
+| Il processo di Autenticazione non va a buon fine | `authentication-failed` | Verificatore di Attestati Elettronici |
+| L'Istanza del Wallet rifiuta la richiesta di presentazione | `wallet-rejected` | Verificatore di Attestati Elettronici |
+| I dati presentati non sono validi | `presentation-invalid` | Verificatore di Attestati Elettronici |
+| Il formato dei dati presentati non è supportato | `presentation-unsupported-format` | Verificatore di Attestati Elettronici |
+| La richiesta di Autenticazione è scaduta | `request-expired` | Verificatore di Attestati Elettronici |
+| La sessione di Autenticazione non è valida | `session-invalid` | Verificatore di Attestati Elettronici |
+| La risposta del Wallet non è nel formato atteso | `response-malformed` | Verificatore di Attestati Elettronici |
+| La risposta del Wallet non è verificabile in modo sicuro | `response-crypto-failed` | Verificatore di Attestati Elettronici |
+
+Attivazione, ottenimento, gestione e disattivazione restano fuori da questo catalogo: non sono errori della error page di autenticazione. Tra questi, la cancellazione dei dati inviati a una Relying Party ha come attore la Relying Party, ma non è un errore del flusso di autenticazione.
 
 ### Mapping rapido pyeudiw → slug
 

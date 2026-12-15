@@ -1511,6 +1511,26 @@ Errori di presentazione degli Attestati Elettronici
     - Fornitore di Wallet
   * - I servizi del Fornitore di Wallet e/o del Verificatore di Attestati Elettronici non rispondono (e.g. errori tecnici o assenza connessione)
     - Fornitore di Wallet, Verificatore di Attestati Elettronici
+  * - Non sono stati ricevuti i dati necessari per completare la richiesta (e.g. condivisione non autorizzata, documenti o requisiti assenti)
+    - Verificatore di Attestati Elettronici
+  * - L'Utente non acconsente alla condivisione dei dati richiesti per la presentazione
+    - Verificatore di Attestati Elettronici
+  * - Il processo di Autenticazione non va a buon fine
+    - Verificatore di Attestati Elettronici
+  * - L'Istanza del Wallet rifiuta la richiesta di presentazione
+    - Verificatore di Attestati Elettronici
+  * - I dati presentati non sono validi (e.g. Attestato scaduto, revocato o incompleto)
+    - Verificatore di Attestati Elettronici
+  * - Il formato dei dati presentati non è supportato dal servizio
+    - Verificatore di Attestati Elettronici
+  * - La richiesta di Autenticazione è scaduta
+    - Verificatore di Attestati Elettronici
+  * - La sessione di Autenticazione non è valida (e.g. non più disponibile, già usata o collegamento di ritorno non valido)
+    - Verificatore di Attestati Elettronici
+  * - La risposta ricevuta dall'Istanza del Wallet non è nel formato atteso
+    - Verificatore di Attestati Elettronici
+  * - Non è possibile verificare in modo sicuro la risposta dell'Istanza del Wallet
+    - Verificatore di Attestati Elettronici
 
 Errori di gestione degli Attestati Elettronici
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

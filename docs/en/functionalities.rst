@@ -1511,6 +1511,26 @@ Presentation of Electronic Attestations Errors
     - Wallet Instance
   * - The Wallet Provider's services or the Relying Party's services are unresponsive (e.g. technical errors or lack of connection)
     - Wallet Provider, Relying Party
+  * - The data required to complete the request was not received (e.g. sharing not authorized, documents or requirements missing)
+    - Relying Party
+  * - The User does not consent to sharing the data required for the presentation
+    - Relying Party
+  * - The Authentication process is unsuccessful
+    - Relying Party
+  * - The Wallet Instance rejects the presentation request
+    - Relying Party
+  * - The presented data is not valid (e.g. expired, revoked, or incomplete Attestation)
+    - Relying Party
+  * - The format of the presented data is not supported by the service
+    - Relying Party
+  * - The Authentication request has expired
+    - Relying Party
+  * - The Authentication session is not valid (e.g. no longer available, already used, or invalid return link)
+    - Relying Party
+  * - The response received from the Wallet Instance is not in the expected format
+    - Relying Party
+  * - The Wallet Instance response cannot be securely verified
+    - Relying Party
 
 Management of Electronic Attestations Errors
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
