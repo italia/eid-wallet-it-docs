@@ -860,15 +860,15 @@ Questa sezione fornisce l'insieme dei test progettati per implementatori tecnici
   * - CI_172
     - Modello di Dati e ciclo di vita, Interoperabilità
     - Processamento Aggiornamento Stato Batch come Cambiamenti Individuali
-    - Il Fornitore di Attestati Elettronici gestisce con successo la richiesta di aggiornamento stato batch singola (che riferisce batch notification_id) da entità autorizzate (es. Istanza di Wallet tramite Endpoint Notifica con event=credential_deleted, o Fornitore di Wallet tramite PDND) come N cambiamenti individuali separati, con lo stato di ogni Credenziale aggiornato indipendentemente (per esempio, cambiando il suo bit status-list a INVALIDO o SOSPESO).
+    - Il Fornitore di Attestati Elettronici gestisce con successo la richiesta di aggiornamento stato batch singola (che riferisce batch notification_id) da entità autorizzate (es. Fornitore di Wallet tramite PDND) come N cambiamenti individuali separati, con lo stato di ogni Credenziale aggiornato indipendentemente (per esempio, cambiando il suo bit status-list a INVALIDO o SOSPESO).
   * - CI_173
     - Modello di Dati e ciclo di vita, Interoperabilità
     - Revoca batch su Richiesta Aggiornamento Credenziale
     - Il Fornitore di Attestati Elettronici processa con successo la richiesta aggiornamento batch come richiesta revoca tutto, contrassegnando ogni Credenziale nel batch come revocata ed emettendo singola notifica coprendo l'intero batch.
   * - CI_174
-    - Modello di Dati e ciclo di vita, Interoperabilità
-    - Eliminazione Credenziale Batch
-    - L'eliminazione guidata dall'utente rimuove con successo l'intero batch poiché la Wallet UI  presenta un batch come una Credenziale, con richiesta eliminazione utilizzando il notification_id del batch applicato a tutte le Credenziali in quel batch, poiché non è possibile eliminare o revocare solo una Credenziale.
+    - Annullato
+    - Annullato
+    - Annullato
   * - CI_175
     - Modello di Dati e ciclo di vita, Interoperabilità
     - Supporto Lista Stato OAuth per Credenziali Digitali Longeve

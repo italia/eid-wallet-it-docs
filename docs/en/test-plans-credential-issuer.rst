@@ -861,15 +861,15 @@ This section provides the set of test cases designed for technical implementers 
   * - CI_172
     - Data Model and lifecycle, Interoperability
     - Batch Status Update Processing as Individual Changes
-    - Credential Issuer successfully handles single batch status update request (referencing batch notification_id) from authorized entities (e.g. Wallet Instance via Notification Endpoint with event=credential_deleted, or Wallet Provider via PDND) as N separate individual status changes, with each Credential's status updated independently (for example, flipping its status-list bit to INVALID or SUSPENDED).
+    - Credential Issuer successfully handles single batch status update request (referencing batch notification_id) from authorized entities (e.g. Wallet Provider via PDND) as N separate individual status changes, with each Credential's status updated independently (for example, flipping its status-list bit to INVALID or SUSPENDED).
   * - CI_173
     - Data Model and lifecycle, Interoperability
     - Batch revocation upon Credential Update Request
     - Credential Issuer successfully processes batch update request as revoke all requests, marking every Credential in the batch as revoked and emitting single notification covering the entire batch.
   * - CI_174
-    - Data Model and lifecycle, Interoperability
-    - Batch Credential Deletion
-    - User-driven deletion successfully removes the entire batch as Wallet UI surfaces a batch as one Credential, with deletion request using the batch's notification_id applying to all Credentials in that batch, as it is not possible to delete or revoke just one Credential.
+    - Voided
+    - Voided
+    - Voided
   * - CI_175
     - Data Model and lifecycle, Interoperability
     - OAuth Status List Support for Long-Lived Digital Credentials

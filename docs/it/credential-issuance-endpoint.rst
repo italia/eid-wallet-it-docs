@@ -976,6 +976,9 @@ Notification Endpoint
 
 Il Notification Endpoint viene utilizzato dal Wallet per notificare al Credential Issuer determinati eventi relativi agli Attestati Elettronici emessi, come ad esempio se l'Attestato Elettronico è stato memorizzato con successo nell'Istanza del Wallet.
 
+.. note::
+  In IT-Wallet, il Notification Endpoint è utilizzato esclusivamente per notificare l'esito dell'emissione, mediante i valori di ``event`` definiti nella Sezione 11.1 di [`OpenID4VCI`_]. L'eliminazione di un Attestato Elettronico memorizzato, da parte dell'Utente, non è notificata al Credential Issuer e non modifica lo stato di validità dell'Attestato Elettronico. Si veda :ref:`credential-revocation:Eliminazione di un Attestato Elettronico da parte dell'Utente`.
+
 Per salvaguardare la privacy, l'``event_description`` nella notifica NON DOVREBBE contenere alcuna informazione che potrebbe rivelare il comportamento dell'Utente o rivelare lo stato del dispositivo personale (ad esempio, se lo spazio di archiviazione è pieno).
 
 Questo endpoint DEVE essere protetto utilizzando un Access Token di tipo DPoP. Il protocollo TLS per la riservatezza del trasporto su HTTP è OBBLIGATORIO secondo la Sezione 11 di [`OpenID4VCI`_].
@@ -1059,17 +1062,19 @@ Nella seguente tabella sono elencati i *Status Code HTTP* e i relativi codici di
       - Il Credential Issuer non può soddisfare la richiesta entro l'intervallo di tempo definito.
 
 
-Correzione dati usando credential_failure
-.........................................
+Correzione dati in fase di emissione
+....................................
 
-Secondo `OpenID4VCI`_ Sezione 11, in tutti gli altri casi di insuccesso ``event`` DEVE usare ``credential_failure``. Parametri addizionali della Notification Request POSSONO essere definiti e usati. Il Credential Issuer DEVE ignorare i parametri non riconosciuti.
+Secondo `OpenID4VCI`_ Sezione 11.1, ``credential_deleted`` è utilizzato quando l'emissione non riuscita dell'Attestato Elettronico è causata da un'azione dell'Utente. Parametri addizionali della Notification Request POSSONO essere definiti e usati. Il Credential Issuer DEVE ignorare i parametri non riconosciuti.
 
-Per la correzione dati iniziata dall'Utente, l'Istanza del Wallet DOVREBBE inviare una Notification Request con ``event=credential_failure`` includendo parametri aggiuntivi per segnalare il contesto della correzione dati. Al minimo:
+Quando l'Utente rileva dati non corretti prima della memorizzazione dell'Attestato Elettronico e lo rifiuta, l'emissione non va a buon fine per un'azione dell'Utente. Per questa correzione dati iniziata dall'Utente, l'Istanza del Wallet DOVREBBE inviare una Notification Request con ``event=credential_deleted`` includendo parametri aggiuntivi per segnalare il contesto della correzione dati. Al minimo:
 
 - ``event_description``: descrizione concisa e leggibile della discrepanza.
 - ``failure_reason`` (OPZIONALE): breve codice machine-readable, ad es. ``data_correction_requested``.
 - ``correction_details`` (OPZIONALE): oggetto con campi minimi per indicare gli attributi impattati senza valori sensibili (es. soli identificativi degli attributi).
 
-Nell'eventualità di aver ricevuto un rigetto motivato da parte dell'Utente, il Credential DOVREBBE inoltrare il messaggio dell'utente contenente quel motivo alla Fonte Autentica. È RACCOMANDATO di utilizzare endpoint specifici PDND, forniti da Authentic Source, per facilitare questo scambio di dati.
+Quando una Notification Request di correzione dati include un motivo dichiarato, il Credential Issuer DOVREBBE inoltrare il messaggio dell'Utente contenente quel motivo alla Fonte Autentica. È RACCOMANDATO di utilizzare endpoint specifici PDND, forniti dalla Fonte Autentica, per facilitare questo scambio di dati.
+
+Per un Attestato Elettronico già memorizzato nell'Istanza del Wallet, la correzione dati segue quanto specificato in :ref:`credential-revocation:Aggiornamento dello Stato relativo all'Utente`.
 
 
