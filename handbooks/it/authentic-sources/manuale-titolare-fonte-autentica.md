@@ -1,71 +1,105 @@
-# Manuale operativo Titolare di Fonte Autentica IT-Wallet
+# Manuale operativo per i Titolari di Fonte Autentica IT-Wallet
 
-### Guida operativa per la messa a disposizione dei dati per l'emissione di Attestati Elettronici di Attributi sulle soluzioni IT-Wallet (include Casi d'uso e Assistenza)
-
-> **Nota introduttiva** — Il presente documento non ridefinisce quanto già definito all'interno delle Specifiche Tecniche. Qualora dovessero emergere interpretazioni diverse tra il manuale e le Specifiche Tecniche, il testo di queste ultime rappresenta la fonte normativa alla quale gli Enti devono attenersi.
+### Guida operativa per la messa a disposizione dei dati per l’emissione di Attestati Elettronici di Attributi nelle soluzioni IT-Wallet
 
 ## Indice dei contenuti
 
-- [Introduzione e contesto](#introduzione-e-contesto)
-- [Scopo e ambito di applicazione](#scopo-e-ambito-di-applicazione)
-- [Ruoli e responsabilità del Titolare di Fonte Autentica](#ruoli-e-responsabilità-del-titolare-di-fonte-autentica)
-- [Come diventare Titolare di Fonte Autentica](#come-diventare-titolare-di-fonte-autentica)
-  - [Step 1 | Progettazione caratteristiche EAA](#step-1--progettazione-caratteristiche-eaa)
-  - [Step 2 | Pubblicazione in collaudo](#step-2--pubblicazione-in-collaudo)
-  - [Step 3 | Test in collaudo](#step-3--test-in-collaudo)
-  - [Step 4 | Pubblicazione in produzione](#step-4--pubblicazione-in-produzione)
-  - [Step 5 | Test in produzione](#step-5--test-in-produzione)
-  - [Step 6 | Pianificazione rilascio EAA](#step-6--pianificazione-rilascio-eaa)
-  - [Step 7 | Manutenzione e assistenza](#step-7--manutenzione-e-assistenza)
-- [Modulo da compilare](#modulo-da-compilare)
-  - [Denominazioni ufficiali](#denominazioni-ufficiali)
-  - [Casi d'uso](#casi-duso)
-  - [Dataset](#dataset)
-  - [Mappatura errori](#mappatura-errori)
-  - [Mappatura stati](#mappatura-stati)
-  - [Assistenza](#assistenza)
+- [Contesto](#contesto)
+- [1. Per iniziare](#1-per-iniziare)
+  - [1.1 Comprendere il ruolo](#11-comprendere-il-ruolo)
+  - [1.2 Verificare i presupposti](#12-verificare-i-presupposti)
+  - [1.3 Acquisire consapevolezza sul percorso](#13-acquisire-consapevolezza-sul-percorso)
+- [2. Per progettare](#2-per-progettare)
+  - [2.1 Definire le denominazioni ufficiali](#21-definire-le-denominazioni-ufficiali)
+  - [2.2 Progettare i casi d’uso dell’EAA (come si usa)](#22-progettare-i-casi-duso-delleaa-come-si-usa)
+  - [2.3 Progettare la struttura dell’EAA (come è fatto)](#23-progettare-la-struttura-delleaa-come-è-fatto)
+  - [2.4 Progettare il ciclo di vita dell’EAA (come si gestisce)](#24-progettare-il-ciclo-di-vita-delleaa-come-si-gestisce)
+  - [2.5 Progettare le modalità di ottenimento ed emissione dell’EAA (come si ottiene)](#25-progettare-le-modalità-di-ottenimento-ed-emissione-delleaa-come-si-ottiene)
+  - [2.6 Validare ed esportare il modulo “Progettazione caratteristiche EAA”](#26-validare-ed-esportare-il-modulo-progettazione-caratteristiche-eaa)
+- [3. Per sviluppare](#3-per-sviluppare)
+  - [3.1 Aderire alla Piattaforma Digitale Nazionale Dati (PDND)](#31-aderire-alla-piattaforma-digitale-nazionale-dati-pdnd)
+  - [3.2 Sviluppare l’*e-service*](#32-sviluppare-le-service)
+  - [3.3 Pubblicare l’*e-service* su PDND in collaudo](#33-pubblicare-le-service-su-pdnd-in-collaudo)
+  - [3.4 Attivare il servizio Signal Hub in collaudo](#34-attivare-il-servizio-signal-hub-in-collaudo)
+  - [3.5 Sviluppare il *Credential Offer* (opzionale)](#35-sviluppare-il-credential-offer-opzionale)
+- [4. Per registrarsi](#4-per-registrarsi)
+  - [4.1 Effettuare la registrazione amministrativa](#41-effettuare-la-registrazione-amministrativa)
+  - [4.2 Effettuare la registrazione tecnica](#42-effettuare-la-registrazione-tecnica)
+- [5. Per il *go-live*](#5-per-il-go-live)
+  - [5.1 Programmare il *go-live*](#51-programmare-il-go-live)
+  - [5.2 Informare l’utente](#52-informare-lutente)
+  - [5.3 Fornire assistenza all’utente](#53-fornire-assistenza-allutente)
+  - [5.4 Assicurare la manutenzione dei servizi](#54-assicurare-la-manutenzione-dei-servizi)
+  - [5.5 Dismettere il servizio](#55-dismettere-il-servizio)
+- [6. Conclusioni e riepilogo delle fonti utili](#6-conclusioni-e-riepilogo-delle-fonti-utili)
+- [Appendice A. Il modulo “Progettazione caratteristiche EAA”](#appendice-a-il-modulo-progettazione-caratteristiche-eaa)
 
-## Introduzione e contesto
+## Contesto
 
-Il presente manuale rappresenta una **guida per gli Enti pubblici e privati che sono interessati a svolgere il ruolo di Titolari di Fonte Autentica nel Sistema IT-Wallet** e a **esporre dati per l'emissione di Attestati Elettronici di Attributi (Electronic Attestation of Attributes - EAA) nelle soluzioni IT-Wallet**.
+Il **Sistema di portafoglio digitale italiano (Sistema IT-Wallet)** consente ai cittadini di conservare e utilizzare in forma digitale e in piena sicurezza documenti, attestati e certificazioni rilasciati da soggetti pubblici e privati. Una presentazione generale del Sistema IT-Wallet, dei suoi attori e dei vantaggi per i cittadini e gli enti è disponibile sul sito ufficiale [wallet.gov.it](https://www.wallet.gov.it/).
 
-Il Sistema di portafoglio digitale italiano (Sistema IT-Wallet) è stato istituito con la pubblicazione del decreto-legge 2 marzo 2024, n. 19 convertito, con modificazioni, dalla L. 29 aprile 2024, n. 56 ed in particolare, con l'art. 20, comma 1, lettera e), che ha introdotto l'[art. 64-quater del Codice dell'Amministrazione Digitale (CAD)](https://www.normattiva.it/eli/id/2005/05/16/005G0104/CONSOLIDATED/20250429).
+### Il quadro normativo nazionale
 
-La novità normativa si inquadra nella più ampia iniziativa europea introdotta dal [Regolamento (UE) 2024/1183 del Parlamento europeo e del Consiglio dell'11 aprile 2024](http://data.europa.eu/eli/reg/2024/1183/oj) – c.d. eIDAS 2 – che modifica il [Regolamento (UE) n. 910/2014](https://eur-lex.europa.eu/eli/reg/2014/910/oj) per quanto riguarda l'istituzione del quadro europeo relativo all'identità digitale.
+Il Sistema IT-Wallet è stato istituito dal decreto-legge 2 marzo 2024, n. 19, convertito con modificazioni dalla legge 29 aprile 2024, n. 56 e, in particolare, dall’art. 20, comma 1, lettera e), che ha introdotto l’[art. 64-quater del Codice dell’Amministrazione Digitale (CAD)](https://www.normattiva.it/eli/id/2005/05/16/005G0104/CONSOLIDATED/20250429).
 
-IT‑Wallet è istituito dall’[art. 64-quater del Codice dell’Amministrazione Digitale (CAD)](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-03-07;82) e attuato da:
-- [Decreto 17 giugno 2026](https://www.gazzettaufficiale.it/eli/id/2026/07/23/26A03678/sg) che approva le Linee Guida del Sistema IT-Wallet;
-- [Decreto 19 marzo 2026](https://www.gazzettaufficiale.it/eli/id/2026/08/03/26A03804/sg) che disciplina ruoli e servizi del Sistema IT-Wallet;
-- [Regolamento IT‑Wallet di AgID](https://trasparenza.agid.gov.it/page/9/details/5656/adozione-del-regolamento-modalita-recante-le-modalita-di-registrazione-al-sistema-it-wallet-e-presentazione-dei-progetti-di-sperimentazione-regolamento-it-wallet-adottato-ai-sensi-dellarticolo-64-quater-comma-3-del-d-lgs-7-marzo-2005-n-82-recante-il-codice-dellamministrazione-digitale.html) che disciplina le modalità di adesione delle diverse entità;
-- [Decreto del Dipartimento per la trasformazione digitale](https://www.governo.it/it/articolo/definizione-delle-misure-tecniche-e-organizzative-del-sistema-it-wallet/33033) sul trattamento dei dati personali nell'ambito del Sistema IT-Wallet;
-- [Decreto del Dipartimento per la trasformazione digitale(https://www.governo.it/it/articolo/adozione-delle-specifiche-tecniche-del-sistema-it-wallet/33045) che approva le Specifiche Tecniche di funzionamento del Sistema IT-Wallet.
+All’articolo istitutivo del CAD, seguono i provvedimenti attuativi che compongono il quadro di riferimento:
 
-La versione di riferimento delle Specifiche Tecniche è la versione 1.4.7 del branch **Long-Term Support (LTS)** descritto nel README del [repository ufficiale](https://github.com/italia/eid-wallet-it-docs) all'interno della sezione Branching Approach.
+- [decreto 17 giugno 2026 recante «Linee guida del Sistema IT-Wallet»](https://www.gazzettaufficiale.it/eli/id/2026/07/23/26A03678/SG), pubblicato nella Gazzetta Ufficiale S.G. n. 169 del 23 luglio 2026, che adotta le Linee guida proposte dall’Agenzia per l’Italia Digitale (AgID);
+- [decreto 19 marzo 2026 recante «Disciplina del Sistema IT-Wallet e dei relativi servizi»](https://www.gazzettaufficiale.it/eli/id/2026/08/03/26A03804/SG), pubblicato nella Gazzetta Ufficiale S.G. n. 178 del 3 agosto 2026;
+- [decreto del Capo Dipartimento per la trasformazione digitale 24 settembre 2026 recante «Adozione delle Specifiche Tecniche del Sistema IT-Wallet durante la Sperimentazione»](https://www.governo.it/it/articolo/adozione-delle-specifiche-tecniche-del-sistema-it-wallet/33045?ct=1794243613533), adottato ai sensi dell’articolo 6, comma 1, del decreto 17 giugno 2026;
+- [decreto del Capo del Dipartimento per la trasformazione digitale 29 settembre 2026 recante «Definizione delle misure tecniche e organizzative da adottarsi con riferimento ai trattamenti di dati personali effettuati nell’ambito del Sistema IT-Wallet»](https://www.governo.it/it/articolo/definizione-delle-misure-tecniche-e-organizzative-del-sistema-it-wallet/33033), adottato ai sensi dell’articolo 8, comma 5, del decreto 19 marzo 2026;
+- [Regolamento recante le modalità di registrazione al Sistema IT-Wallet e presentazione dei progetti di sperimentazione](https://trasparenza.agid.gov.it/page/9/details/5656/adozione-del-regolamento-modalita-recante-le-modalita-di-registrazione-al-sistema-it-wallet-e-presentazione-dei-progetti-di-sperimentazione-regolamento-it-wallet-adottato-ai-sensi-dellarticolo-64-quater-comma-3-del-d-lgs-7-marzo-2005-n-82-recante-il-codice-dellamministrazione-digitale.html) (di seguito, Regolamento IT-Wallet), adottato con Determinazione AgID n. 164 del 23 ottobre 2026.
 
-La versione 1.4.7 delle Specifiche è disponibile a [questo link](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/) ([versione inglese](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/en/)).
+Le Linee guida rimandano alle **Specifiche Tecniche**, adottate con il decreto del Capo Dipartimento sopra richiamato, per i dettagli tecnici e architetturali. La versione di riferimento, a cui l’ente deve allinearsi lungo tutto il proprio percorso operativo, è la versione 1.4.7 del *branch* Long-Term Support (LTS) del repository ufficiale, descritto nella sezione [Branching Approach](https://github.com/italia/eid-wallet-it-docs?tab=readme-ov-file#branching-approach) del relativo [README](https://github.com/italia/eid-wallet-it-docs). La versione 1.4.7 delle Specifiche è disponibile sia in [lingua italiana](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/) che in [lingua inglese](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/en/).
 
-## Scopo e ambito di applicazione
+### Il quadro normativo europeo
 
-Questo manuale, che sovrascrive e supera i manuali in formato .pdf precedentemente condivisi, ha lo scopo di:
+La normativa nazionale si inquadra nella più ampia iniziativa europea introdotta dal [Regolamento (UE) n. 2024/1183 del Parlamento europeo e del Consiglio dell’11 aprile 2024](https://data.europa.eu/eli/reg/2024/1183/oj), c.d. eIDAS 2, che modifica il [Regolamento (UE) n. 910/2014](https://data.europa.eu/eli/reg/2014/910/oj) sull’identità digitale e introduce l’**European Digital Identity Wallet** (EUDI Wallet o EUDIW).
 
-- supportare gli Enti nella definizione di tutti gli aspetti che contribuiscono a rendere possibile l’emissione, la fruizione e la manutenzione dell’EAA da parte dei soggetti interessati;
-- fornire indicazioni sul processo di implementazione e pubblicazione dell'**e-service PDND** per la messa a disposizione dei dati al Fornitore di Attestati Elettronici;
-- fornire riferimenti, risorse e strumenti pratici a supporto delle azioni richieste agli Enti nel corso di tale processo;
-- facilitare l'aderenza alle Specifiche Tecniche e alla normativa vigente.
+Per approfondimenti si rimanda alle Specifiche Tecniche, sezione [Riferimenti Normativi](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/normative-ref.html).
 
-Il presente manuale è da intendersi anche come uno strumento aperto alla condivisione e alla collaborazione tra gli Enti interessati.
+## 1. Per iniziare
 
-## Ruoli e responsabilità del Titolare di Fonte Autentica
+Il presente Manuale operativo accompagna **gli enti pubblici e privati interessati a svolgere il ruolo di Titolari di Fonte Autentica nel Sistema IT-Wallet**, ovvero a mettere a disposizione i propri dati per l’emissione di Attestati Elettronici di Attributi (*Electronic Attestation of Attributes* – EAA) nelle soluzioni IT-Wallet disponibili nel quadro nazionale.
 
-Il Titolare di Fonte Autentica (Authentic Source - AS) è il soggetto che, nel Sistema IT-Wallet, detiene i dati da cui vengono creati gli Attestati Elettronici di Attributi (EAA) rilasciati nelle soluzioni IT-Wallet. Ad esempio, per la Patente di Guida il Titolare di Fonte Autentica è la Direzione Generale di Motorizzazione del Ministero delle Infrastrutture e dei Trasporti.
+Il Manuale operativo ha lo scopo di:
 
-Gli Attestati Elettronici di Attributi sono oggetti dinamici che consentono all’utente di dimostrare o attestare, in modo affidabile e verificabile, una condizione, uno stato o un diritto, sulla base delle informazioni in essi contenute.
+- supportare gli enti nella definizione di tutti gli aspetti che contribuiscono a rendere possibile l’emissione, la fruizione e la manutenzione dell’EAA da parte dei soggetti interessati;
+- fornire indicazioni sul processo di registrazione al Sistema IT-Wallet;
+- fornire riferimenti, risorse e strumenti pratici a supporto delle azioni richieste agli enti nel corso di tale processo;
+- facilitare l’aderenza alle Specifiche Tecniche e alla normativa vigente.
 
-Il Titolare di Fonte Autentica ha quindi non solo il ruolo di mettere a disposizione i propri dati per la creazione di Attestati Elettronici da parte del Fornitore di Attestati Elettronici, ma anche la **responsabilità di progettare le caratteristiche di tali Attestati Elettronici al fine di renderli effettivamente utili e verificabili**. Ciò implica la **definizione dei contesti in cui si ritiene utile dimostrare le condizioni o diritti che gli Attestati Elettronici rappresentano, e più in particolare la definizione accurata degli attributi in essi contenuti**, ossia delle singole unità informative che rappresentano le specifiche caratteristiche o qualità del soggetto.
+Il percorso operativo che l’ente deve seguire per assumere il ruolo di Titolare di Fonte Autentica è articolato in cinque fasi:
 
-Infatti, il Titolare di Fonte Autentica, in quanto Ente che fornisce i dati, è l'unico soggetto che può definire mezzi e finalità di uso degli stessi. L'Ente rimarrà sempre il "proprietario" del dato e sarà responsabile del ciclo di vita del dato quindi di eventuali modifiche o cambiamenti di stato. Il Sistema IT-Wallet è concepito in modo che l'Ente possa continuare a gestire il dato in modo autonomo e conforme alle proprie politiche e alle normative vigenti.
+- **Per iniziare**: l’ente acquisisce consapevolezza del Sistema IT-Wallet e della normativa di riferimento, verifica i presupposti per assumere il ruolo di Titolare di Fonte Autentica e si prepara al percorso di adesione al Sistema IT-Wallet;
+- **Per progettare**: l’ente definisce tutti gli aspetti e le caratteristiche dell’EAA in progettazione con i propri dati e li mappa nel modulo “Progettazione caratteristiche EAA”;
+- **Per sviluppare**: l’ente realizza tecnicamente quanto progettato, a partire dall’*e-service* su PDND;
+- **Per registrarsi**: l’ente completa la registrazione amministrativa e tecnica al Sistema IT-Wallet ed esegue i test negli ambienti di collaudo e di produzione;
+- **Per il *go-live***: l’ente pianifica, in sinergia con il Fornitore di Attestati Elettronici e il Fornitore di Soluzioni IT-Wallet, il rilascio dei servizi e degli EAA prodotti con i propri dati agli utenti nei portafogli IT-Wallet e presidia la comunicazione, l’assistenza e la manutenzione nel tempo.
 
-Di seguito rappresentato il ruolo del Titolare di Fonte Autentica e delle altre entità nel Sistema IT-Wallet.
+Per ciascuna fase sono riportati i riferimenti, le risorse, gli strumenti e i collegamenti utili allo svolgimento delle attività. Il presente Manuale operativo non ridefinisce quanto già definito nelle Specifiche Tecniche, ma ne guida la lettura a seconda del ruolo che si intende assumere all’interno del sistema. Qualora dovessero emergere interpretazioni diverse tra il Manuale operativo e le Specifiche Tecniche, il testo di queste ultime costituisce la fonte a cui gli enti devono attenersi. Per gli aspetti di dettaglio, il Manuale operativo rimanda alle guide tecniche e ai tutorial disponibili sul Developer Portal di PagoPA S.p.A (dedicato alle integrazioni con il wallet pubblico in app IO), e per la registrazione al Sistema IT-Wallet, al Regolamento IT-Wallet di AgID e al portale [Registrazione IT-Wallet](https://registrazione.wallet.ipzs.it/public/home).
+
+Per approfondimenti sulla fase “Per iniziare”, si rimanda alle Specifiche Tecniche, sezioni [Introduzione](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/introduction.html), [Panoramica dell’Architettura](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/architecture-overview.html), [Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-sources.html) e [Definizioni e Acronimi](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/defined-terms.html), e al sito ufficiale [wallet.gov.it](https://www.wallet.gov.it/).
+
+Di seguito sono descritte le attività che l’ente svolge in questa fase per verificare i presupposti del ruolo e prepararsi al percorso di adesione.
+
+### 1.1 Comprendere il ruolo
+
+#### Descrizione del ruolo
+
+Il **Titolare di Fonte Autentica (*Authentic Source* – AS)** è il soggetto pubblico o privato che, nel Sistema IT-Wallet, detiene i dati alla base degli EAA rilasciati nelle soluzioni IT-Wallet su richiesta dell’utente.
+
+Gli EAA sono oggetti dinamici che consentono all’utente di dimostrare o attestare, in modo affidabile e verificabile, una condizione, uno stato o un diritto, sulla base degli attributi, ossia i dati o le informazioni, in essi contenuti.
+
+#### Responsabilità del ruolo
+
+Il Titolare di Fonte Autentica non ha soltanto il ruolo di mettere a disposizione i propri dati per la creazione degli Attestati Elettronici da parte del Fornitore di Attestati Elettronici, ma anche la **responsabilità di progettare le caratteristiche di tali Attestati Elettronici al fine di renderli effettivamente utili e verificabili**. Ciò implica la definizione delle modalità di emissione e dei contesti in cui si ritiene utile dimostrare le condizioni o i diritti che gli Attestati Elettronici rappresentano e, più in particolare, la definizione accurata degli attributi in essi contenuti, ossia delle singole unità informative che rappresentano le specifiche caratteristiche o le qualità dell’utente.
+
+In quanto ente che fornisce i dati, il Titolare di Fonte Autentica è l’unico soggetto che può definire mezzi e finalità di uso degli stessi. L’ente rimane sempre titolare del dato ed è responsabile del suo ciclo di vita, quindi di eventuali modifiche o cambiamenti di stato. Il Sistema IT-Wallet è concepito in modo che l’ente possa continuare a gestire il dato in modo autonomo e conforme alle proprie politiche e alle normative vigenti.
+
+#### Funzione del ruolo nell’ecosistema
+
+Di seguito è rappresentato il ruolo del Titolare di Fonte Autentica in relazione alle altre entità nel Sistema IT-Wallet.
 
 ![Ruolo del Titolare di Fonte Autentica nel Sistema IT-Wallet](images/figura-1-ruolo-titolare-fonte-autentica.svg)
 
@@ -77,473 +111,419 @@ Di seguito il ruolo del Titolare di Fonte Autentica nel contesto del flusso di r
 
 *Figura 2: Flusso di richiesta ed emissione di un EAA nel Sistema IT-Wallet*
 
-> **NB:** Nel Sistema IT-Wallet, coerentemente con la normativa, IPZS (Istituto Poligrafico e Zecca dello Stato) è l'unico Fornitore di Attestati Elettronici di Attributi di Interesse Pubblico e PagoPA S.p.A. è l'unico fornitore di soluzione pubblica di IT-Wallet, ospitata all'interno dell'app IO, l'app dei servizi pubblici.
+Nel Sistema IT-Wallet, coerentemente con la normativa, l’Istituto Poligrafico e Zecca dello Stato S.p.A. (IPZS) è l’unico Fornitore di Attestati Elettronici di Dati di Identificazione Personale e di Attestati Elettronici di Attributi di interesse pubblico. PagoPA S.p.A. è l’unico Fornitore di Soluzione pubblica IT-Wallet ospitata all’interno dell’app IO, l’app dei servizi pubblici.
 
-## Come diventare Titolare di Fonte Autentica
+### 1.2 Verificare i presupposti
 
-Per rivestire il ruolo di Titolare di Fonte Autentica, ciascun Ente interessato deve attenersi al seguente processo di progettazione e implementazione tecnica:
+L’ente accerta di essere titolare di dati, o di una base dati, utili per il dominio di riferimento, e che tali dati siano autorevoli, completi e con un’adeguata profondità storica, così da garantire un servizio idoneo alle aspettative degli utenti finali. Questi requisiti sono ripresi e dettagliati nella fase “Per progettare”, all’interno dell’attività “[Definire il *dataset*](#definire-il-dataset)”.
 
-- **Step 1 | Progettazione caratteristiche EAA**: l'Ente approfondisce le Specifiche Tecniche del Sistema IT-Wallet e definisce le caratteristiche dell'Attestato Elettronico di Attributi relativo al proprio dataset, in termini di modalità di scoperta e ottenimento dell’EAA, casi d’uso, dataset, modalità di gestione di errori, stati e assistenza.
-  [Vai allo Step 1](#step-1--progettazione-caratteristiche-eaa)
-- **Step 2 | Pubblicazione in collaudo**: l'Ente effettua l'onboarding nella Piattaforma Digitale Nazionale Dati (PDND), se non lo ha già fatto, rilascia l'e-service in ambiente di collaudo su PDND, e attiva il relativo servizio Signal Hub in ambiente di collaudo per la gestione del ciclo di vita dell’EAA nel tempo. Infine, l'Ente notifica al Fornitore di Attestati Elettronici di Attributi, configurato come fruitore dell'e-service, l'avvenuta pubblicazione.
-  [Vai allo Step 2](#step-2--pubblicazione-in-collaudo)
-- **Step 3 | Test in collaudo**: l'Ente, in ambiente di collaudo PDND, può eseguire i test di integrazione dell'e-service e di Signal Hub con il Fornitore di Attestati Elettronici di Attributi indicato come fruitore e, se ritenuto necessario, con il Fornitore di Wallet, anche gli aspetti relativi alla UX/UI dell’EAA.
-  [Vai allo Step 3](#step-3--test-in-collaudo)
-- **Step 4 | Pubblicazione in produzione**: l'Ente rilascia l'e-service in ambiente di produzione su PDND e attiva il relativo servizio Signal Hub in produzione, al fine di supportare una corretta gestione del ciclo di vita dell’EAA. Infine, l'Ente notifica al Fornitore di Attestati Elettronici di Attributi l'avvenuta pubblicazione.
-  [Vai allo Step 4](#step-4--pubblicazione-in-produzione)
-- **Step 5 | Test in produzione**: l'Ente, in ambiente di produzione, esegue i test di integrazione, di carico e long run dell'e-service con il Fornitore di Attestati Elettronici di Attributi e, ove possibile se richiesto, con il Fornitore di Wallet per testare anche gli aspetti relativi alla UX/UI.
-  [Vai allo Step 5](#step-5--test-in-produzione)
-- **Step 6 | Pianificazione rilascio EAA**: a valle del buon esito dei test in collaudo e in produzione, l'Ente concorda con il Fornitore di Attestati Elettronici di Attributi, e se possibile con il Fornitore di Wallet, la data di rilascio, per l'ottenimento dell’EAA da parte degli utenti. Inoltre, l’Ente può valutare attività di comunicazione, in sinergia con gli altri attori interessati.
-  [Vai allo Step 6](#step-6--pianificazione-rilascio-eaa)
-- **Step 7 | Manutenzione e assistenza**: l'Ente effettua attività di gestione e manutenzione dell'e-service e contribuisce alla risoluzione di problematiche e segnalazioni, per le tematiche e i processi di competenza, secondo il modello di assistenza del Sistema IT-Wallet.
-  [Vai allo Step 7](#step-7--manutenzione-e-assistenza)
+### 1.3 Acquisire consapevolezza sul percorso
 
-## Step 1 | Progettazione caratteristiche EAA
+Dopo questa fase di inquadramento, ne seguono quattro: progettare le caratteristiche dell’attestato, sviluppare il servizio che espone gli attributi e pubblicarlo sulla PDND, insieme al *Credential Offer* se previsto, registrarsi presso il Sistema e avviare l’esercizio. Alcune attività, quali ad esempio quelle di test e di registrazione, dipendono da terzi. È dunque importante programmare adeguatamente i tempi di avvio in esercizio del servizio considerando anche queste interdipendenze.
 
-Questo step ha l'obiettivo di definire l'esperienza utente di scoperta, ottenimento, utilizzo e gestione dell’Attestato Elettronico di Attributi relativo al dataset rilasciato dalla Fonte Autentica. Le attività di questa fase, grazie a criteri chiari da seguire, contribuiscono a definire l’esperienza utente e, più in generale, la qualità del servizio finale (es. modalità di discovery, casi d'uso, qualità dei dati, assistenza, condizioni di validità dell'EAA). In questo step, l'Ente interessato deve:
+## 2. Per progettare
 
-### Approfondire le Specifiche Tecniche del Sistema IT-Wallet
+In questa fase l’ente **definisce tutte le caratteristiche dell’EAA**, in linea con i requisiti di esperienza utente definiti nelle Specifiche Tecniche: attraverso quali modalità l’utente potrà ottenerlo, come sarà possibile utilizzarlo, come sarà strutturato in termini di dati e di resa grafica e quale sarà il suo ciclo di vita nel tempo. Le attività di questa fase, grazie a criteri chiari da seguire, contribuiscono a definire l’esperienza utente e, più in generale, la qualità del servizio finale.
 
-La versione corrente delle Specifiche Tecniche è disponibile a [questo link](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/). Si raccomanda l'approfondimento, in particolare, delle sezioni:
+Prima di avviare questa fase, l’ente verifica di aver soddisfatto i seguenti prerequisiti:
 
-- [Design dell'Esperienza Utente](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/functionalities.html)
-- [Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/authentic-sources.html)
-- [Endpoint delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/authentic-source-endpoint.html)
-- [Algoritmi Crittografici](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/algorithms.html)
-- [e-Service PDND](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/e-service-pdnd.html)
-- [Soluzione del Fornitore di Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/credential-issuer-solution.html)
-- [Gestione degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/digital-credential-management.html)
+- l’ente ha completato tutte le attività previste nella fase precedente, “Per iniziare”;
+- l’ente ha preso visione delle sezioni delle Specifiche Tecniche indicate nel relativo riquadro di approfondimento;
+- l’ente ha individuato i referenti tecnici interni, che seguono la progettazione.
 
-### Definire le denominazioni ufficiali
+Le scelte progettuali compiute in questa fase caratterizzeranno l’*e-service* che l’ente pubblicherà su PDND, la piattaforma nazionale per l’interoperabilità dei dati e di cui il Fornitore di Attestati Elettronici fruirà per emettere l’EAA relativo. L’adesione alla PDND non è un prerequisito di questa fase, ma richiede la firma del Legale Rappresentante e tempi non comprimibili. Se l’ente non vi ha ancora aderito, è raccomandabile avviare la procedura in parallelo alla fase di progettazione.
 
-Il Sistema IT-Wallet consente agli utenti di ottenere più EAA relativi a diversi Titolari Fonte Autentica. È quindi importante definire in maniera ufficiale e chiara per l’utente:
+A supporto di questa fase è stato predisposto il modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa), da compilare secondo quanto indicato nelle sezioni seguenti.
 
-- la denominazione con cui si intende veicolare il nome dell’Ente titolare;
-- la denominazione con cui si intende identificare in maniera univoca l’EAA relativo a ciascun dataset.
+Per approfondimenti sulla fase “Per progettare”, si rimanda alle Specifiche Tecniche, sezioni [Design dell’Esperienza Utente](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html), [Gestione degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/digital-credential-management.html).
 
-Per approfondimenti vai alle Specifiche Tecniche:
+Di seguito sono descritte le attività che l’ente svolge in questa fase per definire le caratteristiche dell’EAA.
 
-- [Focus sugli Attestati Elettronici di Attributi](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/functionalities.html#focus-sugli-attestati-elettronici-di-attributi)
+### 2.1 Definire le denominazioni ufficiali
 
-A tal fine, l’Ente deve compilare la sezione “Denominazioni ufficiali” del modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa). Per riferimenti e istruzioni di compilazione vai all'apposita sezione del capitolo [Modulo da compilare](#modulo-da-compilare).
+Il Sistema IT-Wallet consente agli utenti di ottenere più EAA relativi a diversi Titolari di Fonte Autentica. È quindi importante che il Titolare di Fonte Autentica definisca in maniera chiara alcuni elementi in grado di rendere l’EAA riconoscibile agli occhi dell’utente. Nello specifico:
 
-### Definire come l'utente può ottenere l'EAA
+- la **denominazione del soggetto** (es. Ministero dell'Interno) **o della banca dati digitale** (es. ANPR - Anagrafe nazionale popolazione residente) che detiene i dati dell'EAA;
+- la **denominazione** univoca, ufficiale e riconoscibile **per identificare l'EAA** (es. Attestato di residenza). Per indicazioni puntuali sulla denominazione, si rimanda al tutorial “Come personalizzare la resa grafica dell’EAA” disponibile sul Developer Portal.
 
-Il Sistema IT-Wallet consente agli utenti di ottenere gli EAA attraverso diverse modalità. In particolare:
+Nel modulo “[Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa)”, l’ente compila la sezione “Denominazioni ufficiali”, secondo le indicazioni riportate in [Appendice A](#denominazioni-ufficiali).
 
-- l'utente può avviare il flusso di ottenimento dell'EAA:
-  - **attraverso una sezione "catalogo" della soluzione IT-Wallet**, soluzione indicata per EAA di interesse nazionale o rivolti a un'ampia percentuale di popolazione (es. Tessera Sanitaria, Patente di guida, etc.). Per approfondimenti vai alle Specifiche Tecniche:
-    - [Ottenimento dal Catalogo dell'Istanza del Wallet](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/functionalities.html#ottenimento-dal-catalogo-dell-istanza-del-wallet)
-    - [Issuance Flow](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/credential-issuance-low-level.html#issuance-flow)
-  - **attraverso uno dei touchpoint della Fonte Autentica** (es. sito web), soluzione indicata per EAA di interesse locale o rivolti a un pubblico specifico (es. certificati, prenotazioni, etc.). La Fonte Autentica può così **guidare l'utente** verso l'ottenimento dell'EAA tramite Credential Offer. Questo flusso può affiancarsi o sostituire il precedente a seconda del tipo di EAA. Per approfondimenti vai alle Specifiche Tecniche:
-    - [Ottenimento dal Touchpoint del Titolare della Fonte Autentica](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/functionalities.html#ottenimento-dal-touchpoint-della-fonte-autentica)
-    - [Credential Offer](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/credential-issuance-low-level.html#flusso-credential-offer)
-- il Titolare di Fonte Autentica può rispondere alla richiesta di emissione (tramite e-service) in:
-  - **modalità sincrona**, che consente l'ottenimento immediato dell'EAA da parte dell'utente e si configura come l'opzione preferibile;
-  - **modalità differita**, che consente all'utente di ottenere l'EAA non contestualmente al momento della richiesta e si configura come l'opzione non preferibile.
+Per approfondimenti si rimanda alle Specifiche Tecniche, sezione [Focus sugli Attestati Elettronici di Attributi](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#focus-sugli-attestati-elettronici-di-attributi).
 
-È necessario quindi che l'Ente definisca a monte le modalità di ottenimento dell‘EAA reso disponibile grazie ai propri dati, sulla base di determinati parametri: a chi si rivolge l'EAA (a tutta la popolazione o solo a una nicchia di persone?); cosa deve fare l'utente per ottenere l'EAA (è necessario essere in possesso di specifici prerequisiti? deve effettuare un processo di richiesta/adesione/pagamento? etc.); tramite quali canali l'utente potrà richiedere l'EAA e quando potrà ottenerlo (contestualmente o non contestualmente alla richiesta?).
-
-### Definire i casi di utilizzo dell'EAA
+### 2.2 Progettare i casi d’uso dell’EAA (come si usa)
 
 Il Sistema IT-Wallet consente agli utenti di utilizzare gli EAA in diverse modalità:
 
-- **da remoto** (online), tramite flussi **cross-device**, cioè utilizzando due diversi device, tramite l'inquadramento di un QR code esposto dal Verificatore su loro property (es. sito) o in flussi **same-device**, cioè utilizzando solo lo smartphone, tramite appositi bottoni dedicati esposti dal Verificatore su loro property (es. sito o app). Per approfondimenti vai alle Specifiche Tecniche:
-  - [Presentazione da remoto](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/functionalities.html#presentazione-da-remoto)
-  - [Flusso remoto](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/remote-flow.html)
-- **in prossimità** (in presenza), tramite flussi **supervisionati**, ovvero mostrando un QR code che il Verificatore potrà verificare tramite apposita app di verifica o **non supervisionati**, ovvero tramite strumenti di verifica automatica (tornelli, totem, etc.) con l'utilizzo di tecnologie sicure come il Bluetooth o NFC. Per approfondimenti vai alle Specifiche Tecniche:
-  - [Presentazione in prossimità](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/functionalities.html#presentazione-in-prossimita)
-  - [Flusso di prossimità](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/proximity-flow.html)
+- **da remoto** (online), tramite flussi ***cross-device***, cioè utilizzando due diversi dispositivi attraverso l’inquadramento di un codice QR esposto dal Verificatore sulle proprie *property* (ad esempio il sito), oppure tramite flussi ***same-device***, cioè utilizzando il solo smartphone attraverso pulsanti dedicati esposti dal Verificatore sulle proprie *property* (sito o app);
+- **in prossimità** (in presenza), tramite flussi **supervisionati**, ovvero mostrando un codice QR che il Verificatore potrà verificare tramite apposita app di verifica, oppure **non supervisionati**, ovvero tramite strumenti di verifica automatica quali tornelli o totem, con l’utilizzo di tecnologie sicure come Bluetooth o NFC.
 
-La definizione dei casi d'uso da parte dell'Ente è fondamentale per:
+La definizione dei casi d’uso da parte dell’ente è fondamentale per:
 
-- **progettare un'esperienza d'uso che apporti valore reale** sia a cittadini che ai verificatori; è utile definire a monte quali potranno essere le occasioni d'uso dell'EAA prodotto con i propri dati, a partire dall'analisi dell'esperienza attuale di fruizione del corrispettivo documento fisico, se esistente (es. si pensi alla modalità di presentazione del codice a barre per l'uso della Tessera Sanitaria o del QR code per la verifica della Carta Europea della Disabilità);
-- **orientare il tipo di formato** con cui il Fornitore di Attestati Elettronici emetterà l'EAA (SD-JWT-VC per scenari in remoto e mdoc-CBOR per scenari in prossimità).
+- **progettare un’esperienza d’uso che apporti valore reale** sia ai cittadini sia ai verificatori: è utile definire a monte quali potranno essere le occasioni d’uso dell’EAA prodotto con i propri dati, a partire dall’analisi dell’esperienza attuale di fruizione del corrispettivo documento fisico, ove esistente;
+- **orientare il tipo di formato** con cui il Fornitore di Attestati Elettronici emetterà l’EAA: SD-JWT-VC per gli scenari da remoto, mdoc-CBOR per gli scenari in prossimità.
 
-A tal fine, l’Ente deve compilare la sezione "Casi d'uso" del modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa). Per riferimenti e istruzioni di compilazione vai all'apposita sezione del capitolo [Modulo da compilare](#modulo-da-compilare).
+Nel modulo “[Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa)”, l’ente compila la sezione “Casi d’uso”, secondo le indicazioni riportate in [Appendice A](#casi-duso).
 
-### Definire il dataset
+Per approfondimenti si rimanda alle Specifiche Tecniche, sezioni [Presentazione da remoto](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#presentazione-da-remoto), [Flusso Remoto](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/remote-flow.html), [Presentazione in prossimità](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#presentazione-in-prossimita) e [Flusso di Prossimità](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/proximity-flow.html).
 
-Il Sistema IT-Wallet consente al Fornitore di Attestati Elettronici di Attributi di ottenere i dati necessari dal Titolare di Fonte Autentica per generare l'attestato (EAA) richiesto dall'utente, tramite la fruizione di un apposito e-service messo a disposizione dal Titolare stesso.
+### 2.3 Progettare la struttura dell’EAA (come è fatto)
 
-Per una corretta implementazione dell'e-service da pubblicare su PDND (vedi [Step 2](#step-2--pubblicazione-in-collaudo)), è necessario che il Titolare di Fonte Autentica abbia adeguatamente definito a monte il dataset a livello di: `dataset_id`, `parametri di richiesta` e `dati di risposta`.
+#### Definire il *dataset*
 
-Ogni tipologia di EAA è infatti caratterizzata da uno specifico dataset ed è identificata in maniera univoca dal valore `dataset_id`, definito dal Titolare di Fonte Autentica. Grazie al `dataset_id` è possibile individuare univocamente uno specifico dataset. Questo è utile soprattutto nei casi in cui, all’interno dello stesso e-service, coesistano più dataset distinti (es. e-service relativo all’ordine dei medici che raggruppa al suo interno più figure professionali: tesserino-chirurghi, tesserino-odontoiatri, etc.). Il parametro `dataset_id` non va confuso con il parametro `object_id`, definito anch’esso dal Titolare di Fonte Autentica, che identifica univocamente ogni istanza di EAA, e che consente invece di individuare l’istanza associata a uno specifico soggetto o utente.
+Il Fornitore di Attestati Elettronici di Attributi ottiene i dati necessari a generare l’EAA richiesto dall’utente tramite un *e-service* messo a disposizione dal Titolare di Fonte Autentica. Per implementarlo correttamente, l’ente definisce a monte tre elementi del *dataset*:
 
-I dataset vengono messi a disposizione dei Fornitori di Attestati Elettronici di Attributi per mezzo di un e-service che può essere richiamato attraverso specifici parametri di richiesta definiti dal Titolare di Fonte Autentica. Oltre al `dataset_id`, l’Ente deve quindi definire anche i parametri di richiesta di ciascun dataset. Qualora fosse necessario identificare l'utente, il Codice Fiscale (CF) rappresenta l'identificativo univoco da utilizzare per le chiamate all'e-service.
+- ***dataset_id***: identifica in modo univoco ciascuna tipologia di EAA ed è indispensabile quando nello stesso *e-service* coesistono più *dataset*. Non va confuso con l’*object_id*, che identifica invece la singola istanza di EAA associata a un utente;
+- **parametri di richiesta**: stabiliscono come viene richiamato l’*e-service*. Se occorre identificare l’utente, si utilizza il Codice Fiscale;
+- **dati di risposta**: sono i campi che compongono il *dataset*. Devono provenire da banche dati complete e con la massima profondità storica possibile, ed essere scelti in funzione dello scopo dell’EAA, secondo i principi indicati di seguito.
 
-Infine, per permettere ai Fornitori di Attestati Elettronici di generare l’EAA, i Titolari di Fonte Autentica devono altresì definire i dati di risposta, ovvero i campi caratterizzanti ciascun dataset.
+Sulla base dei requisiti illustrati nella sezione [Focus sugli Attestati Elettronici di Attributi](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#focus-sugli-attestati-elettronici-di-attributi) delle Specifiche Tecniche, l’ente definisce la struttura, la tipologia, la numerosità e l’ordinamento degli attributi che intende fornire all’interno di uno specifico *dataset*, nel rispetto dei seguenti principi:
 
-Nel definire i dati di risposta di ciascun dataset, i Titolari di Fonte Autentica devono utilizzare banche dati complete nei contenuti e negli attributi, garantendo la massima profondità storica possibile, e adottare una logica orientata all’utilizzo dell’EAA relativo. Ciò implica definire quali informazioni includere nel dataset e come rappresentarle in funzione dello scopo dell’Attestato Elettronico, al fine di garantirne la comprensione e l’utilità per l’utente, nonché la verificabilità e l’interoperabilità tra sistemi.
+- **Valore**: assicurare che l’EAA abbia un chiaro scopo e una concreta utilità. *Cosa l’EAA permette di dimostrare o attestare?*
+- **Verificabilità**: garantire che i dati strutturati rappresentino in modo attendibile le caratteristiche e le qualità dell’utente e che tali informazioni possano essere effettivamente verificate. *L’EAA contiene tutti gli attributi necessari? È possibile verificare la condizione o i diritti dell’utente attraverso uno o più attributi?*
+- **Comprensibilità**: assicurare che le informazioni siano immediatamente comprensibili, attraverso un linguaggio chiaro e una semplificazione dei contenuti complessi. *Le informazioni complesse sono state semplificate? Gli attributi sono espressi con un linguaggio chiaro?*
+- **Pertinenza**: selezionare e includere esclusivamente gli attributi essenziali e rilevanti rispetto allo scopo dell’EAA, evitando informazioni superflue o non significative. *Quali attributi sono realmente necessari? Quali risultano poco rilevanti o ridondanti?*
 
-L’Ente deve quindi accuratamente definire, sulla base dei requisiti illustrati nella sezione [Focus sugli Attestati Elettronici di Attributi](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/functionalities.html#focus-sugli-attestati-elettronici-di-attributi) delle Specifiche Tecniche, la struttura, la tipologia, la numerosità e l’ordinamento degli attributi che intende fornire all'interno di uno specifico dataset, nel rispetto dei seguenti principi:
+Il *dataset* così definito coincide con i dati di risposta dell’*e-service* pubblicato su PDND e costituisce le informazioni di dettaglio che l’utente visualizza nell’EAA ottenuto nell’Istanza del Wallet.
 
-- **Valore**: assicurare che l’EAA abbia un chiaro scopo e una concreta utilità (*Cosa l’EAA permette di dimostrare o attestare?*)
-- **Verificabilità**: garantire che i dati strutturati rappresentino in modo attendibile le caratteristiche e le qualità dell’utente, e che tali informazioni possano essere effettivamente verificate (*È possibile verificare la condizione o i diritti dell’utente attraverso uno o più attributi?*)
-- **Comprensibilità**: assicurare che le informazioni siano immediatamente comprensibili, attraverso un linguaggio semplice e una semplificazione di contenuti complessi (*Le informazioni complesse sono state semplificate? Gli attributi sono espressi con un linguaggio chiaro e comprensibile?*)
-- **Pertinenza**: selezionare e includere esclusivamente gli attributi essenziali e rilevanti rispetto allo scopo dell’EAA, evitando informazioni superflue o non significative (*Quali attributi sono realmente necessari? Quali risultano poco rilevanti, superflui o ridondanti?*)
+Nel modulo “[Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa)”, l’ente compila la sezione “Dataset”, secondo le indicazioni riportate in [Appendice A](#dataset). Prima di iniziare la compilazione del modulo, si invita ad consultare i Template *e-service* IT-Wallet e di utilizzarli come punto di partenza per la definizione del *dataset* dell’*e-service* stesso, così da assicurare un’elevata aderenza alle Specifiche Tecniche. Per visualizzarli, è necessario accedere all’area riservata del portale [PDND](https://www.interop.pagopa.it/), selezionare l’ambiente di Produzione e accedere al [Catalogo Template](https://selfcare.interop.pagopa.it/ui/it/erogazione/catalogo-template?creatorsIds=%5B%5B%22Istituto+Poligrafico+e+Zecca+dello+Stato+S.P.A.%22%2C%2251bd1011-b2ff-4d8c-872e-8a9580510a56%22%5D%5D). Se per la tipologia di EAA non è disponibile un Template PDND, l'ente pubblico contatta IPZS per valutare la creazione di un nuovo Template. Per gli enti privati l'utilizzo dei Template è facoltativo.
 
-A scopo esemplificativo, di seguito sono riportati due esempi di rappresentazione grafica dell’EAA nella Soluzione Wallet di PagoPA S.p.A. Le configurazioni illustrate differiscono in relazione alle modalità di gestione degli attributi di II livello.
+Per approfondimenti si rimanda alle Specifiche Tecniche, sezione [PDND e-Service Template](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/e-service-pdnd-template.html).
 
-![Esempio lista di attributi con valore](images/esempio-lista-di-attributi-con-valore.svg)
+#### Definire la resa grafica dell’EAA
 
-*Figura 3: Esempio di resa grafica della Vista di dettaglio di un EAA nella Soluzione Wallet di PagoPA, caratterizzata da attributi di II livello strutturati come lista di attributi con valore*
+Il Sistema IT-Wallet consente ai Titolari di Fonte Autentica di contribuire anche alla resa grafica degli EAA prodotti a partire dai propri dati. Infatti, specifici aspetti della rappresentazione visiva di un EAA all’interno di un IT-Wallet, quali ad esempio la presenza di loghi e di un determinato colore, può dipendere da parametri definiti nelle Specifiche Tecniche, sezione [Focus sugli Attestati Elettronici di Attributi.](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#focus-sugli-attestati-elettronici-di-attributi)
 
-![Esempio lista di descrizioni](images/esempio-lista-di-descrizioni.svg)
+Per approfondimenti si rimanda alle Specifiche Tecniche, sezione [Focus sugli Attestati Elettronici di Attributi.](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#focus-sugli-attestati-elettronici-di-attributi) Esempi di resa grafica dell’EAA della soluzione di IT-Wallet pubblico su IO, l’app dei servizi pubblici, comprensivi delle diverse modalità di strutturazione degli attributi di secondo livello, sono disponibili sul Developer Portal, nel tutorial “Come personalizzare la resa grafica dell’EAA” e nel riferimento tecnico “Parametri di rappresentazione grafica dell’EAA”.
 
-*Figura 4: Esempio di resa grafica della Vista di dettaglio di un EAA nella Soluzione Wallet di PagoPA, caratterizzata da attributi di II livello strutturati come lista di descrizioni*
+### 2.4 Progettare il ciclo di vita dell’EAA (come si gestisce)
 
-A tal fine, l’Ente deve adeguatamente definire il `dataset_id`, i `parametri di richiesta` e i `dati di risposta`, e compilare la sezione “Dataset” del Modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa). Per istruzioni vai all'apposita sezione del capitolo [Modulo da compilare](#modulo-da-compilare).
+#### Definire le casistiche di errore
 
-### Definire le casistiche di errore
+L’*e-service* messo a disposizione dall’ente deve **prevedere e gestire le specifiche situazioni di errore** che possono verificarsi durante il recupero dei dati da parte del Fornitore di Attestati Elettronici di Attributi. Una mappatura degli errori consente di descrivere le risposte che il servizio dovrà necessariamente gestire, consentendo comunque l’aggiunta di eventuali errori specifici, per garantire una corretta informazione all’utente in caso di errori durante l’ottenimento dell’EAA.
 
-L'e-service messo a disposizione dall'Ente deve prevedere e gestire specifiche situazioni di errore che possono verificarsi nella fase di recupero dei dati da parte del Fornitore di Attestati Elettronici di Attributi.
+Nel modulo “[Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa)”, l’ente compila la sezione “Mappatura errori”, secondo le indicazioni riportate in [Appendice A](#mappatura-errori).
 
-A tal fine, l'Ente deve compilare la sezione "Mappatura errori" del modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa). La mappatura descrive le risposte che il servizio messo a disposizione dovrà obbligatoriamente gestire, consentendo comunque l'aggiunta di eventuali errori specifici, per garantire una corretta informazione all'utente in caso di errori durante l'ottenimento dell'EAA. Per riferimenti e istruzioni di compilazione vai all'apposita sezione del capitolo [Modulo da compilare](#modulo-da-compilare).
+#### Definire la gestione degli stati
 
-### Definire la gestione degli stati del ciclo di vita
+Il Sistema IT-Wallet supporta meccanismi per l’aggiornamento dello stato e per la gestione del ciclo di vita dell’EAA. Gli stati, le cui variazioni sono segnalate dall’ente tramite Signal Hub e recuperate dal Fornitore di Attestati Elettronici, come da Specifiche Tecniche, determinano il ciclo di vita degli EAA prodotti dai propri dati. Si precisa che, pur essendo strettamente correlato, **il ciclo di vita dell’EAA non è completamente sovrapponibile a quello della versione fisica del documento qualora disponibile**. In particolare:
 
-Il Sistema IT-Wallet supporta dei meccanismi per l’aggiornamento dello stato e la gestione del ciclo di vita dell’EAA. Gli stati che l'Ente comunica tramite Signal Hub determinano il ciclo di vita degli EAA prodotti dai propri dati.
-Si precisa che, pur essendo strettamente correlato, **il ciclo di vita dell'EAA non è completamente sovrapponibile a quello della versione fisica del documento**. In particolare:
+- se il documento fisico viene invalidato dal Titolare di Fonte Autentica, anche l’EAA viene invalidato;
+- se l’utente invalida o rimuove l’EAA dal portafoglio, ciò non si ripercuote sull’eventuale documento fisico corrispondente.
 
-- Se il documento fisico viene invalidato dal Titolare di Fonte Autentica, anche l'EAA viene invalidato;
-- Se l'utente invalida o rimuove l'EAA dal portafoglio, ciò non si ripercuote sull'eventuale documento fisico corrispondente. Per ragioni di sicurezza, l'EAA ha in generale una **durata massima di un anno** (vedi sotto l'approfondimento sulla scadenza tecnica); in casi d'uso specifici tale durata può essere ulteriormente ridotta e solo in alcuni casi ha ricadute sulla validità del documento fisico corrispondente (ad esempio per attestati monouso come biglietti del treno o del cinema). Trascorso l'anno, l'utente dovrà richiedere nuovamente l'EAA.
+In generale, gli stati ammissibili per un EAA sono i seguenti:
 
-Gli stati ammissibili per un Attestato Elettronico di Attributi sono i seguenti:
+- **Valido** (*valid*): EAA emesso senza alcun segnale o nota di criticità verso l’utente;
+- **Non Valido** (*invalid*): EAA non più valido, in uno stato di irreversibilità. L’utente è invitato a eliminarlo oppure a effettuare le procedure propedeutiche ad avviare una nuova emissione che sovrascriva il precedente EAA, ad esempio in caso di patente riemessa;
+- **Sospeso** (*suspended*): EAA temporaneamente non valido, in uno stato di reversibilità. L’utente è invitato ad attendere che lo stato torni a essere valido, ad esempio in caso di patente ritirata;
+- **Da aggiornare** (*attribute_update*): EAA contenente una o più informazioni obsolete. L’utente è invitato ad aggiornare l’EAA attraverso un nuovo processo di emissione.
 
-- **Valido** (valid): EAA emesso senza alcun segnale o nota di criticità verso l’utente;
-- **Sospeso** (suspended): EAA temporaneamente non valido, in uno stato di reversibilità. L'utente è invitato ad aspettare che lo stato torni ad essere valido (es. Patente ritirata);
-- **Non Valido** (invalid): EAA non più valido, in uno stato di irreversibilità. L'utente è invitato ad eliminarlo oppure ad effettuare eventuali procedure propedeutiche ad avviare una nuova emissione che sovrascriva il precedente EAA (es. Patente riemessa);
-- **Da aggiornare** (attribute_update): EAA contenente una o più informazioni obsolete. L’utente è invitato ad aggiornare l’EAA attraverso un nuovo processo di emissione.
+Oltre agli stati elencati, il ciclo di vita di un Attestato Elettronico è influenzato anche dalla **scadenza tecnica**, definita dal Fornitore di Attestati Elettronici in sinergia con il Titolare di Fonte Autentica allo scopo di innescare periodici aggiornamenti dell’EAA e mitigare potenziali rischi di sicurezza, e dalla **scadenza amministrativa**, se resa disponibile tra gli attributi dell’EAA dal Titolare di Fonte Autentica. Nel caso sia prevista una scadenza amministrativa, l’EAA può assumere anche lo stato Scaduto, preceduto da una segnalazione di prossimità alla scadenza:
 
-Oltre agli stati sopra elencati, è bene specificare che il ciclo di vita di un Attestato Elettronico è influenzato anche dalla **scadenza tecnica** (definita dalla Fonte Autentica in sinergia con il Fornitore di Attestati Elettronici con l’obiettivo di innescare periodici aggiornamenti automatici dell’EAA per mitigare potenziali rischi di sicurezza) e dalla **scadenza amministrativa** (se resa disponibile tra gli attributi dell’EAA dal Titolare di Fonte Autentica).
+- **In scadenza**: EAA in prossimità della data di scadenza amministrativa. L’utente è invitato a compiere le azioni necessarie per riottenere l’EAA aggiornato;
+- **Scaduto**: EAA con data di scadenza amministrativa superata. L’utente è invitato a compiere le azioni necessarie per riottenere l’EAA aggiornato.
 
-Nel caso sia prevista una scadenza amministrativa, l’EAA può assumere anche i seguenti stati:
+Nel modulo “[Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa)”, l’ente compila la sezione “Mappatura stati”, secondo le indicazioni riportate in [Appendice A](#mappatura-stati).
 
-- **In scadenza**: EAA in prossimità della data di scadenza amministrativa, se resa disponibile dalla Fonte Autentica. L’utente è invitato a compiere eventuali azioni necessarie per poter riottenere l’EAA aggiornato (es. La tua patente di guida è in scadenza, ricordati di rinnovarla presso gli uffici competenti);
-- **Scaduto**: EAA con data di scadenza amministrativa superata, se resa disponibile dalla Fonte Autentica. L’utente è invitato a compiere eventuali azioni necessarie per riottenere l’EAA aggiornato (es. La tua patente di guida è scaduta. Rinnovala presso gli uffici competenti).
+Per approfondimenti si rimanda al tutorial “Come configurare le informazioni dell'EAA per l'ottenimento nel wallet pubblico” e al riferimento tecnico “Data model: attributi e stati dell’EAA” disponibili sul Developer Portal e alle Specifiche Tecniche, sezioni [Gestione degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#gestione-degli-attestati-elettronici) e [Ciclo di Vita degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-revocation.html).
 
-**Corrispondenza con l'API Fonte Autentica (OpenAPI).** Nel modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa), la sezione "Mappatura stati" ammette per il campo `stato` esattamente questi valori testuali (da usare così come scritti nel JSON): **`Valido`**, **`Non Valido`**, **`Sospeso`**, **`Scaduto`** e **`Da aggiornare`**. Nei contratti OpenAPI dell'e-service Fonte Autentica (es. `OAS3-PDND-AS.yaml`), il campo `status` di ciascun dataset in `attributeClaims` è invece limitato a **`VALID`**, **`INVALID`** e **`SUSPENDED`**: le scadenze si desumono dai metadati e dai claim (`expiry_date`, `last_updated`, `exp`/`nbf`, ecc.) e, lato specifica, i casi *Issued* ed *Expired* rientrano in `VALID` se non sussistono revoca o sospensione. Indicazione operativa: **Non Valido** corrisponde a `INVALID`; **Sospeso** a `SUSPENDED`; **Valido** a `VALID`; **Scaduto** descrive nello Strumento di progettazione la casistica percepita dall'utente quando l'EAA non è più utilizzabile per scadenza, mentre sul canale OpenAPI il dataset resta caratterizzato da uno dei tre `status` precedenti (di norma `VALID` con scadenza nei metadati, oppure `INVALID` se l'Ente imposta la cessazione — inclusa la scadenza amministrativa senza metadato idoneo — come da Specifiche Tecniche).
+#### Definire i contenuti per l’informazione e l’assistenza all’utente
 
-Per approfondimenti vai alle Specifiche Tecniche, sezione [Ciclo di Vita degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/credential-revocation.html).
+L’ente contribuisce al modello di assistenza del Sistema IT-Wallet rendendo disponibili contenuti utili alla predisposizione di nuove Domande Frequenti e di testi informativi in app, e fornendo i recapiti necessari per la gestione dell’assistenza agli utenti.
 
-A tal fine, l'Ente deve compilare la sezione "Mappatura stati" del modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa) per definire messaggi, testi informativi aggiuntivi (campo opzionale `messaggio`) e l'applicabilità dei valori `Valido`, `Non Valido`, `Sospeso`, `Scaduto` e `Da aggiornare`.
+Nel modulo “[Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa)”, l’ente compila la sezione “Assistenza”, secondo le indicazioni riportate in [Appendice A](#assistenza).
 
-Per riferimenti e istruzioni di compilazione vai all'apposita sezione del capitolo [Modulo da compilare](#modulo-da-compilare).
+Per approfondimenti si rimanda al tutorial “Come configurare le informazioni dell'EAA per l'ottenimento nel wallet pubblico” e alle Specifiche Tecniche, sezione [Assistenza Utente](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#assistenza-utente).
 
-**Nota**:
-Per ottimizzare l'esperienza d'uso dell'IT-Wallet pubblico, il Titolare di Fonte Autentica può anche valutare l'**integrazione con app IO per l'invio di messaggi informativi al cittadino**, quali ad esempio:
+### 2.5 Progettare le modalità di ottenimento ed emissione dell’EAA (come si ottiene)
 
-- comunicare il cambio di stato del documento (come, ad esempio, un reminder sulla scadenza)
-- informarlo che il nuovo documento è pronto per essere ritirato
-- novità legate ai servizi offerti (opzionale ma consigliato).
+Il Sistema IT-Wallet consente agli utenti di ottenere gli EAA attraverso due modalità che possono affiancarsi o rappresentare delle alternative a seconda del tipo di attestato. In particolare, l’utente può avviare il flusso di scoperta e di ottenimento dell’EAA:
 
-### Definire i contenuti per l'informazione e l'assistenza all'utente
+- **attraverso una sezione “catalogo” della soluzione IT-Wallet**, soluzione indicata per EAA di interesse pubblico o rivolti a un’ampia percentuale di popolazione;
+- **attraverso uno dei *touchpoint* del Titolare di Fonte Autentica** (ad esempio il sito web), soluzione indicata per EAA di interesse locale o rivolti a un pubblico specifico, come certificati o prenotazioni. Il Titolare di Fonte Autentica può così guidare l’utente verso l’ottenimento dell’EAA tramite *Credential Offer*.
 
-L'Ente deve contribuire al [modello di assistenza](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/functionalities.html#assistenza-utente) del Sistema IT-Wallet rendendo disponibili contenuti utili alla predisposizione di nuove Domande Frequenti e/o testi informativi in app, e fornendo i recapiti necessari per la gestione dell'assistenza agli utenti.
-A tal fine, l'Ente deve compilare la sezione "Assistenza" del modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa). Per riferimenti e istruzioni di compilazione vai all'apposita sezione del capitolo [Modulo da compilare](#modulo-da-compilare).
+Il Titolare di Fonte Autentica può inoltre rispondere alla richiesta di emissione, tramite *e-service*, in modalità sincrona, opzione preferibile in quanto consentirebbe l’ottenimento immediato dell’EAA da parte dell’utente, oppure in modalità differita, opzione meno preferibile in quanto richiederebbe all’utente di attendere dopo aver effettuato la richiesta di ottenimento dell’EAA.
 
-### Predisporre gli elementi necessari per la rappresentazione grafica dell'EAA
+È necessario quindi che l’ente **definisca a monte le modalità di ottenimento dell’EAA** reso disponibile grazie ai propri dati, sulla base di determinati parametri: a chi si rivolge l’EAA, se a tutta la popolazione o a una platea circoscritta; cosa deve fare l’utente per ottenerlo, se sia necessario essere in possesso di specifici prerequisiti o effettuare un processo di richiesta, adesione o pagamento; tramite quali canali l’utente potrà richiederlo e quando potrà ottenerlo.
 
-Il Sistema IT-Wallet consente ai Titolari di Fonte Autentica di contribuire alla resa grafica degli EAA prodotti a partire dai propri dati. La rappresentazione visiva di un EAA all’interno di un IT-Wallet può dipendere quindi, per specifici aspetti, da parametri definiti nelle Specifiche Tecniche, sezione [Focus sugli Attestati Elettronici di Attributi](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/functionalities.html#focus-sugli-attestati-elettronici-di-attributi).
-L'Ente interessato a personalizzare la resa grafica dell'EAA prodotto dai propri dati deve trasmettere i propri materiali come documentazione allegata all'e-service su PDND (vedi [Step 2](#step-2--pubblicazione-in-collaudo)).
+Per approfondimenti si rimanda alle Specifiche Tecniche, sezioni [Ottenimento dal Catalogo dell’Istanza del Wallet](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#ottenimento-dal-catalogo-dell-istanza-del-wallet), [Issuance Flow](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-issuance-low-level.html#issuance-flow), [Ottenimento dal Touchpoint della Fonte Autentica](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#ottenimento-dal-touchpoint-della-fonte-autentica) e [Flusso Credential Offer](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-issuance-low-level.html#flusso-credential-offer).
 
-### Validare il modulo “Progettazione caratteristiche EAA”
+### 2.6 Validare ed esportare il modulo “Progettazione caratteristiche EAA”
 
-A conclusione delle azioni sopra elencate, per proseguire con gli step successivi, l’Ente deve:
+A conclusione delle attività di progettazione, per proseguire con le fasi successive, l’ente deve:
 
-- validare il modulo Progettazione caratteristiche EAA compilato in tutte le sue parti utilizzando la funzionalità “valida” visibile in testa al modulo, che permette di validare il JSON Schema di cui è composto il modulo, e la corretta compilazione di tutti i campi;
-- esportare il modulo compilato e validato in formato JSON. L'export del modulo in formato JSON è funzionale a quanto previsto nello Step 2.
+- **validare il modulo “Progettazione caratteristiche EAA”** compilato in tutte le sue parti, utilizzando la funzionalità “Valida” visibile in testa al modulo, che verifica che i dati inseriti siano conformi al JSON Schema del modulo e che tutti i campi siano compilati correttamente;
+- **esportare il modulo compilato e validato** in formato JSON, necessario durante la fase “Per sviluppare”.
 
-## Step 2 | Pubblicazione in collaudo
+## 3. Per sviluppare
 
-Questo step ha l'obiettivo di rilasciare in collaudo su PDND l'e-service che espone i dati per la produzione degli EAA e di attivare il relativo servizio Signal Hub per la gestione dei dati nel tempo. Inoltre, l'Ente può rilasciare in collaudo il Credential Offer se ritenuto utile durante lo [Step 1](#step-1--progettazione-caratteristiche-eaa).
+Conclusa la fase di progettazione, **l’ente procede alla realizzazione tecnica** di quanto definito: aderisce alla Piattaforma Digitale Nazionale Dati (PDND) se non lo ha già fatto, sviluppa l’*e-service* che espone i dati, pubblica l’*e-service* in collaudo su PDND e attiva il relativo servizio Signal Hub. Sviluppa infine, se previsto e necessario per il tipo di EAA, il *Credential Offer*.
 
-Per i dettagli implementativi, consultare le Specifiche Tecniche, in particolare:
+Prima di avviare questa fase, l’ente verifica di aver completato tutte le attività previste nella fase precedente, “Per progettare”.
 
-- [e-Service PDND](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/e-service-pdnd.html)
-- [Endpoint delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/authentic-source-endpoint.html)
-- [Signal Hub](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/signal-hub-endpoint.html)
+Si tenga presente che le attività sulla PDND proseguono anche nella fase “Per registrarsi”: nel complesso, queste attività si articolano nei seguenti cinque passaggi:
 
-In questo step, l'Ente interessato deve:
+- Effettuare l’adesione a PDND e configurare l’ambiente;
+- Pubblicare e configurare l’*e-service* in collaudo e attivare Signal Hub;
+- Testare l’integrazione in collaudo;
+- Pubblicare l’*e-service* in produzione e attivare Signal Hub;
+- Eseguire i test di prestazione e gli adempimenti tecnici.
 
-### Aderire alla Piattaforma Digitale Nazionale Dati (PDND)
+Per approfondimenti sulla fase “Per sviluppare”, si rimanda alle Specifiche Tecniche, sezioni [e-Service PDND](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/e-service-pdnd.html), [Endpoint delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-source-endpoint.html), [Endpoint di PDND Signal Hub](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/signal-hub-endpoint.html). Per l’approfondimento operativo di ciascun passaggio sulla PDND, si rimanda alle guide tecniche disponibili sul Developer Portal.
 
-Per effettuare l'onboarding alla PDND, qualora l'Ente ancora non abbia aderito, consultare il [Manuale Operativo PDND Interoperabilità](https://docs.pagopa.it/interoperabilita-1/manuale-operativo/guida-alladesione).
+Di seguito sono descritte le attività che l’ente svolge in questa fase per realizzare tecnicamente quanto progettato.
 
-### Pubblicare l'e-service su PDND in collaudo
+### 3.1 Aderire alla Piattaforma Digitale Nazionale Dati (PDND)
 
-L'Ente deve sviluppare e rilasciare in collaudo un e-service coerente con il Data Model precedentemente definito, in linea con le informazioni presenti nel [Manuale Operativo PDND Interoperabilità](https://docs.pagopa.it/interoperabilita-1/manuale-operativo/guida-alladesione) e con le Specifiche Tecniche italiane. Per i dettagli operativi e le Specifiche Tecniche, consultare:
+Per pubblicare l’*e-service*, l’ente deve essere accreditato su PDND. Se non lo è già, deve completare l’*onboarding* seguendo il [Manuale Operativo PDND Interoperabilità](https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0/per-iniziare/guida-alladesione). Lo stesso accreditamento è presupposto della successiva registrazione amministrativa dell’ente nel Sistema IT-Wallet in qualità di Titolare di Fonte Autentica, come descritto nella fase “Per registrarsi”.
 
-- [sezione e-service del Manuale Operativo PDND Interoperabilità](https://docs.pagopa.it/interoperabilita-1/manuale-operativo/e-service)
-- [sezione Titolare di Fonte Autentica delle Specifiche Tecniche](https://italia.github.io/eid-wallet-it-docs/versione-corrente/it/authentic-sources.html)
+Per approfondimenti si rimanda al [Manuale Operativo PDND Interoperabilità](https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita) e al tutorial “Come aderire alla PDND e configurare l’ambiente” disponibile sul Developer Portal.
 
-Contestualmente al flusso di pubblicazione dell'e-service, l'Ente deve allegare, come documentazione aggiuntiva su PDND, il modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa) precedentemente compilato in tutte le sue parti, validato ed esportato in formato JSON.
+### 3.2 Sviluppare l’*e-service*
 
-Nel caso di EAA di interesse pubblico, l'Ente deve aggiungere l'attributo certificato Istituto Poligrafico e Zecca dello Stato S.P.A. all'e-service erogato, se possibile impostando l'accettazione automatica delle richieste di fruizione.
+L’ente sviluppa un *e-service* coerente con il *dataset* definito in precedenza, in linea con le indicazioni presenti nel Manuale Operativo PDND Interoperabilità e i requisiti descritti nelle Specifiche Tecniche. L’*e-service* è creato derivandone l’istanza dal Template *e-service* IT-Wallet pubblicato su PDND per la tipologia di EAA, ove disponibile (si veda “Progettare la struttura dell’EAA”). Nome, descrizione e attributi sono ereditati dal template, l’ente può modificare unicamente il suffisso del nome, che distingue la propria istanza. L’ente non redige l’interfaccia, ma sviluppa i servizi che restituiscono i dati in conformità a essa, così da assicurare una piena aderenza alle Specifiche Tecniche.
 
-Si consiglia di nominare l'e-service in "Creazione EAA [Nome / Nome tipologia EAA] – IT-Wallet" (es. "Creazione EAA Patente di guida – IT-Wallet" oppure "Creazione EAA Titoli di studio – IT-Wallet") e di predisporre una descrizione in linea con le Linee Guida sull’infrastruttura tecnologica della PDND per l’interoperabilità dei sistemi informativi e delle basi di dati ([Allegato 7 - Regole di popolamento](https://italia.github.io/pdnd-guida-nomenclatura-eservice/index.html)) emanate da AgID.
+Per approfondimenti si rimanda alla sezione [*e-service*](https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/riferimenti-tecnici/e-service) del Manuale Operativo PDND Interoperabilità, ai Template *e-service* IT-Wallet (accessibili tramite l’area riservata del portale [PDND Interoperabilità](https://www.interop.pagopa.it/), selezionando l’ambiente di Produzione e accedendo al [Catalogo Template](https://selfcare.interop.pagopa.it/ui/it/erogazione/catalogo-template?creatorsIds=%5B%5B%22Istituto+Poligrafico+e+Zecca+dello+Stato+S.P.A.%22%2C%2251bd1011-b2ff-4d8c-872e-8a9580510a56%22%5D%5D)), alle sezioni [Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-sources.html), [e-Service PDND](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/e-service-pdnd.html) e [PDND e-Service Template](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/e-service-pdnd-template.html) delle Specifiche Tecniche e al tutorial “Come pubblicare e configurare l’*e-service* in collaudo” disponibile sul Developer Portal.
 
-### Attivare il servizio Signal Hub in collaudo
+### 3.3 Pubblicare l’*e-service* su PDND in collaudo
 
-L'Ente deve attivare in collaudo il servizio [Signal Hub](https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0/riferimenti-tecnici/signal-hub) di PDND per il relativo e-service, in coerenza con quanto definito dalle [Specifiche Tecniche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/signal-hub-endpoint.html) per la gestione degli stati, precedentemente mappati nella sezione "Mappatura stati" del modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa).
+Una volta sviluppato, **l’ente pubblica l’*e-service* in ambiente di collaudo su PDND.**
 
-### Sviluppare il Credential Offer (opzionale)
+Contestualmente al flusso di pubblicazione dell’*e-service*, l’ente allega, come documentazione aggiuntiva su PDND, il modulo “Progettazione caratteristiche EAA” precedentemente compilato in tutte le sue parti, validato ed esportato in formato JSON. Nel caso di EAA di interesse pubblico, il fruitore dell’*e-service* è IPZS, unico Fornitore di Attestati Elettronici di Attributi di Interesse Pubblico: in tal caso l’ente verifica pertanto che l’*e-service* abbia ereditato dal template l’attributo certificato Istituto Poligrafico e Zecca dello Stato S.p.A. e imposta l’approvazione automatica delle richieste di fruizione, come richiesto dalle Specifiche Tecniche.
 
-L'Ente, se ritenuto necessario e/o utile per ingaggiare l'utente nel flusso di ottenimento dell'EAA, deve provvedere in questo step agli sviluppi e all'integrazione del Credential Offer all'interno delle proprie soluzioni.
+Per comprendere come l’*e-service* pubblicato viene utilizzato da IPZS nel flusso di emissione, dalla ricerca dell’EAA nel catalogo dell’IT-Wallet fino al suo rilascio all’utente, si rimanda al caso d’uso “Ottenimento di un EAA su richiesta dell’utente: il caso della patente di guida” disponibile sul Developer Portal.
 
-### Notificare l'avvenuto rilascio in collaudo
+Per approfondimenti si rimanda alla sezione [Parametri del Template per Fonte Autentica](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/e-service-pdnd-template.html#parametri-del-template-per-fonte-autentica) delle Specifiche Tecniche e, sul Developer Portal, al tutorial “Come pubblicare e configurare l’*e-service* in collaudo” e al caso d’uso “Ottenimento di un EAA su richiesta dell’utente: il caso della patente di guida”.
 
-L'Ente deve notificare il Fornitore di Attestati Elettronici di Attributi circa l'avvenuto rilascio dell'e-service in collaudo su PDND, dei servizi di Signal Hub in collaudo e, se previsto, del Credential Offer. In caso di EAA di interesse pubblico, l'Ente deve notificare IPZS inviando una mail all'indirizzo identitadigitale@pec.ipzs.it.
+### 3.4 Attivare il servizio Signal Hub in collaudo
 
-## Step 3 | Test in collaudo
+Contestualmente alla pubblicazione dell’*e-service*, l’ente attiva in collaudo il servizio [Signal Hub](https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0/riferimenti-tecnici/signal-hub) di PDND per il relativo *e-service*, lo strumento con cui segnala nel tempo i cambi di stato dell’EAA, in coerenza con quanto definito dalle Specifiche Tecniche e con la mappatura degli stati definita in fase di progettazione. Per ogni variazione del dato, l’ente deposita un segnale tramite l’*e-service* di raccolta segnali di Signal Hub, di cui deve essere fruitore. PDND rende il segnale disponibile ai fruitori interessati, che acquisiscono il dato aggiornato interrogando l’*e-service* dell’ente. PDND gestisce quindi la sola segnalazione, mentre il dato resta presso il Titolare di Fonte Autentica.
 
-Questo step, suggerito ma non vincolante per le fasi successive, ha l'obiettivo di eseguire i test propedeutici al rilascio in produzione.
+Per comprendere come l’*e-service* e Signal Hub interagiscono durante l’esercizio, dalla variazione del dato presso l’ente fino all’aggiornamento dell’EAA nell’IT-Wallet dell’utente, si rimanda al caso d’uso “Gestire un cambio di stato in esercizio” disponibile sul Developer Portal.
 
-Per i dettagli implementativi, consultare le Specifiche Tecniche, in particolare:
+Per approfondimenti si rimanda alle Specifiche Tecniche, sezione [Endpoint di PDND Signal Hub](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/signal-hub-endpoint.html) e, sul Developer Portal, al tutorial “Come pubblicare e configurare l’*e-service* in collaudo”, al riferimento tecnico “Signal hub: soglie di carico, probing e tracing” e al caso d’uso “Gestire un cambio di stato in esercizio”.
 
-- [Endpoint delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-source-endpoint.html)
-- [Signal Hub](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/signal-hub-endpoint.html)
+### 3.5 Sviluppare il *Credential Offer* (opzionale)
 
-In questo step, in caso di disponibilità da parte del Fornitore di Attestati Elettronici di Attributi, l'Ente interessato può:
+Se in fase di progettazione l’ente ha scelto di offrire un *Credential Offer*, in questa fase lo sviluppa e lo integra nei propri canali. In caso contrario l’attività non è necessaria e l’EAA si ottiene solo da una sezione dedicata (es. catalogo) della soluzione IT-Wallet.
 
-### Eseguire i test in collaudo
+Il *Credential Offer* è un invito all’emissione: l’ente genera l’offerta e la espone sul proprio *touchpoint*, come codice QR negli scenari *cross-device* o come pulsante negli scenari *same-device*. L’autenticazione dell’utente, l’emissione e il rilascio dell’EAA restano in capo al Fornitore di Attestati Elettronici.
 
-L'Ente **può** testare in collaudo con il Fornitore di Attestati Elettronici di Attributi (es. IPZS, nel caso di Attestati Elettronici di interesse pubblico):
+Per approfondimenti si rimanda alle Specifiche Tecniche, sezione [Flusso *Credential Offer*](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-issuance-low-level.html#flusso-credential-offer), e, sul Developer Portal, al riferimento tecnico “Credential Offer della Fonte Autentica” e al tutorial “Come configurare le informazioni dell’EAA per l’ottenimento nel wallet pubblico”.
 
-- la corretta erogazione dei dati tramite l'e-service in PDND
-- la corretta fruizione del servizio Signal Hub di PDND per la gestione del ciclo di vita dell'EAA
-- se previsto, il Credential Offer
+## 4. Per registrarsi
 
-Infine, se ritenuto necessario, l'Ente può verificare la resa grafica dell'EAA di interesse con il Fornitore di Wallet (es. PagoPA, nel caso di soluzione pubblica di IT-Wallet).
+In questa fase l’ente formalizza la propria partecipazione all’ecosistema, completando la registrazione amministrativa e la registrazione tecnica, e verifica il corretto funzionamento di quanto sviluppato negli ambienti di collaudo e di produzione.
 
-Una volta superati i test in collaudo, se eseguiti, l'Ente può proseguire con la fase successiva.
+Prima di avviare questa fase, l’ente verifica di aver soddisfatto i seguenti prerequisiti:
 
-## Step 4 | Pubblicazione in produzione
+- l’ente ha completato tutte le attività previste nella fase precedente, “Per sviluppare”;
+- l’ente ha individuato chi dispone dei poteri di firma necessari per la registrazione amministrativa.
 
-Questo step ha l'obiettivo di rilasciare in produzione l'e-service che espone i dati per la produzione degli EAA e di attivare il relativo servizio Signal Hub per la gestione dei dati nel tempo. Inoltre, l'Ente può rilasciare in produzione il Credential Offer se ritenuto utile per guidare gli utenti all'ottenimento degli EAA prodotti con i propri dati.
+Per approfondimenti si rimanda al [Regolamento IT-Wallet di AgID](https://trasparenza.agid.gov.it/page/9/details/5656/adozione-del-regolamento-modalita-recante-le-modalita-di-registrazione-al-sistema-it-wallet-e-presentazione-dei-progetti-di-sperimentazione-regolamento-it-wallet-adottato-ai-sensi-dellarticolo-64-quater-comma-3-del-d-lgs-7-marzo-2005-n-82-recante-il-codice-dellamministrazione-digitale.html), al portale [Registrazione IT-Wallet](https://registrazione.wallet.ipzs.it/public/home) e alle Specifiche Tecniche, sezioni [Sistema di *Onboarding*](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/onboarding-high-level.html) e [*Onboarding* delle Entità](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/entity-onboarding.html).
 
-Per i dettagli implementativi, consultare le Specifiche Tecniche, in particolare:
+Di seguito sono descritte le attività che l’ente svolge in questa fase per completare la registrazione al Sistema IT-Wallet.
 
-- [e-Service PDND](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/e-service-pdnd.html)
-- [Signal Hub](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/signal-hub-endpoint.html)
+### 4.1 Effettuare la registrazione amministrativa
 
-In questo step, l'Ente interessato deve:
+L’ente presenta ad AgID la domanda di registrazione al Sistema IT-Wallet in qualità di Titolare di Fonte Autentica, secondo quanto disciplinato dal [Regolamento IT-Wallet](https://trasparenza.agid.gov.it/page/9/details/5656/adozione-del-regolamento-modalita-recante-le-modalita-di-registrazione-al-sistema-it-wallet-e-presentazione-dei-progetti-di-sperimentazione-regolamento-it-wallet-adottato-ai-sensi-dellarticolo-64-quater-comma-3-del-d-lgs-7-marzo-2005-n-82-recante-il-codice-dellamministrazione-digitale.html), a cui si rimanda per i contenuti della domanda, la documentazione da allegare e le modalità di trasmissione. Il passaggio presuppone che l’adesione a PDND, descritta nella fase “Per sviluppare”, sia già stata completata.
 
-### Pubblicare l'e-service su PDND in produzione
+### 4.2 Effettuare la registrazione tecnica
 
-L'Ente deve rilasciare l'e-service su PDND in produzione. Nel caso di EAA di interesse pubblico, l'Ente deve abilitare IPZS alla fruizione del servizio, se possibile con abilitazione automatica.
+#### Eseguire i test in preproduzione
 
-### Attivare il servizio Signal Hub in produzione
+L'accoglimento della domanda consente l'avvio delle verifiche tecniche e dei test di validazione previsti dalle Specifiche Tecniche, che l'ente svolge prima in ambiente di preproduzione, collegato al collaudo PDND, e poi in ambiente di produzione. Il flusso si svolge sul [portale Registrazione IT-Wallet](https://registrazione.wallet.ipzs.it/public/home), a cui accede il referente tecnico dell'ente dopo essere stato abilitato da AgID. In preproduzione l'ente:
 
-L'Ente deve attivare in produzione il servizio Signal Hub di PDND per il relativo e-service, in coerenza con quanto definito dalle [Specifiche Tecniche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/signal-hub-endpoint.html) per la gestione degli stati, precedentemente mappati nella sezione "Mappatura stati" del modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa).
+- avvia la registrazione tecnica, dichiarando sul portale l'e-service pubblicato in collaudo su PDND, le caratteristiche dell'attestato, il Fornitore di Attestati Elettronici scelto (IPZS se l’attestato è di interesse pubblico) e il/i Wallet di destinazione;
+- se si tratta di un ente privato, invia a IPZS via PEC (<identitadigitale@pec.ipzs.it>) il report di self-assessment che attesta la conformità delle proprie soluzioni sulla base dei test condotti con lo [strumento di test di conformità](https://github.com/pagopa/wallet-conformance-test). IPZS, in qualità di Fornitore del Registro IT-Wallet, valuta il report prima di procedere con le successive attività di registrazione;
+- contatta il Fornitore di Attestati Elettronici (IPZS all’indirizzo e-mail <it-wallet@ipzs.it> se l’attestato è di interesse pubblico) per concordare ed eseguire i test in preproduzione;
+- eseguiti i test in preproduzione, ne dichiara il superamento sul portale;
+- attende che IPZS, in qualità di Fornitore del Registro IT-Wallet, lo iscriva nel Registro delle Fonti Autentiche e censisca l'EAA nel Catalogo degli Attestati Elettronici in ambiente di preproduzione;
+- riceve conferma via e-mail e visualizza l’avvenuta registrazione sul portale.
 
-### Portare in produzione il Credential Offer (opzionale)
+Da questo momento l'ente può contattare via e-mail anche il Fornitore di Soluzioni IT-Wallet per eseguire i test end-to-end, compreso il Credential Offer se previsto, e verificare l'esperienza utente e la resa grafica dell'EAA. Per i test con l'IT-Wallet pubblico, fare riferimento al tutorial “Come testare l’integrazione in collaudo” del Developer Portal di PagoPA.
 
-L'Ente, se precedentemente sviluppato in collaudo, deve provvedere in questo step al rilascio in produzione del Credential Offer all'interno delle proprie soluzioni.
+Per approfondimenti si rimanda al tutorial “Come testare l’integrazione in collaudo” disponibile sul Developer Portal e alle Specifiche Tecniche, sezione [Endpoint delle Fonti Autentiche.](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-source-endpoint.html)
 
-### Notificare l'avvenuto rilascio in produzione
+#### Pubblicare in produzione ed eseguire i test di prestazione
 
-L'Ente deve notificare il Fornitore di Attestati Elettronici di Attributi circa l'avvenuto rilascio dell'e-service in produzione su PDND, dei servizi di Signal Hub in produzione e, se previsto, del Credential Offer. In caso di EAA di interesse pubblico, l'Ente deve notificare IPZS inviando una mail all'indirizzo e-mail [identitadigitale@pec.ipzs.it](mailto:identitadigitale@pec.ipzs.it) e, in caso di EAA disponibile nella soluzione pubblica di IT-Wallet, l'Ente deve notificare PagoPA inviando una mail all'indirizzo e-mail [itwallet@pagopa.it](mailto:itwallet@pagopa.it).
+Il passaggio all'ambiente di produzione è subordinato all'abilitazione da parte di AgID, che avviene sul [portale Registrazione IT-Wallet](https://registrazione.wallet.ipzs.it/public/home) a seguito dell’esito positivo delle verifiche tecniche svolte in preproduzione comunicato da IPZS. L'ente riceve una notifica via e-mail dell'avvenuta abilitazione all’ambiente di produzione e rilascia in produzione l’***e-service* su PDND** con il relativo servizio *Signal Hub*, in coerenza con la mappatura degli stati definita in fase di progettazione, e, se previsto, il *Credential Offer*. Nel caso di EAA di interesse pubblico, abilita IPZS alla fruizione del servizio con approvazione automatica, come richiesto dalle Specifiche Tecniche.
 
-## Step 5 | Test in produzione
+Il flusso per la registrazione in ambiente di produzione si svolge accedendo nuovamente al [portale Registrazione IT-Wallet](https://registrazione.wallet.ipzs.it/public/home). Per la produzione l'ente:
 
-Questo step ha l'obiettivo di eseguire i test necessari a un adeguato funzionamento di quanto rilasciato in produzione.
+- continua la registrazione tecnica, dichiarando sul portale l'e-service pubblicato in produzione su PDND, le caratteristiche dell'attestato, il Fornitore di Attestati Elettronici scelto (IPZS se l’attestato è di interesse pubblico) e il/i Wallet di destinazione;
+- contatta il Fornitore di Attestati Elettronici (IPZS all’indirizzo e-mail <it-wallet@ipzs.it> se l’attestato è di interesse pubblico) per concordare ed eseguire i test **obbligatori di carico e di *long run*** di tutte le componenti sviluppate, preferibilmente un mese prima del *go-live*;
+- eseguiti i test in produzione, ne dichiara il superamento sul portale;
+- attende che IPZS, in qualità di Fornitore del Registro IT-Wallet, lo iscriva nel Registro delle Fonti Autentiche e censisca l'EAA nel Catalogo degli Attestati Elettronici in ambiente di produzione;
+- riceve conferma via e-mail e visualizza l’avvenuta registrazione sul portale.
 
-Per i dettagli implementativi, consultare le Specifiche Tecniche, in particolare:
+Da questo momento l'ente deve contattare via e-mail anche il Fornitore di Soluzioni IT-Wallet per eseguire i test end-to-end, compreso il Credential Offer se previsto, e verificare l'esperienza utente e la resa grafica dell'EAA. Per i test con l'IT-Wallet pubblico, fare riferimento ai tutorial “Come pubblicare in produzione” e “Come eseguire i test di prestazione e gli adempimenti tecnici” del Developer Portal di PagoPA.
 
-- [Endpoint delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-source-endpoint.html)
+Per approfondimenti si rimanda ai tutorial “Come pubblicare in produzione” e “Come eseguire i test di prestazione e gli adempimenti tecnici” disponibili sul Developer Portal e alle Specifiche Tecniche, sezione [Endpoint delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-source-endpoint.html).
 
-In questo step, l'Ente interessato deve:
+#### Essere iscritti nel Registro delle Fonti Autentiche in produzione
 
-### Effettuare i test in produzione
+Con l'iscrizione nel Registro delle Fonti Autentiche e il censimento dell'EAA nel Catalogo degli Attestati Elettronici di produzione, l'attestato può essere reso disponibile agli utenti e l'ente può procedere alla fase "Per il go-live".
 
-L'Ente deve eseguire i test di tutte le componenti sviluppate (si consiglia un mese prima del go-live). In particolare:
+Per approfondimenti si rimanda al [Regolamento IT-Wallet di AgID](https://trasparenza.agid.gov.it/page/9/details/5656/adozione-del-regolamento-modalita-recante-le-modalita-di-registrazione-al-sistema-it-wallet-e-presentazione-dei-progetti-di-sperimentazione-regolamento-it-wallet-adottato-ai-sensi-dellarticolo-64-quater-comma-3-del-d-lgs-7-marzo-2005-n-82-recante-il-codice-dellamministrazione-digitale.html), al portale [Registrazione IT-Wallet](https://registrazione.wallet.ipzs.it/public/home) e alle Specifiche Tecniche, sezioni [Registro delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/registry.html#registro-delle-fonti-autentiche) e [Catalogo degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/registry.html#catalogo-degli-attestati-elettronici).
 
-- **Test di carico**: 300 richieste al secondo per almeno 60 minuti, con tempi di risposta inferiori a 500 millisecondi
-- **Test di long run**: 150 richieste al secondo per almeno 12 ore consecutive, con tempi di risposta inferiori a 500 millisecondi
+## 5. Per il *go-live*
 
-Una volta superati i test in produzione, l'Ente può proseguire con la fase successiva.
+Superati i test in produzione e completata la registrazione, **l’ente pianifica e gestisce le attività di rilascio agli utenti** degli EAA prodotti con i propri dati e mantiene nel tempo un ruolo attivo nella gestione dei dati, nell’assistenza e nella manutenzione dei servizi.
 
-## Step 6 | Pianificazione rilascio EAA
+Prima di avviare questa fase, l’ente verifica di aver soddisfatto i seguenti prerequisiti:
 
-Questo step ha l'obiettivo di pianificare e gestire le attività di rilascio agli utenti degli EAA prodotti con i propri dati.
+- l’ente ha completato tutte le attività previste nella fase precedente, “Per registrarsi”;
+- i canali e i referenti dell’assistenza definiti in fase di progettazione sono operativi;
+- l’ente ha individuato chi, al proprio interno, presidia il servizio dopo l’avvio.
 
-Per i dettagli implementativi, consultare le Specifiche Tecniche, in particolare:
+Per approfondimenti sulla fase “Per il *go-live*”, si rimanda alle Specifiche Tecniche, sezioni [*Brand Identity*](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/brand-identity.html), [Ciclo di Vita degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-revocation.html) e [Processi di Uscita e Rimozione dalla Federazione](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/onboarding-high-level.html#processi-di-uscita-e-rimozione-dalla-federazione), e al README delle Specifiche Tecniche, sezione [*Branching Approach*](https://github.com/italia/eid-wallet-it-docs?tab=readme-ov-file#branching-approach).
 
-- [Brand Identity](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/brand-identity.html)
-- [Processo di Registrazione della Fonte Autentica](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/onboarding-high-level.html#processo-di-registrazione-della-fonte-autentica)
-- [Registro delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/registry.html#registro-delle-fonti-autentiche)
+Di seguito sono descritte le attività che l’ente svolge in questa fase per rilasciare l’EAA agli utenti e garantirne la gestione nel tempo.
 
-In questo step, l'Ente interessato deve:
+### 5.1 Programmare il *go-live*
 
-### Registrarsi al Sistema IT-Wallet
+A valle del buon esito dei test in produzione e della conclusione della registrazione, **l’ente concorda** con il Fornitore di Attestati Elettronici di Attributi e, se coinvolto, con il Fornitore di Soluzioni IT-Wallet **la data di rilascio dell’EAA**, ovvero il momento a partire dal quale gli utenti potranno effettivamente ottenerlo.
 
-Contestualmente all'iter tecnico di implementazione e test descritto negli step precedenti, per il passaggio in produzione e il rilascio del servizio è necessario che l'Ente aderisca al Sistema IT-Wallet secondo quanto previsto dal [Regolamento](https://trasparenza.agid.gov.it/page/9/details/5656/adozione-del-regolamento-modalita-recante-le-modalita-di-registrazione-al-sistema-it-wallet-e-presentazione-dei-progetti-di-sperimentazione-regolamento-it-wallet-adottato-ai-sensi-dellarticolo-64-quater-comma-3-del-d-lgs-7-marzo-2005-n-82-recante-il-codice-dellamministrazione-digitale.html) AgID.
+### 5.2 Informare l’utente
 
-### Pianificare il go-live
+L’ente può prevedere attività di comunicazione finalizzate a **promuovere la propria partecipazione al sistema e a informare gli utenti** della possibilità di ottenere e utilizzare l’EAA prodotto con i propri dati all’interno di IT-Wallet. Si tratta di un’attività facoltativa, da svolgere in sinergia con gli altri attori coinvolti.
 
-A valle dell'avvenuta registrazione presso il Registro delle Fonte Autentiche e l'inserimento dell'EAA nel Catalogo degli Attestati Elettronici, l'Ente concorda con il Fornitore di Attestati Elettronici di Attributi e il Fornitore di Wallet la data di rilascio dell'EAA, quindi la possibilità di ottenimento dell'EAA da parte degli utenti. L'Ente dovrà in ogni caso effettuare la registrazione amministrativa, non appena disponibile, secondo quanto definito dal Regolamento IT-Wallet.
+Per approfondimenti si rimanda al sito ufficiale [wallet.gov.it](https://www.wallet.gov.it/), sezione “Risorse per comunicare” e alle Specifiche Tecniche, sezione [Brand Identity](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/brand-identity.html).
 
-### Valutare attività di comunicazione
+### 5.3 Fornire assistenza all’utente
 
-L'Ente può prevedere attività di comunicazione finalizzate a informare gli utenti della possibilità di ottenere e utilizzare l'EAA prodotto con i propri dati all'interno di IT-Wallet. Per approfondimento, vai alle Specifiche Tecniche, sezione [Brand Identity](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/brand-identity.html) del Sistema IT-Wallet.
+Una volta resi disponibili gli EAA, l’ente garantisce un aggiornamento costante delle informazioni riportate nella sezione “Assistenza” del modulo e mantiene un ruolo attivo secondo il [modello di assistenza](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#assistenza-utente) del Sistema IT-Wallet. In particolare:
 
-## Step 7 | Manutenzione e assistenza
+- **contribuire alla risoluzione di bug**: il referente dell’ambito sistemistico e il referente dell’ambito applicativo, così come definiti nella sezione “Assistenza” del modulo, contribuiscono alla diagnosi congiunta delle segnalazioni ricevute dal Fornitore di Attestati Elettronici di Attributi (IPZS, nel caso di EAA di interesse pubblico) e dai Fornitori di Soluzioni IT-Wallet (PagoPA, nel caso della soluzione pubblica IT-Wallet) e alla relativa risoluzione;
+- **garantire il supporto agli utenti**: il referente per l’ambito assistenza e almeno un canale di contatto dedicato agli utenti finali devono essere sempre disponibili per gestire eventuali problemi relativi all’EAA, come la segnalazione di dati errati o di errori nella fase di ottenimento.
 
-Una volta resi disponibili agli utenti gli EAA prodotti con i propri dati, la Fonte Autentica deve mantenere l'e-service e un ruolo attivo sia nella gestione dei dati (e del conseguente ciclo di vita degli EAA) che nell'assistenza agli utenti.
+### 5.4 Assicurare la manutenzione dei servizi
 
-Per i dettagli implementativi, consultare le Specifiche Tecniche, in particolare:
+L’ente **garantisce il corretto funzionamento dell’*e-service*** nel tempo e programma adeguate azioni di monitoraggio e aggiornamento, se richieste ad esempio da cambiamenti normativi o procedurali quali nuovi dati, stati o casistiche di errore.
 
-- [Assistenza utente](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#assistenza-utente)
+È altresì importante che l’ente mantenga il proprio *e-service* aggiornato all’ultima versione indicata dalle Specifiche Tecniche, facendo riferimento al *branch* LTS e assicurandosi, in particolare, di implementare sempre l’ultima versione di *patch* disponibile.
 
-In questo step, l'Ente interessato deve:
+Per approfondimenti si rimanda al README delle Specifiche Tecniche, sezione [Branching Approach](https://github.com/italia/eid-wallet-it-docs?tab=readme-ov-file#branching-approach).
 
-### Garantire la gestione e manutenzione dell'e-service
+### 5.5 Dismettere il servizio
 
-L'Ente deve garantire il corretto funzionamento dell'e-service nel tempo, programmare adeguate azioni di monitoraggio e aggiornamento se richieste, ad esempio, da cambiamenti normativi o procedurali (es. nuovi dati, stati, casistiche di errore, etc.).
+L’uscita dell’ente dal Sistema IT-Wallet può essere **volontaria**, ad esempio per una riorganizzazione o per l’interruzione del servizio, oppure **disposta dall’Organismo di vigilanza** per il mancato rispetto dei requisiti, per incidenti di sicurezza o per malfunzionamenti persistenti. Nei casi più gravi, l’Organismo di vigilanza può disporre una revoca con effetto immediato.
 
-È altresì importante che l’Ente mantenga il proprio e-service aggiornato all’ultima versione indicata dalle Specifiche Tecniche IT-Wallet, facendo riferimento al branch LTS e assicurandosi in particolare di implementare sempre l’ultima versione di patch disponibile.
+In entrambi i casi, l’ente dismette in modo ordinato la propria partecipazione, in coordinamento con gli altri attori coinvolti. In particolare:
 
-### Gestire problematiche e fornire assistenza agli utenti
+- **informa per tempo** l’Organismo di vigilanza e i Fornitori di Attestati Elettronici di Attributi che fruiscono dei propri *e-service*;
+- **concorda con i Fornitori la gestione degli EAA già emessi** con i propri dati, segnalandone la variazione di stato tramite Signal Hub, e mantiene attivi l’*e-service* e il servizio Signal Hub fino al completamento di queste attività;
+- **informa gli utenti**, in sinergia con i Fornitori di Attestati Elettronici di Attributi e di Soluzioni IT-Wallet, della cessazione della disponibilità degli EAA;
+- **dismette l’*e-service* e il servizio Signal Hub** sulla PDND e verifica la propria rimozione dal Registro delle Fonti Autentiche;
+- **rimuove tempestivamente il Trust Mark grafico** dai propri canali;
+- **tratta i dati residui** secondo le proprie politiche e la normativa vigente.
 
-L'Ente deve garantire un costante aggiornamento delle informazioni riportate nella sezione "Assistenza" del modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#assistenza-utente) al fine di:
+Per approfondimenti si rimanda alle Specifiche Tecniche, sezioni [Processi di Uscita e Rimozione dalla Federazione](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/onboarding-high-level.html#processi-di-uscita-e-rimozione-dalla-federazione), [Requisiti di Coordinamento del Ciclo di Vita](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/onboarding-high-level.html#requisiti-di-coordinamento-del-ciclo-di-vita) e [Aggiornamento dello Stato da parte delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-revocation.html#aggiornamento-dello-stato-da-parte-delle-fonti-autentiche).
 
-- **Contribuire alla risoluzione di bug**
-  Il referente dell'ambito sistemistico e il referente dell'ambito applicativo, così come definito nella sezione "Assistenza" del modulo, devono contribuire alla diagnosi congiunta delle segnalazioni ricevute da Fornitore di Attestati Elettronici di Attributi (IPZS, nel caso di EAA di interesse pubblico) e Fornitori di Wallet (PagoPA, nel caso della soluzione pubblica IT-Wallet) e relativa risoluzione, secondo quanto definito dal [modello di assistenza](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#assistenza-utente) del Sistema IT-Wallet.
-- **Garantire il supporto agli utenti**
-  Il referente per l'ambito assistenza ed almeno un canale di contatto dedicato agli utenti finali (es. indirizzo e-mail, numero telefonico, etc.), così come definito nella sezione "Assistenza" del modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa), devono sempre essere disponibili per gestire eventuali problemi relativi all'EAA, come ad esempio la segnalazione di dati errati o di errori nella fase di ottenimento dell'EAA da parte dell'utente.
+## 6. Conclusioni e riepilogo delle fonti utili
 
-## Modulo da compilare
+Il presente Manuale operativo è aggiornato in coerenza con l’evoluzione del quadro normativo, delle Specifiche Tecniche e dei riferimenti a disposizione degli enti. La versione di riferimento del Manuale è quella pubblicata sul sito ufficiale wallet.gov.it all’interno della pagina “Risorse per progettare e sviluppare”.
 
-Per assolvere a quanto previsto dallo Step 1, l'Ente deve:
+### Panoramica delle risorse operative censite
 
-- Accedere al modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa);
-- Rinominare il modulo in "Caratteristiche EAA - [Nome EAA] - [Nome Ente Titolare]" (es. "Caratteristiche EAA – Titolo di studio - MIM");
-- Compilare il modulo in tutte le sue parti al fine di definire a monte tutte le caratteristiche che assumerà l’Attestato Elettronico emesso dal Fornitore di Attestati Elettronici di Attributi a livello di casi d'uso, dati, mappatura errori, stati e assistenza. È possibile salvare localmente nel web browser un modulo in fase di compilazione ed è possibile l'import di JSON/CSV. Nel caso in cui più soggetti siano incaricati della compilazione del modulo, è quindi possibile esportare e condividere una bozza parzialmente compilata affinché possa essere successivamente caricata e completata da un altro soggetto. È inoltre possibile lavorare in parallelo su copie distinte del modulo; in tal caso, è necessario assicurarsi che tutti i contributi confluiscano in un’unica versione finale completa in ogni sua parte;
-- Validare il modulo compilato utilizzando la funzionalità “valida” in testa al modulo ed esportarlo in formato JSON.
+La tabella seguente offre una **sintesi delle risorse operative** richiamate nel manuale, ovvero gli strumenti di supporto che l’ente utilizza concretamente nelle diverse fasi del percorso, raggruppati per canale e accompagnati da una breve descrizione. Non sono incluse le fonti normative, che definiscono il quadro regolamentare del Sistema ma non hanno carattere operativo.
 
-A compilazione, validazione ed export conclusi, l’Ente deve procedere con la sottomissione del modulo secondo quanto descritto nello [Step 2](#step-2--pubblicazione-in-collaudo), ricordando di mantenere sempre aggiornate le informazioni secondo le modalità definite nello [Step 7](#step-7--manutenzione-e-assistenza).
+| Fase | Risorse operative |
+|---|---|
+| **1. Per iniziare** | **[wallet.gov.it](https://www.wallet.gov.it/)**<br>• Introduzione generale al Sistema, al servizio e ai ruoli per enti e aziende<br><br>**Developer Portal PagoPA**<br>• [Guida all’adesione PDND](https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0/per-iniziare/guida-alladesione), prerequisiti, accesso all’Area Riservata e adesione dell’ente (v. fase 3) |
+| **2. Per progettare** | **Developer Portal PagoPA**<br>• Tutorial “Come personalizzare la resa grafica dell’EAA” e riferimento tecnico “Parametri di rappresentazione grafica dell’EAA”<br>• Tutorial “Come configurare le informazioni dell’EAA per l’ottenimento nel wallet pubblico”<br>• Riferimenti tecnici “Data model: attributi e stati dell’EAA” e “Codici di errore dell’e-service”<br>• Flusso UX/UI di Credential Offer<br><br>**PDND**<br>• Template e-service IT-Wallet, consultabili nel Catalogo Template dell’area riservata di PDND Interoperabilità<br><br>**Moduli IT-Wallet**<br>• Modulo “Progettazione caratteristiche EAA” da compilare secondo le istruzioni riportate nell’[Appendice A](#appendice-a-il-modulo-progettazione-caratteristiche-eaa) |
+| **3. Per sviluppare** | **Developer Portal PagoPA**<br>• [Guida all’adesione a PDND](https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0/per-iniziare/guida-alladesione)<br>• Tutorial “Come aderire alla PDND e configurare l’ambiente”<br>• Tutorial “Come pubblicare e configurare l’e-service in collaudo”<br>• [Signal Hub](https://developer.pagopa.it/pdnd-interoperabilita/guides/manuale-operativo-pdnd-interoperabilita/v1.0/riferimenti-tecnici/signal-hub), pagina del Manuale operativo PDND<br>• Riferimenti tecnici “E-service PDND e sicurezza”, “Signal hub: soglie di carico, probing e tracing” e, se previsto, “Credential Offer della Fonte Autentica”<br>• Caso d’uso “Ottenimento di un EAA su richiesta dell’utente: il caso della patente di guida”<br><br>**PDND**<br>• Template e-service IT-Wallet, consultabili nel Catalogo Template dell’area riservata di PDND Interoperabilità |
+| **4. Per registrarsi** | **Developer Portal PagoPA** (per rendere disponibile l’EAA nell’IT-Wallet pubblico)<br>• Tutorial “Come testare l’integrazione in collaudo”<br>• Tutorial “Come pubblicare in produzione”<br>• Tutorial “Come eseguire i test di prestazione e gli adempimenti tecnici”<br><br>**[Portale Registrazione IT-Wallet](https://registrazione.wallet.ipzs.it/public/home)**<br>• Flusso di registrazione tecnica e indicazioni per i test in collaudo e in produzione |
+| **5. Per il go-live** | **[wallet.gov.it](https://www.wallet.gov.it/)**<br>• Risorse per comunicare: materiali per comunicare la propria partecipazione al Sistema IT-Wallet<br><br>**Developer Portal PagoPA**<br>• Caso d’uso “Gestire un cambio di stato in esercizio” |
 
-L’Ente dovrà creare, rinominare, compilare e validare un modulo per ciascun dataset relativo a un EAA di interesse.
+### Fonti trasversali e specialistiche
 
-Il modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa) contiene le seguenti sezioni:
+Oltre alle risorse riportate nella tabella, l’ente può fare riferimento alle seguenti fonti, utili in più fasi del percorso.
 
-- Denominazioni ufficiali
-- Casi d’uso
-- Dataset
-- Mappatura errori
-- Mappatura stati
-- Assistenza
+Per ciascuna fase del percorso, le sezioni di riferimento delle [**Specifiche Tecniche**](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/index.html) sono le seguenti:
 
-Di seguito le indicazioni di compilazione di ciascuna sezione del modulo.
+- **Fase 1. Per iniziare**: [Introduzione](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/introduction.html), [Panoramica dell’Architettura](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/architecture-overview.html), [Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-sources.html) e [Definizioni e Acronimi](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/defined-terms.html);
+- **Fase 2. Per progettare**: [Design dell’Esperienza Utente](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html), [Gestione degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/e-service-pdnd.html), [Focus sugli Attestati Elettronici di Attributi](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#focus-sugli-attestati-elettronici-di-attributi), [Presentazione da remoto](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#presentazione-da-remoto), [Flusso Remoto](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#presentazione-da-remoto), [Presentazione in prossimità](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#presentazione-in-prossimita), [Flusso di Prossimità](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#presentazione-in-prossimita), [Ciclo di Vita degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/proximity-flow.html), [Assistenza Utente](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#assistenza-utente), [Ottenimento dal Catalogo dell’Istanza del Wallet](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#ottenimento-dal-catalogo-dell-istanza-del-wallet), [Issuance Flow](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-issuance-low-level.html#issuance-flow), [Ottenimento dal Touchpoint della Fonte Autentica](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#ottenimento-dal-touchpoint-della-fonte-autentica) e [Flusso Credential Offer](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-issuance-low-level.html#flusso-credential-offer);
+- **Fase 3. Per sviluppare**: [e-Service PDND](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/e-service-pdnd.html), [Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-sources.html), [Endpoint delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-source-endpoint.html), [Endpoint di PDND Signal Hub](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/signal-hub-endpoint.html), [PDND e-Service Template](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/e-service-pdnd-template.html) e [Parametri del Template per Fonte Autentica](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/e-service-pdnd-template.html#parametri-del-template-per-fonte-autentica);
+- **Fase 4. Per registrarsi**: [Sistema di Onboarding](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/onboarding-high-level.html), [Onboarding delle Entità](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/entity-onboarding.html) e [Endpoint delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/authentic-source-endpoint.html);
+- **Fase 5. Per il go-live**: [Brand Identity](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/brand-identity.html), [Ciclo di Vita degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-revocation.html), [Assistenza Utente](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#assistenza-utente), [Processi di Uscita e Rimozione dalla Federazione](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/onboarding-high-level.html#processi-di-uscita-e-rimozione-dalla-federazione), [Requisiti di Coordinamento del Ciclo di Vita](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/onboarding-high-level.html#requisiti-di-coordinamento-del-ciclo-di-vita) e [Aggiornamento dello Stato da parte delle Fonti Autentiche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-revocation.html#aggiornamento-dello-stato-da-parte-delle-fonti-autentiche:~:text=delle%20Fonti%20Autentiche-,%C2%B6,-Le%20Fonti%20Autentiche); README, sezione [Branching Approach](https://github.com/italia/eid-wallet-it-docs?tab=readme-ov-file#branching-approach).
+
+## Appendice A. Il modulo “Progettazione caratteristiche EAA”
+
+Per assolvere a quanto previsto dalla fase “Per progettare”, l’ente accede al modulo [Progettazione caratteristiche EAA](https://italia.github.io/eid-wallet-it-forms/form.html?webform=authentic-sources-eaa) e lo rinomina in “Caratteristiche EAA – \[Nome EAA\] – \[Nome ente Titolare\]”.
+
+Il modulo va compilato in tutte le sue parti, al fine di definire a monte tutte le caratteristiche che assumerà l’Attestato Elettronico emesso dal Fornitore di Attestati Elettronici di Attributi. È possibile salvare localmente nel *web browser* un modulo in fase di compilazione ed è possibile l’import di JSON o CSV: nel caso in cui più soggetti siano incaricati della compilazione, è quindi possibile esportare e condividere una bozza parzialmente compilata affinché possa essere successivamente caricata e completata da un altro soggetto. È inoltre possibile lavorare in parallelo su copie distinte del modulo, assicurandosi che tutti i contributi confluiscano in un’unica versione finale completa in ogni sua parte.
+
+L’ente deve creare, rinominare, compilare e validare un modulo per ciascun *dataset* relativo a un EAA di interesse. A compilazione, validazione ed export conclusi, procede con la sottomissione del modulo secondo quanto descritto nella fase “Per sviluppare”, ricordando di mantenere sempre aggiornate le informazioni secondo le modalità definite nella fase “Per il *go-live*”.
+
+Il modulo si compone di sei sezioni.
 
 ### Denominazioni ufficiali
 
-L’obiettivo della sezione “Denominazioni ufficiali” è quello di definire la denominazione ufficiale con cui si intende veicolare il nome dell’Ente titolare e definire la denominazione ufficiale dell’EAA relativa allo specifico dataset, secondo quanto definito nello Step 1.
+**Obiettivo.** Definire la denominazione ufficiale con cui si intende veicolare il nome dell’ente Titolare di Fonte Autentica e la denominazione ufficiale dell’EAA relativa allo specifico *dataset*.
 
-#### Destinatari
+**Destinatari.** Responsabili di prodotto.
 
-La sezione “Denominazioni ufficiali” si rivolge ad utenti funzionari, amministrativi, dirigenti o responsabili di prodotto.
+**Istruzioni di compilazione.** Compilare i campi sul nome dell’ente Titolare di Fonte Autentica e sul nome dell’EAA seguendo i suggerimenti di compilazione. Il campo versione è il numero di versione del modulo, ad esempio 1.1.0, e non va confuso con una data di compilazione.
 
-#### Istruzioni di compilazione
+### Casi d’uso
 
-- Compila i campi `nome ente titolare` e `nome eaa` seguendo i suggerimenti di compilazione.
-- Il campo `versione` è il numero di versione del modulo (valore fisso, es. 1.1.0) e non va confuso con una data di compilazione.
+**Obiettivo.** Supportare gli enti nella definizione dei casi d’uso e delle modalità di utilizzo degli EAA di cui intendono fornire i dati, a partire dall’analisi delle attuali modalità di utilizzo dei corrispettivi documenti, ove esistenti.
 
----
+**Destinatari.** Responsabili di prodotto.
 
-### Casi d'uso
+**Istruzioni di compilazione.**
 
-L’obiettivo della sezione "Casi d'uso" è quello di supportare gli Enti nella definizione dei casi d'uso e delle modalità di utilizzo degli EAA di cui intendono fornire i dati, a partire dall'analisi delle attuali modalità di utilizzo dei corrispettivi documenti, ove esistenti.
-
-#### Destinatari
-
-La sezione “Casi d’uso” si rivolge ad utenti funzionari, amministrativi, dirigenti o responsabili di prodotto.
-
-#### Istruzioni di compilazione
-
-1. **Domande pertinenti**: nel caso l'EAA non si riferisca a un documento fisico o digitale già esistente (es. patente), non compilare le domande che iniziano con "In caso di documento già esistente..";
-2. **Domande a risposta aperta o sì/no**: ogni voce ha sempre tre campi; nell'interfaccia del modulo l'ordine è `domanda` (testo fisso), `risposta` (da compilare: stringa, oppure `true`/`false`/`null` in JSON per sì/no o bozza) e `esempio` (testo guida con esempio di risposta). Il campo `esempio` non sostituisce la `risposta`.
-
----
+1. **Domande pertinenti**: nel caso l’EAA non si riferisca a un documento fisico o digitale già esistente, non compilare le domande che iniziano con “In caso di documento già esistente…”;
+2. **Domande a risposta aperta o sì/no**: ogni voce ha sempre tre campi. Nell’interfaccia del modulo, l’ordine è “Domanda” (testo fisso), “Esempio” (testo guida con esempi di risposta) e “Risposta” (da compilare). Il campo “Esempio” non sostituisce la risposta.
 
 ### Dataset
 
-L’obiettivo della sezione “Dataset” è quello di supportare gli Enti nella definizione dei parametri necessari al Fornitore di Attestati Elettronici di Attributi per l’identificazione di uno specifico dataset e nella definizione dei dati di risposta ovvero degli specifici campi del dataset restituito dall'e-service (Attestato Elettronico di Attributi).
+**Obiettivo.** Supportare gli enti nella definizione dei parametri necessari al Fornitore di Attestati Elettronici di Attributi per l’identificazione di uno specifico *dataset* e nella definizione dei dati di risposta, ovvero degli specifici campi del *dataset* restituito dall’*e-service*.
 
-#### Destinatari
+**Destinatari.** Utenti con profilo tecnico, partner tecnologici o fornitori IT.
 
-La sezione “Dataset” si rivolge ad utenti con profilo tecnico, tra cui sviluppatori, referenti dei Sistemi Informativi, partner tecnologici o fornitori IT.
+**Istruzioni di compilazione.**
 
-#### Istruzioni di compilazione
-
-1. Definisci il valore `dataset_id`, necessario per identificare in maniera univoca uno specifico dataset, utilizzando preferibilmente un identificativo di tipo UUID oppure, in alternativa, adottando una stringa breve, descrittiva e priva di spazi in formato kebab case per nomi composti (es. tesserino-medici);
-2. Definisci i `parametri di richiesta`, necessari per l’emissione dell’EAA relativo al dataset attraverso la fruizione dell’e-service;
-3. Definisci i `dati di risposta`. In particolare:
-   - Prima di iniziare la compilazione, consulta i **Template PDND Data Model** e utilizzali come punto di partenza per il tuo e-service, così da assicurare un'elevata aderenza e compliance alle Specifiche Tecniche. Per visualizzare i template è necessario accedere all'area riservata del portale [PDND Interoperabilità](https://www.interop.pagopa.it/), selezionare l'ambiente di Produzione, quindi accedere al [Catalogo Template](https://selfcare.interop.pagopa.it/ui/it/erogazione/catalogo-template?creatorsIds=%5B%5B%22Istituto+Poligrafico+e+Zecca+dello+Stato+S.P.A.%22%2C%2251bd1011-b2ff-4d8c-872e-8a9580510a56%22%5D%5D);
-   - Associa a ciascun dato che si intende rendere disponibile all’interno dell’EAA un `nome campo`, visibile all’utente finale, assicurandoti che sia parlante e che descriva adeguatamente il dato. Ricorda che i dati possono essere strutturati su un massimo di due livelli;
-   - Ordina i campi in modo da facilitare la leggibilità da parte dell’utente finale: inserisci per primi i dati anagrafici (nome, cognome, data di nascita, luogo di nascita, codice fiscale), poi i dati specifici dell'attestato.
-
----
+1. Definire il valore *dataset_id*, necessario per identificare in maniera univoca uno specifico *dataset*, utilizzando preferibilmente un identificativo di tipo UUID oppure, in alternativa, una stringa breve, descrittiva e priva di spazi, in formato *kebab case* per i nomi composti;
+2. Definire i parametri di richiesta, necessari per l’emissione dell’EAA relativo al *dataset* attraverso la fruizione dell’*e-service*;
+3. Definire i dati di risposta. Prima di iniziare la compilazione, consultare i Template *e-service* IT-Wallet e utilizzarli come punto di partenza per l’*e-service*, così da assicurare un’elevata aderenza alle Specifiche Tecniche: per visualizzarli, è necessario accedere all’area riservata del portale [PDND Interoperabilità](https://www.interop.pagopa.it/), selezionare l’ambiente di Produzione e accedere al [Catalogo Template](https://selfcare.interop.pagopa.it/ui/it/erogazione/catalogo-template?creatorsIds=%5B%5B%22Istituto+Poligrafico+e+Zecca+dello+Stato+S.P.A.%22%2C%2251bd1011-b2ff-4d8c-872e-8a9580510a56%22%5D%5D). Associare a ciascun dato un nome campo, visibile all’utente finale, assicurandosi che sia parlante e che descriva adeguatamente il dato: i dati possono essere strutturati su un massimo di due livelli. Ordinare infine i campi in modo da facilitare la leggibilità, inserendo per primi i dati anagrafici (nome, cognome, data di nascita, luogo di nascita, codice fiscale) e poi i dati specifici dell’attestato.
 
 ### Mappatura errori
 
-L’obiettivo della sezione "Mappatura errori" è quello di supportare gli Enti nella definizione delle caratteristiche dell'e-service - e quindi del corrispettivo Attestato Elettronico di Attributi (EAA) - in termini di errori che potrebbero occorrere interagendo con l'e-service corrispondente.
+**Obiettivo.** Supportare gli enti nella definizione delle caratteristiche dell’*e-service*, e quindi del corrispettivo EAA, in termini di errori che potrebbero occorrere interagendo con l’*e-service*.
 
-#### Destinatari
+**Destinatari.** Utenti con profilo tecnico, partner tecnologici o fornitori IT. Per la definizione di alcuni aspetti, come la formulazione dei contenuti informativi e dei messaggi, si suggerisce il coinvolgimento di utenti con profilo amministrativo o dirigenziale.
 
-La sezione “Mappatura errori” si rivolge ad utenti con profilo tecnico, tra cui sviluppatori, referenti dei Sistemi Informativi, partner tecnologici o fornitori IT. Per la definizione di alcuni aspetti, si suggerisce il coinvolgimento di utenti con profilo amministrativo o dirigenziale (es. per la formulazione di contenuti informativi e messaggi).
+**Istruzioni di compilazione.**
 
-#### Istruzioni di compilazione
-
-1. Per il codice 200 e per tutti gli errori obbligatori (400, 401, 404, 429, 500, 503) definisci la motivazione che ha scatenato l'errore popolando il campo "Causa" (es. Servizio momentaneamente non disponibile);
-2. Per ciascun errore descrivi l'azione necessaria per risolvere il problema nel campo "Azione utente" (es. Ti invitiamo a riprovare più tardi). Usa opzionalmente il campo "Note" per aggiungere ulteriori informazioni utili o una spiegazione del perché proponiamo all'utente di compiere un'azione specifica;
-3. Se ritenuto utile, compila allo stesso modo gli errori non obbligatori (es. 540 e 541) e/o aggiungi eventuali ulteriori errori specifici.
-
-Nel caso di compilazione degli errori opzionali:
-
-- Per l'errore 540 (EAA non esistente presso l'Authentic Source), utilizza il formato "esito": "causa", es.: "NOT_EXISTING": "l'EAA non è presente presso l'Authentic Source", "PENDING": "l'EAA è in attesa di emissione".
-- Per l'errore 541 (EAA in stato non valido o sospeso), descrivi la causa secondo le [Specifiche Tecniche](https://italia.github.io/eid-wallet-it-docs/versione-corrente/en/OAS3-PDND-Issuer.html#tag/e-services-PDND/operation/notifyStatusCredentials) (es. scaduto, sospeso, revocato).
-
----
+1. Per la risposta positiva (codice 200), descrivere l’esito della richiesta nel campo “Causa”, ad esempio “Dati restituiti correttamente”. Per tutti gli errori obbligatori (codici 400, 401, 404, 429, 500, 503), definire la motivazione che ha scatenato l’errore popolando il campo “Causa”, ad esempio “Servizio momentaneamente non disponibile”;
+2. Per ciascun errore, descrivere l’azione necessaria per risolvere il problema nel campo “Azione utente”, ad esempio “Ti invitiamo a riprovare più tardi”. Usare opzionalmente il campo “Note” per aggiungere ulteriori informazioni utili;
+3. Se ritenuto utile, compilare allo stesso modo gli errori non obbligatori (codici 540 e 541) e aggiungere eventuali ulteriori errori specifici.
 
 ### Mappatura stati
 
-L’obiettivo della sezione "Mappatura stati" è quello di supportare gli Enti nella definizione delle caratteristiche dell'e-service - e quindi del corrispettivo Attestato Elettronico di Attributi (EAA) - in termini di stati che potrebbero caratterizzare l’EAA nel corso del suo ciclo di vita.
+**Obiettivo.** Supportare gli enti nella definizione delle caratteristiche dell’*e-service*, e quindi del corrispettivo EAA, in termini di stati che potrebbero caratterizzare l’EAA nel corso del suo ciclo di vita.
 
-#### Destinatari
+**Destinatari.** Utenti con profilo tecnico, partner tecnologici o fornitori IT. Per la definizione del ciclo di vita e la formulazione dei contenuti informativi, si suggerisce il coinvolgimento di utenti con profilo amministrativo o dirigenziale.
 
-La sezione “Mappatura stati” si rivolge ad utenti con profilo tecnico, tra cui sviluppatori, referenti dei Sistemi Informativi, partner tecnologici o fornitori IT. Per la definizione di alcuni aspetti, si suggerisce il coinvolgimento di utenti con profilo amministrativo o dirigenziale (es. per la definizione del ciclo vita e la relativa formulazione di contenuti informativi e messaggi).
-#### Istruzioni di compilazione
-**Valori ammessi per `stato` e uso in OpenAPI.** Il campo `stato` di ogni elemento dell'array può assumere solo i valori letterali `Valido`, `Non Valido`, `Sospeso`, `Scaduto`, `Da aggiornare` (nell'ordine fisso previsto dal manuale). Per compatibilità con file già esportati, lo schema accetta anche la variante `Non valido` (v minuscola) al posto di `Non Valido` per il secondo elemento dell'array. Sul canale tecnico, il campo `status` dei dataset nell'OpenAPI Fonte Autentica (`OAS3-PDND-AS.yaml`) resta limitato a **VALID**, **INVALID**, **SUSPENDED**; per la correlazione con i metadati di scadenza vedi il paragrafo *Corrispondenza con l'API Fonte Autentica* in [Step 1 | Progettazione caratteristiche EAA](#step-1--progettazione-caratteristiche-eaa).
+**Istruzioni di compilazione.**
 
-Per ciascuno dei **cinque** stati, il modulo prevede una `descrizione` testuale fissa (vincolata dallo schema): personalizza i messaggi rivolti all'utente tramite `azione utente`, `note` e, se utile, il campo opzionale `messaggio` (testo informativo aggiuntivo in IT-Wallet).
+1. Il campo stato ammette esclusivamente i valori Valido, Non Valido, Sospeso, Scaduto e Da aggiornare, nell’ordine fisso previsto dal modulo. Il campo descrizione di ciascuno stato è predefinito e non modificabile;
+2. Mappare la condizione di applicabilità di ciascuno stato rispetto all’attestato in analisi, valorizzando il campo applicabile;
+3. Definire la causa del cambiamento di stato e l’azione utente, ovvero il messaggio da comunicare all’utente in caso di cambiamento di stato, ad esempio “I tuoi dati sono stati aggiornati nella banca dati, scarica la nuova versione digitale del documento”. Usare opzionalmente i campi “Note” e “Messaggio” per aggiungere ulteriori informazioni o testi informativi aggiuntivi da esporre in IT-Wallet.
 
-
-1. Mappa la condizione di applicabilità di ciascuno stato relativamente all'attestato in analisi (`applicabile`: `true` / `false`);
-2. Il campo `descrizione` per ciascuno stato è quello predefinito del modulo (vincolato dallo schema e non modificabile); usa `azione utente`, `note` e opzionalmente `messaggio` per chiarire al cittadino cosa fare;
-3. Definisci la `causa` del cambiamento di stato e l'`azione utente` ovvero il messaggio da comunicare all’utente in caso di cambiamento stato (es. “I tuoi dati sono stati aggiornati nella banca dati ANIS, scarica la nuova versione digitale del documento”). Usa opzionalmente il campo `note` per aggiungere ulteriori informazioni utili o indicazioni operative.
-
-Per approfondimenti: [Ciclo di Vita degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-revocation.html).
-
----
+Per approfondimenti si rimanda alle Specifiche Tecniche, sezione [Ciclo di Vita degli Attestati Elettronici](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/credential-revocation.html).
 
 ### Assistenza
 
-L’obiettivo della sezione "Assistenza" è quello di supportare gli Enti nella definizione dei contenuti per l'informazione e il supporto all'utente nell’interazione con l'EAA.
+**Obiettivo.** Supportare gli enti nella definizione dei contenuti per l’informazione e il supporto all’utente nell’interazione con l’EAA. L’ente contribuisce al modello di assistenza del Sistema IT-Wallet rendendo disponibili i recapiti necessari per la risoluzione di eventuali malfunzionamenti, i canali disponibili per la gestione dell’assistenza e i contenuti utili alla predisposizione di nuove Domande Frequenti o di testi informativi da esporre all’utente in IT-Wallet.
 
-Nello specifico, l'Ente deve contribuire al [modello di assistenza](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#assistenza-utente) del Sistema IT-Wallet rendendo disponibili i recapiti necessari per la risoluzione di eventuali malfunzionamenti, i canali disponibili per la gestione dell'assistenza agli utenti e i contenuti utili alla predisposizione di nuove Domande Frequenti e/o testi informativi da esporre all’utente in IT-Wallet.
+**Destinatari.** Gestori *help desk* o referenti del supporto tecnico dei fornitori IT.
 
-#### Destinatari
+**Istruzioni di compilazione.**
 
-La sezione “Assistenza” si rivolge ad utenti amministrativi, responsabili di servizio o della comunicazione, operatori URP, gestori help desk o referenti del supporto tecnico dei fornitori IT.
-
-#### Istruzioni di compilazione
-
-- Referenti: fornisci e mantieni aggiornati i dati di contatto (nome, cognome, email, telefono) di almeno 1 referente per l’assistenza agli utenti, 1 referente in ambito applicativo e 1 referente in ambito sistemistico che possano prontamente collaborare con il Fornitore di Attestati Elettronici di Attributi (IPZS per gli Attestati Elettronici di interesse pubblico) e con il Fornitore di Wallet (PagoPA per la soluzione IT-Wallet pubblica) per la risoluzione congiunta di segnalazioni degli utenti e/o malfunzionamenti tra i servizi.
-- Canali: fornisci almeno un canale di assistenza (es. e-mail assistenza, numero di telefono, etc.) di responsabilità dell’Ente che rappresenti, nel ruolo di Titolare di Fonte Autentica, a cui si possa indirizzare l’utente per quelle richieste di supporto e segnalazioni non gestibili all’interno della soluzione IT-Wallet.
-- FAQ: per ciascuna voce compila `risposta` (stringa, booleano o null); `domanda` e `esempio` sono testi guida preimpostati nello stesso ordine usato per i casi d'uso (`domanda`, poi `esempio` con esempio di risposta, poi `risposta` da valorizzare).
-- Testi informativi (opzionale): se ritenuto utile o necessario dal Titolare di Fonte Autentica, approfondisci la casistica all’interno delle [Specifiche Tecniche](https://italia.github.io/eid-wallet-it-docs/releases/1.4.7/it/functionalities.html#ottenimento-dal-catalogo-dell-istanza-del-wallet); se ritenuto utile, definisci le informazioni essenziali da esporre agli utenti nella soluzione IT-Wallet prima di avviare l’ottenimento dell’EAA e sintetizzale in un testo adeguato. In particolare:
-  1. Poniti le seguenti domande (puoi fare riferimento alla sezione "Casi d'uso", già compilata): a chi si rivolge o a chi è dedicato l’EAA? (es. pensionati, studenti, etc.) Sussistono dei limiti, delle restrizioni o dei prerequisiti per poter ottenere l’EAA? (es. aver ottenuto la versione fisica del documento, aver conseguito la titolarità al documento dopo il 2020, etc.) Dove e come è possibile usare l’EAA?
-  2. Formula un testo informativo rivolto all’utente a partire dai contenuti sopra raccolti, assicurandoti che sia chiaro, semplice, diretto e conciso (circa 300 - 450 caratteri, spazi inclusi).
+- **Referenti**: fornire e mantenere aggiornati i dati di contatto, ovvero nome, cognome, e-mail e telefono, di almeno un referente per l’assistenza agli utenti, un referente in ambito applicativo e un referente in ambito sistemistico, che possano prontamente collaborare con il Fornitore di Attestati Elettronici di Attributi e con il Fornitore di Soluzioni IT-Wallet per la risoluzione congiunta di segnalazioni e malfunzionamenti;
+- **Canali**: fornire almeno un canale di assistenza di responsabilità dell’ente, ad esempio un indirizzo e-mail o un numero di telefono, a cui indirizzare l’utente per le richieste di supporto e le segnalazioni non gestibili all’interno della soluzione IT-Wallet;
+- **FAQ**: per ciascuna voce, compilare il campo risposta; domanda ed esempio sono testi guida preimpostati, nello stesso ordine usato per i casi d’uso;
+- **Testi informativi (opzionale)**: se ritenuto utile, definire le informazioni essenziali da esporre agli utenti nella soluzione IT-Wallet prima di avviare l’ottenimento dell’EAA. È utile porsi le seguenti domande, facendo riferimento alla sezione “Casi d’uso” già compilata: a chi si rivolge o a chi è dedicato l’EAA (pensionati, studenti)? Sussistono limiti, restrizioni o prerequisiti per poterlo ottenere (aver ottenuto la versione fisica del documento, averne conseguito la titolarità dopo una certa data)? Dove e come è possibile usarlo? Formulare quindi un testo informativo rivolto all’utente, chiaro, semplice, diretto e conciso, di circa 300-450 caratteri spazi inclusi.
