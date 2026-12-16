@@ -41,6 +41,7 @@ jobs:
       - name: Check links (docs + handbooks)
         uses: lycheeverse/lychee-action@v2
         with:
+          lycheeVersion: v0.24.2
           args: >-
             --config lychee.toml
             'docs/**/*.rst'
