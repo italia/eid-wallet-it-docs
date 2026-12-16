@@ -25,11 +25,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Versions are pinned so that upstream releases cannot change the lint
+      # results unannounced: bump them deliberately.
       - name: Install Spectral CLI
-        run: npm install -g @stoplight/spectral-cli
+        run: npm install -g @stoplight/spectral-cli@6.17.1
 
-      - name: Download the latest Spectral Ruleset of the National Interoperability Model (Italian Guidelines Full)
-        run: wget https://github.com/italia/api-oas-checker-rules/releases/latest/download/spectral.yml -O spectral.yml
+      - name: Download the Spectral Ruleset of the National Interoperability Model (Italian Guidelines Full)
+        run: wget https://github.com/italia/api-oas-checker-rules/releases/download/2.6/spectral.yml -O spectral.yml
 
       - name: Run Spectral Lint on all OAS3 specs
         run: |
