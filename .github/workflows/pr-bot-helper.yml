@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   post-helper-comments:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # Run only for PRs from external forks
     if: github.event.pull_request.head.repo.full_name != github.repository
     
