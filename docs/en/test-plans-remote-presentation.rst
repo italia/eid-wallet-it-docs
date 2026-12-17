@@ -21,8 +21,12 @@ This section provides the set of test cases designed for technical implementers 
     - Expected Result
   * - RPR-01
     - Same Device Flow
-    - Verify HTTP redirect (302) URL.
+    - Verify the Relying Party provides an HTML page with an href that carries the Authorization Request URL for remote presentation Same Device.
     - Relying Party issues a correct URL using the base url provided within its metadata.
+  * - RPR-01a
+    - Same-Device Cross User-Agent Flow
+    - Verify the Relying Party SHOULD expose an href button with the Authorization Request URL instead of a QR Code, and SHOULD NOT use a QR Code.
+    - Relying Party issues a correct href URL in place of a QR Code when following the recommended Same-Device Cross User-Agent invocation.
   * - RPR-02
     - Cross Device Flow
     - Verify QR Code generation for Wallet Instance.
@@ -340,13 +344,13 @@ This section provides the set of test cases designed for technical implementers 
 
   * - RPR-83
     - Redirect URI
-    - Test that Relying Party correctly provides ``redirect_uri`` parameter to Wallet Instance.
-    - Relying Party correctly provides and handles ``redirect_uri``.
+    - Test that Relying Party correctly provides ``redirect_uri`` parameter to Wallet Instance in the Same Device Flow, and omits it in Cross Device and Same-Device Cross User-Agent flows.
+    - Relying Party provides ``redirect_uri`` only for Same Device and handles session-bound completion. Other flows complete without Wallet ``redirect_uri`` under Relying Party control.
 
   * - RPR-84
     - Flow Support
     - Test that Relying Party supports required remote flows.
-    - Relying Party supports both Same Device and Cross Device flows.
+    - Relying Party supports Same Device, Same-Device Cross User-Agent, and Cross Device flows.
 
   * - RPR-85
     - Endpoint Security
@@ -375,7 +379,7 @@ This section provides the set of test cases designed for technical implementers 
 
   * - RPR-90
     - Response Mode Validation
-    - Test that ``response_mode`` is set to ``direct_post.jwt`` in both Same Device and Cross Device flows.
+    - Test that ``response_mode`` is set to ``direct_post.jwt`` in Same Device, Same-Device Cross User-Agent, and Cross Device flows.
     - ``response_mode`` parameter is correctly set to ``direct_post.jwt`` for every remote presentation transaction.
 
   * - RPR-91
