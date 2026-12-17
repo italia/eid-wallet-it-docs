@@ -627,22 +627,24 @@ Remote Presentation
 
 Remote presentation allows the User to present their personal identification data and/or EAA data by interacting with a Relying Party's Touchpoint through the designated :ref:`functionalities:Engagement Button`.
 
-This presentation can occur in two different modes, depending on the type of device used to access the service:
+This presentation can occur in three modes. The discriminating criterion is whether the Wallet Instance can resume the same initiating user-agent session (see :ref:`remote-flow:Remote Flow`):
 
-- **Same-device mode**: when the User accesses an online digital service integrated with a special verification system (:ref:`relying-party-instance:Web Relying Party Instance`) using the same device which the Wallet Instance is installed on;
-- **Cross-device mode**: when the User accesses a digital service integrated with a special verification system (:ref:`relying-party-instance:Web Relying Party Instance`) using a different device from the one which the Wallet Instance is installed on.
+- **Same-device mode**: the User accesses an online digital service integrated with a special verification system (:ref:`relying-party-instance:Web Relying Party Instance`) on the same device as the Wallet Instance, and the Wallet Instance can resume the initiating user-agent session;
+- **Same-Device Cross User-Agent mode**: the User accesses the service on the same physical device as the Wallet Instance, but the initiating user-agent and the Wallet Instance do not share that session (for example a mobile browser and a native Wallet app). Invocation uses an href button instead of a QR Code. Completion continues on the initiating user-agent under Relying Party control. See :ref:`remote-flow:Remote Flow`;
+- **Cross-device mode**: the User accesses the service from a different device than the one on which the Wallet Instance is installed. Invocation uses a QR Code. Completion continues on the initiating user-agent under Relying Party control.
 
-Below are the User Experience requirements related to both methods that the Wallet Provider MUST guarantee via their Wallet Solution.
+Below are the User Experience requirements related to these modes that the Wallet Provider MUST guarantee via their Wallet Solution.
 
 **Same-Device Mode**
 
 - The User clicks the :ref:`functionalities:Engagement Button` provided on the Relying Party's Touchpoint;
 - The User selects the Wallet Solution to proceed with, through an interface that MUST follow the instructions and functionalities provided for the Selection Page described in the :ref:`functionalities:Authentication` section;
+- The User opens the Wallet Instance by activating the href on the HTML page provided by the Relying Party;
 - The User accesses their Wallet Instance using the unlock method previously set;
 - The User reviews the requested personal identification data and/or EAA data, the name of the requesting Relying Party, and any related policy. The User decides whether to present any non-mandatory data (Selective Disclosure). The User provides consent to proceed or cancels the operation;
 - The User authorizes the operation using the unlock method previously set;
 - The User receives confirmation of the successful presentation within the Wallet Instance;
-- The User returns to the Relying Party's Touchpoint, where they see confirmation of the completed presentation.
+- The User returns to the Relying Party's Touchpoint in the same initiating user-agent session and sees confirmation of the completed presentation. Protocol completion for this mode is specified in :ref:`remote-flow:Relying Party Response`.
 
 In case of errors using the Wallet Instance, the Wallet Provider MUST guarantee that the User receives consistent messages that inform them and guide them toward resolving the issue. For further details, please refer to the :ref:`functionalities:Error Management` section.
 
@@ -674,6 +676,19 @@ The flow is shown below with illustrative wireframes.
     :align: center
 
     Example of User Experience in remote, same-device presentation  - 02
+
+**Same-Device Cross User-Agent Mode**
+
+- The User clicks the :ref:`functionalities:Engagement Button` provided on the Relying Party's Touchpoint on the same physical device where the Wallet Instance is installed;
+- The User selects the Wallet Solution to proceed with, through an interface that MUST follow the instructions and functionalities provided for the Selection Page described in the :ref:`functionalities:Authentication` section;
+- The User opens the Wallet Instance by activating the href button on the HTML page provided by the Relying Party, instead of scanning a QR Code;
+- The User accesses their Wallet Instance using the unlock method previously set;
+- The User reviews the requested personal identification data and/or EAA data, the name of the requesting Relying Party, and any related policy. The User decides whether to present any non-mandatory data (Selective Disclosure). The User provides consent to proceed or cancels the operation;
+- The User authorizes the operation using the unlock method previously set;
+- The User receives confirmation of the successful presentation within the Wallet Instance;
+- The initiating user-agent continues under Relying Party control, for example via a page update. Protocol completion for this mode is specified in :ref:`remote-flow:Relying Party Response`.
+
+In case of errors using the Wallet Instance, the Wallet Provider MUST guarantee that the User receives consistent messages that inform them and guide them toward resolving the issue. For further details, please refer to the :ref:`functionalities:Error Management` section.
 
 **Cross-Device Mode**
 
@@ -760,7 +775,7 @@ Authentication
 
 Authentication is a specific use case of remote presentation that allows the User to securely access services provided by both public and private Relying Parties. This is achieved by presenting their personal identification data and, if necessary, a set of Attributes contained in the obtained Electronic Attestations of Attributes. This process ensures that the User retains control over their data, including the ability to present only the information strictly necessary for verification by Relying Parties.
 
-The Authentication process can be carried out using both the same-device and cross-device modes described above. For the User Experience functional requirements that MUST be addressed, please refer to the functional requirements for :ref:`remote presentation <functionalities:Remote Presentation>` in same-device and cross-device modes.
+The Authentication process can be carried out using the same-device, Same-Device Cross User-Agent, and cross-device modes described above. For the User Experience functional requirements that MUST be addressed, please refer to the functional requirements for :ref:`remote presentation <functionalities:Remote Presentation>` in those modes.
 
 From a User Experience perspective, the Authentication process differs from the Presentation process only in how it is initiated, which is through a dedicated :ref:`functionalities:Authentication Button`.
 
