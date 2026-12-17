@@ -24,7 +24,7 @@ Technical details are provided in Section :ref:`relying-party-entity-configurati
 OpenID4VP Remote Flow Endpoints
 """""""""""""""""""""""""""""""
 
-The following endpoints are required for OpenID4VP 1.0 remote presentation flows as described in :ref:`remote-flow:Remote Flow`. They support both Same Device and Cross Device flows.
+The following endpoints are required for OpenID4VP 1.0 remote presentation flows as described in :ref:`remote-flow:Remote Flow`. They support Same Device, Same-Device Cross User-Agent, and Cross Device flows.
 
 Request URI Endpoint
 ....................
@@ -45,7 +45,10 @@ For detailed implementation requirements, see :ref:`remote-flow:Authorization Re
 Status Endpoint (Optional)
 ..........................
 
-The Status Endpoint is an optional endpoint that allows the user-agent to monitor the progress of the presentation flow. This endpoint is particularly useful for Same Device flows where the user-agent needs to know when the Wallet Instance has completed the presentation.
+The Status Endpoint is an OPTIONAL endpoint that allows the initiating user-agent to monitor the progress of the presentation flow.
+The Relying Party is not required to implement it for interoperability with the Wallet Instance.
+When provided, it is useful for Cross Device and Same-Device Cross User-Agent flows, where the Wallet Instance does not return ``redirect_uri`` to that user-agent.
+In the Same Device Flow, completion uses Wallet-driven ``redirect_uri``.
 
 For detailed implementation requirements, see :ref:`remote-flow:Status Endpoint` and :ref:`remote-flow:Status Endpoint Errors`.
 

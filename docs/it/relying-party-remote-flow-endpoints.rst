@@ -18,7 +18,7 @@ I dettagli tecnici sono forniti nella Sezione :ref:`relying-party-entity-configu
 Endpoint per Flussi Remoti OpenID4VP
 """"""""""""""""""""""""""""""""""""
 
-I seguenti endpoint sono richiesti per i flussi di presentazione remota OpenID4VP 1.0 come descritto in :ref:`remote-flow:Flusso Remoto`. Questi endpoint supportano sia i flussi Same Device che Cross Device:
+I seguenti endpoint sono richiesti per i flussi di presentazione remota OpenID4VP 1.0 come descritto in :ref:`remote-flow:Flusso Remoto`. Questi endpoint supportano i flussi Same Device, Same-Device Cross User-Agent e Cross Device:
 
 Endpoint Request URI
 ....................
@@ -39,7 +39,10 @@ Per i requisiti di implementazione dettagliati, vedere :ref:`remote-flow:Authori
 Endpoint Status (Opzionale)
 ...........................
 
-L'Endpoint Status è un endpoint opzionale che consente all'user-agent di monitorare il progresso del flusso di presentazione. Questo endpoint è particolarmente utile per i flussi Same Device dove l'user-agent deve sapere quando l'Istanza del Wallet ha completato la presentazione.
+L'Endpoint Status è un endpoint OPZIONALE che consente allo user-agent iniziale di monitorare il progresso del flusso di presentazione.
+La Relying Party non è tenuta a implementarlo per l'interoperabilità con l'Istanza del Wallet.
+Quando esposto, è utile per i flussi Cross Device e Same-Device Cross User-Agent, in cui l'Istanza del Wallet non restituisce ``redirect_uri`` a quello user-agent.
+Nel Flusso Same Device, il completamento usa ``redirect_uri`` guidato dal Wallet.
 
 Per i requisiti di implementazione dettagliati, vedere :ref:`remote-flow:Status Endpoint` e :ref:`remote-flow:Errori dello Status Endpoint`.
 

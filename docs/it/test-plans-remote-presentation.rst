@@ -21,8 +21,12 @@ Questa sezione fornisce l’insieme dei casi di test progettati per implementato
     - Risultato Atteso
   * - RPR-01
     - Flusso stesso dispositivo
-    - Verifica che la pagina HTML esponga un href con l'URL dell'Authorization Request.
+    - Verifica che la Relying Party fornisca una pagina HTML con un href che trasporta l'URL dell'Authorization Request per la presentazione remota Same Device.
     - Il Relying Party emette un URL corretto utilizzando la base url fornita nei suoi metadati.
+  * - RPR-01a
+    - Flusso Same-Device Cross User-Agent
+    - Verifica che la Relying Party DOVREBBE esporre un pulsante href con l'URL dell'Authorization Request al posto di un Codice QR, e NON DOVREBBE usare un Codice QR.
+    - La Relying Party emette un URL href corretto al posto di un Codice QR quando segue l'invocazione raccomandata Same-Device Cross User-Agent.
   * - RPR-02
     - Flusso tra dispositivi
     - Verifica la generazione del QR Code per l’istanza Wallet.
@@ -354,13 +358,13 @@ Questa sezione fornisce l’insieme dei casi di test progettati per implementato
 
   * - RPR-83
     - Redirect URI
-    - Test che il Relying Party fornisca correttamente il parametro ``redirect_uri`` all’istanza Wallet.
-    - Il Relying Party fornisce e gestisce correttamente ``redirect_uri``.
+    - Test che il Relying Party fornisca correttamente il parametro ``redirect_uri`` all’istanza Wallet nel Flusso Same Device, e lo ometta nei flussi Cross Device e Same-Device Cross User-Agent.
+    - Il Relying Party fornisce ``redirect_uri`` solo per Same Device e gestisce il completamento legato alla sessione; gli altri flussi completano senza ``redirect_uri`` verso il Wallet sotto il controllo della Relying Party.
 
   * - RPR-84
     - Supporto Flussi
     - Test che il Relying Party supporti i flussi remoti richiesti.
-    - Il Relying Party supporta sia il flusso stesso dispositivo che tra dispositivi.
+    - Il Relying Party supporta i flussi Same Device, Same-Device Cross User-Agent e Cross Device.
 
   * - RPR-85
     - Sicurezza Endpoint
@@ -389,7 +393,7 @@ Questa sezione fornisce l’insieme dei casi di test progettati per implementato
 
   * - RPR-90
     - Validazione Response Mode
-    - Test che ``response_mode`` sia impostato a ``direct_post.jwt`` sia nel Flusso Same Device sia nel Flusso Cross Device.
+    - Test che ``response_mode`` sia impostato a ``direct_post.jwt`` nei flussi Same Device, Same-Device Cross User-Agent e Cross Device.
     - Il parametro ``response_mode`` è correttamente impostato a ``direct_post.jwt`` per ogni transazione di presentazione remota.
 
   * - RPR-91
