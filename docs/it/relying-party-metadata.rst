@@ -25,6 +25,8 @@ I metadata *openid_credential_verifier* DEVONO contenere il *client_metadata*, c
     - JSON Array di valori ``request_uri`` che sono pre-registrati dalla RP. Questi URL DEVONO utilizzare lo schema *https*. Vedi Sezione 2 di [`OpenID Connect Registration 1.0`_].
   * - **response_uris**
     - JSON Array di stringhe URI di risposta a cui l'Istanza del Wallet DEVE inviare la Risposta di Autorizzazione utilizzando una richiesta HTTP POST come definito dalle Modalità di Risposta ``direct_post`` e ``direct_post.jwt`` (vedi `OpenID4VP`_ Draft 20 Sezioni 6.2 e 6.3).
+  * - **redirect_uris**
+    - JSON Array di stringhe URI di redirect attestate per il completamento Same Device. L'Istanza del Wallet DEVE convalidare un ``redirect_uri`` restituito dopo ``direct_post.jwt`` rispetto a questo valore sul percorso Nazionale ``openid_federation``. Same-Device Cross User-Agent e Cross Device NON DEVONO restituire ``redirect_uri`` all'Istanza del Wallet.
   * - **encrypted_response_enc_values_supported**
     - Array JSON degli algoritmi di cifratura dei contenuti che il Verifier supporta per cifrare la risposta di autorizzazione quando si utilizza la modalità di risposta ``direct_post.jwt``. Vedi `OpenID4VP`_ §5.1 e §8.3.1.
   * - **vp_formats_supported**
@@ -34,7 +36,7 @@ I metadata *openid_credential_verifier* DEVONO contenere il *client_metadata*, c
 
 
 .. note::
-  Il parametro ``response_uris`` è introdotto in questa specifica.
+  I parametri ``response_uris`` e ``redirect_uris`` sono introdotti in questa specifica per il binding degli endpoint di presentazione remota.
   L'Istanza del Wallet richiede la cancellazione dei dati personali tramite il contatto di supporto della Relying Party, come specificato in :ref:`user-attribute-deletion:Eliminazione degli Attributi dell'Utente` e in `EUDI-TS 7`_.
 
 
