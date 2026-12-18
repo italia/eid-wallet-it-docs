@@ -30,8 +30,8 @@
     "close": "Close"
   },
   "body": {
-    "description": "Authentication failed",
-    "guidance": "An error occurred during the authentication process. Try again, or contact support if the problem persists.",
+    "description": "A technical problem has occurred",
+    "guidance": "We are currently unable to process your request due to a system error (error ###). Try again, if the error persists contact support.",
     "action": "Try again",
     "assistance_link": "Contact support",
     "assistance_link_title": "Go to assistance page"
