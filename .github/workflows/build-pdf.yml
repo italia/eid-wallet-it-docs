@@ -10,7 +10,7 @@ on:
 
 jobs:
   build-pdf:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SETTINGS_FILE_NAME: "eid-wallet-it-docs"
     steps:

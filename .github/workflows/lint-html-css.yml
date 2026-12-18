@@ -24,12 +24,14 @@ on:
 jobs:
   lint:
     name: Lint HTML and CSS
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Linters are pinned: bump them deliberately. stylelint 18 requires
+      # Node >= 22.22, so 17.x is the newest line that runs on Node 20.
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -57,7 +59,7 @@ jobs:
           fi
           echo "$HTML_FILES" | while read file; do
             echo "Checking $file"
-            npx --yes htmlhint "$file" --config .htmlhintrc.json || exit 1
+            npx --yes htmlhint@1.9.2 "$file" --config .htmlhintrc.json || exit 1
           done
 
       - name: Lint CSS files
@@ -70,5 +72,5 @@ jobs:
           fi
           echo "$CSS_FILES" | while read file; do
             echo "Checking $file"
-            npx --yes stylelint "$file" --config .stylelintrc.json || exit 1
+            npx --yes stylelint@17.16.0 "$file" --config .stylelintrc.json || exit 1
           done
