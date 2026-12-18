@@ -60,8 +60,21 @@ function applyErrorCatalogCopy() {
   var ctaEl = document.getElementById('error-cta');
   if (ctaEl) ctaEl.textContent = copy.action || '';
 
+  var assistanceEl = document.getElementById('error-assistance');
   var assistanceLabel = document.getElementById('error-assistance-label');
-  if (assistanceLabel) assistanceLabel.textContent = copy.assistance || '';
+  if (copy.assistance) {
+    if (assistanceLabel) assistanceLabel.textContent = copy.assistance;
+    if (assistanceEl) {
+      assistanceEl.hidden = false;
+      assistanceEl.style.display = '';
+    }
+  } else {
+    if (assistanceLabel) assistanceLabel.textContent = '';
+    if (assistanceEl) {
+      assistanceEl.hidden = true;
+      assistanceEl.style.display = 'none';
+    }
+  }
 
   // Keep document meta aligned with the selected error title when possible.
   if (copy.title) {
