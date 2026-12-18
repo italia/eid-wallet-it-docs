@@ -7,10 +7,12 @@
     "lang_trigger": "Selezione lingua, {{name}} selezionata"
   },
   "meta": {
-    "description": "Autenticazione con {{walletName}} tramite codice QR."
+    "description": "Autenticazione con {{walletName}} tramite codice QR.",
+    "descriptionSameDevice": "Autenticazione con {{walletName}} sullo stesso dispositivo."
   },
   "noscript": {
-    "message": "Per usare la pagina del codice QR è necessario abilitare JavaScript."
+    "message": "Per usare la pagina del codice QR è necessario abilitare JavaScript.",
+    "sameDeviceMessage": "Per aprire l'app {{walletName}} è necessario abilitare JavaScript."
   },
   "skip_links": {
     "nav_label": "Collegamenti di salto",
@@ -29,6 +31,7 @@
   "qrCodeReloadLabel": "Genera un nuovo codice",
   "appTitle": "Continua sull'app {{walletName}}",
   "appText": "Per proseguire, segui le istruzioni sull'app e autorizza l'accesso",
+  "openWalletLabel": "Continua sull'app {{walletName}}",
   "connectedTitle": "Autenticazione completata!",
   "connectedText": "Continua sul sito {{siteName}}",
   "clickAccessLabel": "Continua",
