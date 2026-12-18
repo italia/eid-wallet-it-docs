@@ -22,14 +22,16 @@ Questo pacchetto condivide con le altre pagine HTML ufficiali gli asset in `../s
 Poiché la pagina carica i file di localizzazione via `fetch`, va servita tramite un server HTTP (l'apertura diretta con `file://` può essere bloccata dai browser per le richieste `fetch`).
 
 ```bash
-# dalla cartella discovery-page/
+# dalla cartella official_resources/ (serve anche shared-ui/)
 python3 -m http.server 8000
-# poi apri http://localhost:8000/disco.html
+# poi apri http://localhost:8000/discovery-page/disco.html
 ```
 
 ### Personalizzazione dei metodi di autenticazione
 
-Modifica i file `locales/eid-it.json` e `locales/eid-en.json`. Ogni voce in `digital_id` e `alternative_id` definisce nome, logo, testo del pulsante, URL di login e testi di approfondimento.
+Modifica i file `locales/eid-it.json` e `locales/eid-en.json`. Ogni voce in `digital_id` e `alternative_id` definisce nome, testo del pulsante, URL di login e testi di approfondimento. Il campo `logo` è opzionale: se assente il pulsante mostra solo l'etichetta.
+
+I metodi in `digital_id` (IT-Wallet, CIE, SPID, eIDAS) usano i pulsanti con marchio ufficiale. I metodi in `alternative_id` (CNS, IDEM, esempi) usano il pulsante standard di Bootstrap Italia, senza separatore verticale: con logo a sinistra ed etichetta centrata; senza logo, solo etichetta centrata. Se un eID fornisce un pulsante ufficiale personalizzato, è responsabilità della Relying Party utilizzarlo al posto del pulsante standard.
 
 ### Configurazione degli URL di login (placeholder `CAMBIAMI`)
 
@@ -91,8 +93,10 @@ discovery-page/
 ├── locales/
 │   ├── eid-it.json
 │   └── eid-en.json
-├── img/                            # Loghi specifici (eIDAS, CNS, IDEM, gestori SPID)
-├── cie/cie_white.svg
+├── img/                            # Loghi specifici (eIDAS, IDEM, gestori SPID)
+├── cie/
+│   ├── cie_white.svg               # CIE mark for blue triggers
+│   └── cie_blue.svg                # CIE mark for white dropdown items
 ├── it-wallet/wallet_icon.svg
 └── spid/                           # Pulsante e script SPID (favicon in ../shared-ui/spid/)
 

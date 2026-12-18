@@ -216,8 +216,8 @@ Il Fornitore di Wallet DEVE permettere all'Utente di rimuovere un Attestato Elet
 
 In caso di problemi di comunicazione tra i sistemi del Fornitore di Attestati Elettronici di Attributi e della Fonte Autentica o in presenza di processi amministrativi o tecnici che non consentono di fornire immediatamente l'Attestato Elettronico di Attributi, gli attori coinvolti POSSONO gestire il flusso di ottenimento in modalità differita. In questo caso, il Fornitore di Wallet DEVE garantire che:
 
-- l'Utente, dopo aver approvato la presentazione dei propri dati di identificazione personale, visualizzi un messaggio che lo invita ad attendere il momento in cui l'Attestato Elettronico di Attributi potrà essere rilasciato;
-- l'Utente venga informato dal Fornitore di Attestati Elettronici di Attributi non appena l'Attestato Elettronico di Attributi è disponibile all'ottenimento.
+- l'Utente, giunto all'ultimo step del processo, visualizzi un messaggio che lo invita ad attendere il momento in cui l'Attestato Elettronico di Attributi potrà essere rilasciato;
+- l'Utente venga informato dal Fornitore di Attestati Elettronici di Attributi non appena l'Attestato Elettronico di Attributi è disponibile.
 
 In caso di dati errati all'interno di un Attestato Elettronico di Attributi già ottenuto o in fase di ottenimento, il Fornitore di Wallet DOVREBBE garantire all'Utente un'adeguata assistenza attraverso la propria Istanza del Wallet. Per approfondimenti si rimanda alla sezione :ref:`functionalities:Assistenza Utente`.
 
@@ -402,14 +402,14 @@ Focus sugli Attestati Elettronici di Attributi
 
 Progettare e rappresentare in modo adeguato un Attestato Elettronico di Attributi è fondamentale per apportare reale valore nell’intero sistema. In questo, il ruolo della Fonte Autentica e del Fornitore di Wallet è determinante.
 
-- La Fonte Autentica è responsabile della progettazione di tutte le caratteristiche alla base dell’Attestato Elettronico di Attributi in termini di:
+La Fonte Autentica è responsabile della progettazione di tutte le caratteristiche alla base dell’Attestato Elettronico di Attributi in termini di:
 
  - **opportunità e valore percepito**: cosa l’EAA è in grado di attestare, in quali contesti d’uso e da parte di chi;
  - **facilità di comprensione**: quanto è semplice e intuitivo per chi lo utilizza e per chi lo verifica;
  - **efficacia comunicativa**: quanto è considerato riconoscibile o percepito come affidabile da parte di chi lo utilizza o verifica.
 
 
-- Il Fornitore di Wallet è responsabile della rappresentazione dell’Attestato Elettronico di Attributi in linea con:
+Il Fornitore di Wallet è responsabile della rappresentazione dell’Attestato Elettronico di Attributi in linea con:
 
  - quanto definito dalle presenti Specifiche Tecniche in ottica di coerenza di sistema e di aderenza ai principi di usabilità [LG_DESIGN] e di accessibilità [RIF_ACCESSIBILITÀ];
  - quanto veicolato dal Registro delle Fonti Autentiche e dal Catalogo delle Credenziali Digitali (vedi :ref:`registry:Infrastruttura del Registro`);
@@ -473,22 +473,21 @@ La Fonte Autentica:
   - DEVE seguire la struttura “[Acronimo] - [Nome]” in caso voglia utilizzare un acronimo unitamente al nome per esteso (es. “ANIS - Anagrafe Nazionale dell’istruzione superiore”);
   - PUÒ seguire la struttura “[Acronimo soggetto primario] - [Nome soggetto secondario]” in caso sia utile disaccoppiare l’acronimo dal nome per esteso così da aggiungere un ulteriore livello di dettaglio e favorire la riconoscibilità e il senso di affidabilità del soggetto titolare (es. “MIT - Direzione Generale per la Motorizzazione”).
 
-- PUÒ rendere disponibile il **logo della Fonte Autentica** in due versioni, una versione compatta tramite il parametro ``organization_info.logo_uri`` e una versione estesa tramite il parametro ``organization_info.logo_extended_uri``. In particolare, la Fonte Autentica:
+- PUÒ rendere disponibile il **logo della Fonte Autentica**, ossia il logo dell'ente titolare riferito al valore del parametro ``organization_info.organitazion_name``, in due versioni, una versione compatta tramite il parametro ``organization_info.logo_uri`` e una versione estesa tramite il parametro ``organization_info.logo_extended_uri``. In particolare, la Fonte Autentica:
 
   - DEVE fornire il logo in uno dei seguenti formati: ``image/png``, ``image/svg+xml`` o ``image/webp``;
-  - DEVE fornire il logo sia in versione positiva che negativa, se disponibile;
   - DEVE fornire il logo con una dimensione minima di 30 × 30 pixel e una dimensione massima di 60 x 60 pixel, nella sua versione compatta;
   - DEVE fornire il logo secondo una ratio di 1:1, nella sua versione compatta;
   - DEVE fornire un logo che non ecceda il peso massimo di 80 KB, nella sua versione compatta;
   - DEVE fornire il logo con una dimensione minima di 200 × 30 pixel e una dimensione massima di 650 × 180 pixel, nella sua versione estesa;
   - DEVE fornire un logo che non ecceda il peso massimo di 150 KB, nella sua versione estesa.
 
-- PUÒ rendere disponibile un **logo dell’EAA** tramite il parametro ``data_capabilities.logo_uri``. In particolare, la Fonte Autentica:
+- PUÒ rendere disponibile il **logo dell’origine dei dati dell'EAA**, ossia il logo dell'ente titolare o della banca dati titolare riferito al valore del parametro ``data_capabilities.data_origin`` tramite il parametro ``data_capabilities.logo_uri``. In particolare, la Fonte Autentica:
 
   - DEVE fornire il logo in uno dei seguenti formati: ``image/png``, ``image/svg+xml``, or ``image/webp``;
-  - DEVE fornire il logo sia in versione positiva che negativa, se disponibile;
-  - DEVE fornire il logo con una dimensione minima di 200 × 30 pixel e una dimensione massima di 650 x 180 pixel;
-  - DEVE fornire un logo che non ecceda il peso massimo di 150 KB.
+  - DEVE fornire il logo con una dimensione minima di 30 × 30 pixel e una dimensione massima di 60 x 60 pixel;
+  - DEVE fornire il logo secondo una ratio di 1:1;
+  - DEVE fornire un logo che non ecceda il peso massimo di 80 KB.
 
 - PUÒ definire un **colore dell'EAA** tramite il parametro ``data_capabilities.background_color``. In particolare, la Fonte Autentica:
 
@@ -521,7 +520,7 @@ Il Fornitore di Wallet:
     - Attributi II livello (opzionali)
     - Metadati
 
-  - DEVE includere il **logo della Fonte Autentica** e/o il **logo dell’EAA** specifico se forniti dalla Fonte Autentica per mezzo del :ref:`registry:Registro delle Fonti Autentiche`;
+  - DEVE includere il **logo della Fonte Autentica** e/o il **logo dell’origine dei dati dell'EAA** specifico se forniti dalla Fonte Autentica per mezzo del :ref:`registry:Registro delle Fonti Autentiche`;
 
   - DEVE garantire l’adozione del colore dell’EAA definito dalla Fonte Autentica se indicato all’interno del :ref:`registry:Registro delle Fonti Autentiche` a livello di tonalità colore (H). Il Wallet Provider PUÒ ottimizzare i valori di saturazione (S) e luminosità (B) per adattare il colore specifico ad esigenze legate all’accessibilità e/o alle scelte grafiche di prodotto della propria Soluzione Wallet. Qualora la Fonte Autentica non fornisca specifiche cromatiche, il Wallet Provider è tenuto a definire e adottare proprie scelte grafiche di default.
 
@@ -852,12 +851,11 @@ I Verificatori di Attestati Elettronici, in ogni caso, DEVONO abilitare il proce
 - **Selection Page**: ha lo scopo di mostrare all’Utente tutte le Soluzioni Wallet presenti nel Registro del Sistema IT-Wallet e permettere di scegliere con quale continuare il processo di Autenticazione;
 - **QR Code Page** (*solo per modalità cross-device*): ha lo scopo di invitare l'Utente a inquadrare il codice QR;
 - **Thank You Page**: ha lo scopo di comunicare all'Utente l'avvenuta Autenticazione;
-- **Error Page**: ha lo scopo di comunicare all'Utente eventuali errori legati al flusso di Autenticazione;
-- **Loading Page**: ha lo scopo di tenere informato l'Utente sull'operazione in corso a backend tra uno step e l'altro del flusso. 
+- **Error Page**: ha lo scopo di comunicare all'Utente eventuali errori legati al flusso di Autenticazione.
 
 Tali pagine DEVONO prevedere i seguenti elementi trasversali ricorrenti, in continuità con l'Identità Visiva del Touchpoint del Verificatore di Attestati Elettronici:
 
-- un **header e/o un subheader**, da personalizzare, che permette all'Utente di tornare alla pagina precedente e avere contezza dell'ente di provenienza;
+- un **header e/o un subheader**, che permette all'Utente di tornare alla pagina precedente;
 - un **footer** che include l'informativa privacy, le note legali e la Dichiarazione di Accessibilità, ove previsto da normativa.
 
 Di seguito invece gli elementi specifici caratteristici delle diverse pagine.
@@ -903,7 +901,7 @@ La Selection Page è la pagina su cui atterra l'Utente dopo che ha scelto di Aut
   Questa sezione descrive come visualizzare la Selection Page come parte di un processo di Autenticazione. La stessa pagina DOVREBBE essere utilizzata anche dai Verificatori di Attestati Elettronici durante la presentazione e da terze parti che supportano il Credential Offer per abilitare l'opzione di selezione della Soluzione Wallet. Ulteriori dettagli sono forniti in :ref:`remote-flow:Flusso Remoto` e :ref:`credential-issuance-low-level:Flusso Credential Offer`.
 
 
-Il Verificatore di Attestati Elettronici DEVE implementare la Selection Page come resa disponibile nelle :ref:`official-resources:Risorse Ufficiali`, personalizzando gli elementi trasversali header e/o subheader con il proprio logo.
+Il Verificatore di Attestati Elettronici DEVE implementare la Selection Page resa disponibile nelle :ref:`official-resources:Risorse Ufficiali`.
 
 .. only:: format_html
 
@@ -968,7 +966,7 @@ Il Verificatore di Attestati Elettronici PUÒ inserire un componente testuale pe
 
 La QR Code Page è la pagina su cui atterra l'Utente che ha scelto l'Autenticazione tramite il Sistema IT-Wallet in un flusso cross-device, e ha lo scopo di invitare l'Utente a scannerizzare, con la propria Istanza del Wallet o con la fotocamera del proprio dispositivo, il codice QR generato.
 
-Il Verificatore di Attestati Elettronici DEVE implementare la QR Code Page (flusso cross-device) come resa disponibile nelle :ref:`official-resources:Risorse Ufficiali`, personalizzando gli elementi trasversali header e/o subheader con il proprio logo.
+Il Verificatore di Attestati Elettronici DEVE implementare la QR Code Page (flusso cross-device) resa disponibile nelle :ref:`official-resources:Risorse Ufficiali`.
 
 .. only:: format_html
 
@@ -1009,7 +1007,7 @@ Inoltre, nel rispetto di [RIF_ACCESSIBILITÁ], relativamente al codice QR, il Ve
 
 La Thank You Page è la pagina sui cui l'Utente atterra una volta concluso il processo di Autenticazione attraverso la propria Istanza del Wallet e ha l'obiettivo di informare l’Utente sull’avvenuta Autenticazione.
 
-Il Verificatore di Attestati Elettronici DEVE implementare la Thank You Page come resa disponibile nelle :ref:`official-resources:Risorse Ufficiali`, personalizzando gli elementi trasversali header e/o subheader con il proprio logo.
+Il Verificatore di Attestati Elettronici DEVE implementare la Thank You Page resa disponibile nelle :ref:`official-resources:Risorse Ufficiali`.
 
 .. only:: format_html
 
@@ -1038,7 +1036,7 @@ Il Verificatore di Attestati Elettronici che implementa la pagina:
 
 La pagina di errore rappresenta quella tipologia di pagina su cui l'Utente atterra in caso di errori nel corso del flusso di Autenticazione, e ha lo scopo di comunicare all'Utente la natura di tali errori (es. errore tecnico, assenza di rete, malfunzionamento dell'Istanza del Wallet, consenso alla presentazione dei dati negato etc.) e di presentare le azioni che l'Utente può intraprendere. Per approfondimenti sulle casistiche di errore si rimanda alla sezione :ref:`functionalities:Gestione degli errori`.
 
-Il Verificatore di Attestati Elettronici DEVE implementare la Error Page come resa disponibile nelle :ref:`official-resources:Risorse Ufficiali`, personalizzando gli elementi trasversali header e/o subheader con il proprio logo.
+Il Verificatore di Attestati Elettronici DEVE implementare la Error Page resa disponibile nelle :ref:`official-resources:Risorse Ufficiali`.
 
 .. only:: format_html
 
@@ -1062,26 +1060,6 @@ Il Verificatore di Attestati Elettronici che implementa la pagina:
 - DEVE includere gli elementi propri dell'Identità Visiva del Sistema IT-Wallet, tra cui il Logo e un'icona o altro elemento grafico che aiuti a veicolare la natura dell'errore;
 - DEVE assicurare che i copy presenti nella pagina rispecchino quelli riportati nelle :ref:`official-resources:Risorse Ufficiali`;
 - DEVE prevedere una o più Call to Action che invitino l'Utente a intraprendere le azioni previste (es. riprova, contatta l'assistenza, etc.).
-
-
-**Loading Page**
-La Loading Page è la pagina che l'Utente vede quando il passaggio tra uno step e il successivo richiede del tempo a backend che equivale a tempo di attesa per l'Utente. Ad esempio tra la presentazione dei propri dati personali sull'IT-Wallet e la verifica degli stessi sulla pagina del servizio del Verificatore di Attestati Elettronici.
-
-Il Verificatore di Attestati Elettronici DEVE implementare la Loading Page resa disponibile nelle :ref:`official-resources:Risorse Ufficiali`.
-
-.. only:: format_html
-
-  .. figure:: ./images/svg/loading-page.svg
-     :alt: Loading Page
-     :width: 100%
-     :align: center
-
-     Loading Page
-
-Il Verificatore di Attestati Elettronici che implementa la pagina:
-
-- DEVE includere gli elementi propri dell'Identità Visiva del Sistema IT-Wallet, tra cui il Logo e un'icona o altro elemento grafico che aiuti a veicolare la natura dell'operazione;
-- DEVE assicurare che i copy presenti nella pagina siano in linea con il tono di voce degli altri asset riportati nelle :ref:`official-resources:Risorse Ufficiali`.
 
 
 Authentication Button
@@ -1530,8 +1508,22 @@ Errori di presentazione degli Attestati Elettronici
     - Attore responsabile
   * - L'Utente non possiede all'interno della propria Istanza del Wallet gli Attributi contenuti in uno o più Attestati Elettronici richiesti per la fruizione di un determinato servizio
     - Fornitore di Wallet
-  * - I servizi del Fornitore di Wallet e/o del Verificatore di Attestati Elettronici non rispondono (e.g. errori tecnici o assenza connessione)
+  * - L'Utente rifiuta la presentazione degli Attributi contenuti in uno o più Attestati Elettronici richiesti per la fruizione di un determinato servizio 
     - Fornitore di Wallet, Verificatore di Attestati Elettronici
+  * - Uno o più Attestati Elettronici che contengono gli Attributi richiesti dal Verificatore di Attestati Elettronici sono scaduti o in stato non valido 
+    - Fornitore di Wallet
+  * - I servizi del Fornitore di Wallet e/o del Verificatore di Attestati Elettronici non rispondono (e.g. errori tecnici, timeout, la chiamata http non va a buon fine, generico invalid request o assenza connessione)
+    - Fornitore di Wallet, Verificatore di Attestati Elettronici
+  * - Il codice QR non è valido (solo cross-device) 
+    - Fornitore di Wallet
+  * - L’Utente non ha l’Istanza del Wallet installata o ce l’ha installata ma non è valida (solo se tra i dati richiesti c’è il PID)  
+    - Fornitore di Wallet
+  * - Il Verificatore di Attestati Elettronici non è registrato nell’Infrastruttura di Trust   
+    - Fornitore di Wallet
+  * - Il Verificatore di Attestati Elettronici restituisce un KO sul request object (request object non conforme, DCQL query non conforme, la firma del request object non è conforme, non è possibile verificare in modo sicuro la risposta dell'Istanza del Wallet)
+    - Verificatore di Attestati Elettronici
+  * - La sessione di Autenticazione non è valida (e.g. non più disponibile, già usata o collegamento di ritorno non valido)
+    - Verificatore di Attestati Elettronici
 
 Errori di gestione degli Attestati Elettronici
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

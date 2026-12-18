@@ -235,62 +235,6 @@ A non-normative example of a localization bundle output is given below:
 
 Localization bundles MUST be available at the URI composed by appending the locale code and ``.json`` to the ``localization.base_uri`` value (e.g., ``https://trust-registry.eid-wallet.example.it/.well-known/l10n/claims/it.json``).
 
-Claim naming rules
-^^^^^^^^^^^^^^^^^^
-
-Before defining a new claim for an Electronic Attestation of Attributes, the Claim Registry MUST be consulted to determine whether a claim representing the same semantic concept already exists. An existing claim MUST be reused whenever it has the required meaning if there are no external standards.
-
-When a suitable claim is not available in the Claim Registry and there are no specific external standard (e.g IANA registry for SD-JWT VC, ISO 18013-5 for mdoc-cbor), a new claim name MUST comply with the following rules:
-
-1. **The claim name MUST use ``snake_case``**: it MUST contain only lowercase words separated by underscores. Camel case and hyphens MUST NOT be used.
-
-    The following examples illustrate compliant (✓) and non-compliant (✗) claim names:
-
-    -   ✓ degree_level
-    -   ✓ graduation_date
-    -   ✗ DegreeLevel (CamelCase)
-    -   ✗ degree-level (hyphen)
-    -   ✗ DEGREE_LEVEL (uppercase)
-
-2. **The claim name MUST be in English**. The semantic description and the label displayed in the user interface MUST be provided at least in Italian.
-
-    The following examples illustrate compliant (✓) and non-compliant (✗) claim names:
-
-    -   ✓ graduation_date → Label UI: 'Data conseguimento'
-    -   ✓ institution_name → Label UI: 'Istituto'
-    -   ✗ data_laurea (Italian name)
-    -   ✗ denominazione_corso (Italian name)
-
-3. **A claim MUST represent one semantic concept only**. Correlated information MUST be represented by separate claims or by properties of a structured object, as appropriate.
-
-    The following examples illustrate compliant (✓) and non-compliant (✗) claim names:
-
-    -   ✓ given_name + family_name (separate claims)
-    -   ✓ place_of_birth: { country, region, locality } (structured object)
-    -   ✗ full_name (aggregation of two distinct pieces of information)
-    -   ✗ birth_info: '1990-01-01 Roma' (composite string)
-
-4. **A domain prefix MUST be added when the claim is specific to a vertical domain. A prefix MUST NOT be added to a generic claim that can be reused across domains**.
-
-    The following examples illustrate compliant (✓) and non-compliant (✗) claim names:
-  
-    -   ✓ edu_degree_level (education domain)
-    -   ✓ badge_type (work/access domain)
-    -   ✓ email_address (generic, no prefix)
-    -   ✓ tax_id_code (universal, no prefix)
-
-5. **Claims MUST always be written in their entirety, except for acronyms and initialisms established by applicable technical standards**.
-
-    The following examples illustrate compliant (✓) and non-compliant (✗) claim names:
-  
-    -   ✓ institution_name
-    -   ✓ graduation_date
-    -   ✓ tax_id_code (standard acronym)
-    -   ✗ inst_name
-    -   ✗ grad_dt
-
-An alias MAY be associated with a claim already present in the Claim Registry. The alias MUST resolve to the registered claim and MUST NOT alter its canonical name or semantic meaning.
-
 Authentic Source Registry
 -------------------------
 
@@ -1081,7 +1025,7 @@ Digital Credentials Catalog contents is secured in a JWS that contains the follo
      - **Description**
      - **Reference**
    * - **typ**
-     - REQUIRED. It MUST be set to ``it-wallet-credential-catalog+jwt``.
+     - REQUIRED. It MUST be set to ``JOSE``.
      - [:rfc:`7515` Section 4.1.9].
    * - **alg**
      - REQUIRED. A digital signature algorithm identifier such as per IANA "JSON Web Signature and Encryption Algorithms" registry. It MUST be one of the supported algorithms in Section :ref:`algorithms:Cryptographic Algorithms` and MUST NOT be set to ``none`` or with a symmetric algorithm (MAC) identifier.
@@ -1091,6 +1035,9 @@ Digital Credentials Catalog contents is secured in a JWS that contains the follo
      - [:rfc:`7515` Section 4.1.4].
    * - **x5c**
      - OPTIONAL. Contains the X.509 public key Certificate or Certificate chain [:rfc:`5280`] corresponding to the key used to digitally sign the JWS. When the header parameter `kid` value is present, it MUST refer to the same leaf's cryptographic public key used with the X.509 Certificate.
+     - [:rfc:`7515` Section 4.1.6.].
+   * - **cty**
+     - REQUIRED. It MUST be set to ``application/json``.
      - [:rfc:`7515` Section 4.1.6.].
 
 The JWS payload contains the following parameters:
@@ -1103,7 +1050,7 @@ The JWS payload contains the following parameters:
    * - **Field Name**
      - **Description**
    * - **id**
-     - REQUIRED. Unique identifier of the Digital Credentials Catalog (e.g., ``urn:credential-catalog:it-wallet``). It is retained for backward compatibility with previous implementations.
+     - REQUIRED. Unique identifier of the Digital Credentials Catalog (e.g., ``urn:credential-catalog:it-wallet``).
    * - **version**
      - REQUIRED. Version of the Digital Credential Catalog format.
    * - **last_modified**

@@ -398,7 +398,7 @@
 <li><p>The <code class="docutils literal notranslate"><span class="pre">client_data</span></code> MUST be reconstructed using the <code class="docutils literal notranslate"><span class="pre">nonce</span></code> and their respective thumbprint JWKs <code class="docutils literal notranslate"><span class="pre">[key_pub_1,...,key_pub_n]</span></code>. The <code class="docutils literal notranslate"><span class="pre">hardware_signature</span></code> parameter value is then validated using the registered Cryptographic Hardware Key's public key associated with the Wallet Instance (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-optional-testcases"><span class="std std-ref">WP_143e</span></a>).</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">integrity_assertion</span></code> MUST be validated according to the device manufacturer's guidelines. The specific checks performed by the Wallet Provider are detailed in the operating system manufacturer's documentation (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-optional-testcases"><span class="std std-ref">WP_143f</span></a>).</p></li>
 <li><p>The device in use MUST be free of known security flaws and meet the minimum security requirements defined by the Wallet Provider.</p></li>
-<li><p>The opaque identifier in the <code class="docutils literal notranslate"><span class="pre">iss</span></code> parameter MUST identify the Wallet Instance (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-optional-testcases"><span class="std std-ref">WP_143g</span></a>).</p></li>
+<li><p>The URL in the <code class="docutils literal notranslate"><span class="pre">iss</span></code> parameter MUST match the Wallet Provider's URL identifier (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-optional-testcases"><span class="std std-ref">WP_143g</span></a>).</p></li>
 </ol>
 </div></blockquote>
 <p>Upon successful completion of all checks, the Wallet Provider issues a Key Attestation valid for at least one month.</p>
@@ -464,7 +464,7 @@
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 15/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 18/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

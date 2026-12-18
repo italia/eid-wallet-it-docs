@@ -459,8 +459,8 @@
 <p>The Wallet Provider MUST allow the User to remove an Electronic Attestation of Attributes through their Wallet Instance at any moment. In case of absence of the device where the Wallet Instance was activated, the Wallet Provider MUST allow the User to deactivate the entire Wallet Instance through a specific Touchpoint. In addition, the Electronic Attestation of Attributes Providers SHOULD allow the User to revoke the issued Digital Credentials through specific Touchpoints. For more details, please refer to the <a class="reference internal" href="#deactivation-of-the-wallet-instance"><span class="std std-ref">Deactivation of the Wallet Instance</span></a> and <a class="reference internal" href="#management-of-electronic-attestations"><span class="std std-ref">Management of Electronic Attestations</span></a> sections.</p>
 <p>In the event of communication issues between the systems of the Electronic Attestation of Attributes Provider and the Authentic Source, or if administrative or technical processes prevent the immediate issuance of the Electronic Attestation of Attributes, the actors involved MAY support a deferred issuance process. In this case the Wallet Provider MUST guarantee that:</p>
 <ul class="simple">
-<li><p>After approving the presentation of their personal identification data, the User views a message prompting them to wait until the Electronic Attestation of Attributes can be issued.</p></li>
-<li><p>The User is informed by the Electronic Attestation of Attributes Provider once the Electronic Attestation of Attributes becomes available for issuance.</p></li>
+<li><p>Upon reaching the final step of the process, the User visualizes a message prompting them to wait until the Electronic Attestation of Attributes can be issued.</p></li>
+<li><p>The User is informed by the Electronic Attestation of Attributes Provider once the Electronic Attestation of Attributes becomes available.</p></li>
 </ul>
 <p>If the User encounters incorrect data in an already obtained or in-progress Electronic Attestation of Attributes, the Wallet Provider SHOULD guarantee the User appropriate assistance via their Wallet Instance. For more information, please refer to the <a class="reference internal" href="#user-assistance"><span class="std std-ref">User Assistance</span></a> section.</p>
 <p>In case of errors using the Wallet Instance, the Wallet Provider MUST guarantee that the User receives consistent messages that inform them and guide them toward resolving the issue. For further details, please refer to the <a class="reference internal" href="#error-management"><span class="std std-ref">Error Management</span></a> section.</p>
@@ -527,9 +527,7 @@
 <section id="focus-on-electronic-attestations-of-attributes">
 <h3><span class="section-number">5.4.3. </span>Focus on Electronic Attestations of Attributes<a class="headerlink" href="#focus-on-electronic-attestations-of-attributes" title="Link to this heading">¶</a></h3>
 <p>Designing and implementing an Electronic Attestation of Attributes properly is essential to bring real value to the entire system. In this regard, the role of the Authentic Source and the Wallet Provider is crucial.</p>
-<ul class="simple">
-<li><p>The Authentic Source is responsible for designing all the core features of the Electronic Attestation of Attributes in terms of:</p></li>
-</ul>
+<p>The Authentic Source is responsible for designing all the core features of the Electronic Attestation of Attributes in terms of:</p>
 <blockquote>
 <div><ul class="simple">
 <li><p><strong>opportunity and perceived value</strong>: what the EAA can attest, in which contexts of use and by whom;</p></li>
@@ -537,9 +535,7 @@
 <li><p><strong>communicative effectiveness</strong>: how recognizable or reliable it is perceived to be by those who use or verify it.</p></li>
 </ul>
 </div></blockquote>
-<ul class="simple">
-<li><p>The Wallet Provider is responsible for presenting the Electronic Attestation of Attributes in accordance with:</p></li>
-</ul>
+<p>The Wallet Provider is responsible for presenting the Electronic Attestation of Attributes in accordance with:</p>
 <blockquote>
 <div><ul class="simple">
 <li><p>the provisions set out in these Technical Specifications, with a view to ensuring system consistency and adherence to the principles of usability [GL_DESIGN] and accessibility [REF_ACCESSIBILITY];</p></li>
@@ -604,10 +600,9 @@
 <li><p>MAY follow the structure “[Primary entity acronym] - [Secondary entity name]” if it is useful to separate the acronym from the full name in order to add a further level of detail and enhance the recognisability and sense of reliability of the entity in charge (e.g. “MIT - General Directorate for Motor Vehicles”).</p></li>
 </ul>
 </li>
-<li><p>MAY provide the <strong>Authentic Source’s logo</strong> in two versions, a compact version via the <code class="docutils literal notranslate"><span class="pre">organization_info.logo_uri</span></code> parameter and an extended version via the <code class="docutils literal notranslate"><span class="pre">organization_info.logo_extended_uri</span></code> parameter. In particular, the Authentic Source:</p>
+<li><p>MAY provide the <strong>Authentic Source’s logo</strong>, meaning the logo of the owning entity referred to the value of the <code class="docutils literal notranslate"><span class="pre">organization_info.organization_name</span></code> parameter, in two versions, a compact version via the <code class="docutils literal notranslate"><span class="pre">organization_info.logo_uri</span></code> parameter and an extended version via the <code class="docutils literal notranslate"><span class="pre">organization_info.logo_extended_uri</span></code> parameter. In particular, the Authentic Source:</p>
 <ul>
 <li><p>MUST provide the logo only in one of the following formats: <code class="docutils literal notranslate"><span class="pre">image/png</span></code>, <code class="docutils literal notranslate"><span class="pre">image/svg+xml</span></code>, or <code class="docutils literal notranslate"><span class="pre">image/webp</span></code>;</p></li>
-<li><p>MUST provide the logo in both a positive and a negative version, if available;</p></li>
 <li><p>MUST provide the logo with a minimum size of 30 × 30 pixels and a maximum size of 60 x 60 pixels, in its compact version;</p></li>
 <li><p>MUST provide the logo with an aspect ratio of 1:1, in its compact version;</p></li>
 <li><p>MUST provide the logo which does not exceed the maximum file size of 80 KB, in its compact version;</p></li>
@@ -615,12 +610,12 @@
 <li><p>MUST provide the logo which does not exceed the maximum file size of 150 KB, in its extended version.</p></li>
 </ul>
 </li>
-<li><p>MAY provide a distinctive <strong>EAA logo</strong> via the <code class="docutils literal notranslate"><span class="pre">data_capabilities.logo_uri</span></code> parameter. In particular, the Authentic Source:</p>
+<li><p>MAY provide the logo of the <strong>EAA data origin</strong>, meaning the logo of the owning entity or database specified by the value <code class="docutils literal notranslate"><span class="pre">data_capabilities.data_origin</span></code> parameter, via the <code class="docutils literal notranslate"><span class="pre">data_capabilities.logo_uri</span></code> parameter. In particular, the Authentic Source:</p>
 <ul>
 <li><p>MUST provide the logo only in one of the following formats: <code class="docutils literal notranslate"><span class="pre">image/png</span></code>, <code class="docutils literal notranslate"><span class="pre">image/svg+xml</span></code>, or <code class="docutils literal notranslate"><span class="pre">image/webp</span></code>;</p></li>
-<li><p>MUST provide the logo in both a positive and a negative version, if available;</p></li>
-<li><p>MUST provide the logo with a minimum size of 200 × 30 pixels and a maximum size of 650 × 180 pixels;</p></li>
-<li><p>MUST provide the logo with a maximum file size of 150 KB.</p></li>
+<li><p>MUST provide the logo with a minimum size of 30 × 30 pixels and a maximum size of 60 × 60 pixels;</p></li>
+<li><p>MUST provide the logo with an aspect ratio of 1:1;</p></li>
+<li><p>MUST provide the logo with a maximum file size of 80 KB.</p></li>
 </ul>
 </li>
 <li><p>MAY define a distinctive <strong>EAA color</strong> to be associated with a specific EAA via the <code class="docutils literal notranslate"><span class="pre">data_capabilities.background_color</span></code> parameter. The aim is to characterise the EAA, making it recognisable to the User, particularly in cases where the intention is to give a new EAA a strong identity or to maintain consistency with a corresponding physical document (e.g., consider the italian driving licence and its distinctive pink colour). In particular, the Authentic Source:</p>
@@ -658,7 +653,7 @@
 <li><p>Metadata.</p></li>
 </ul>
 </li>
-<li><p>MUST include the <strong>Authentic Source’s logo</strong> and/or the specific <strong>EAA logo</strong> if provided by the Authentic Source through the <a class="reference internal" href="registry.html#authentic-source-registry"><span class="std std-ref">Authentic Source Registry</span></a>;</p></li>
+<li><p>MUST include the <strong>Authentic Source’s logo</strong> and/or the <strong>EAA data origin logo</strong> if provided by the Authentic Source through the <a class="reference internal" href="registry.html#authentic-source-registry"><span class="std std-ref">Authentic Source Registry</span></a>;</p></li>
 <li><p>MUST ensure the adoption of the <strong>EAA color</strong> defined by the Authentic Source, if specified within the <a class="reference internal" href="registry.html#authentic-source-registry"><span class="std std-ref">Authentic Source Registry</span></a>, at the hue (H) level. The Wallet Provider MAY optimize saturation (S) and brightness (B) values to adapt the specific color to accessibility requirements and/or to the graphical design choices of its Wallet Solution. If the Authentic Source does not provide color specifications, the Wallet Provider is required to define and adopt its own default graphical choices.</p></li>
 </ul>
 </li>
@@ -811,12 +806,11 @@
 <li><p><strong>Selection Page</strong>: shows the User all the Wallet Solutions available in the IT-Wallet System Register and let them choose which one to continue the Authentication process with;</p></li>
 <li><p><strong>QR Code Page</strong> (<em>cross-device only</em>): prompts the User to scan a QR code;</p></li>
 <li><p><strong>Thank You Page</strong>: confirms the successful Authentication;</p></li>
-<li><p><strong>Error Page</strong>: displays error messages related to the Authentication process;</p></li>
-<li><p><strong>Loading Page</strong>: keeps the user informed about the backend operation taking place between one step and the next in the flow.</p></li>
+<li><p><strong>Error Page</strong>: displays error messages related to the Authentication process.</p></li>
 </ul>
 <p>Each of these pages MUST include the following recurring elements, in line with the Visual Identity of the Relying Party's Touchpoint:</p>
 <ul class="simple">
-<li><p>A <strong>header and/or subheader</strong>, to customize, allowing Users to navigate back to the previous page and see where they came from.</p></li>
+<li><p>A <strong>header and/or subheader</strong> allowing Users to navigate back to the previous page.</p></li>
 <li><p>A <strong>footer</strong> including the privacy policy, legal notice, and accessibility statement, where required by current regulations.</p></li>
 </ul>
 <p>Specific requirements for each individual page are detailed below.</p>
@@ -843,7 +837,7 @@
 <p class="admonition-title">Note</p>
 <p>This section describes the display of a Selection Page as part of the Authentication process use case. The same page SHOULD be used also by the Relying Parties during presentation and by third parties offering the Credential Offer to enable the Wallet Solution selection option. Further details are provided in <a class="reference internal" href="remote-flow.html#remote-flow"><span class="std std-ref">Remote Flow</span></a> and <a class="reference internal" href="credential-issuance-low-level.html#credential-offer-flow"><span class="std std-ref">Credential Offer Flow</span></a>.</p>
 </div>
-<p>The Relying Party MUST implement the Selection Page as provided in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>, customizing the recurring header and/or subheader elements with its logo.</p>
+<p>The Relying Party MUST implement the Selection Page made available in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>.</p>
 <figure class="align-center" id="id142">
 <a class="reference internal image-reference" href="_images/selection-page.svg"><img alt="Selection Page" src="_images/selection-page.svg" style="width: 100%;" /></a>
 <figcaption>
@@ -863,7 +857,7 @@
 <p>The Relying Party MAY also include a text component on the Selection Page to promote the Authentication mode via IT-Wallet, which links back to the IT-Wallet System's official website, as represented in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>.</p>
 <p><strong>QR Code Page (cross-device only)</strong></p>
 <p>The QR Code Page is presented to the User who selects IT-Wallet System Authentication within a cross-device process. Its purpose is to prompt the User to scan the generated QR code using their Wallet Instance or the camera of their device.</p>
-<p>Relying Parties MUST implement the QR Code Page (cross-device) as provided in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>, customizing the recurring header and/or subheader elements with its logo.</p>
+<p>Relying Parties MUST implement the QR Code Page (cross-device) provided in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>.</p>
 <figure class="align-center" id="id147">
 <a class="reference internal image-reference" href="_images/QR-page.svg"><img alt="QR Code Page" src="_images/QR-page.svg" style="width: 100%;" /></a>
 <figcaption>
@@ -889,7 +883,7 @@
 </ul>
 <p><strong>Thank You Page</strong></p>
 <p>The Thank You Page is displayed after the User completes the Authentication process via their Wallet Instance. Its purpose is to inform the User about the successful Authentication.</p>
-<p>Relying Parties MUST implement the Thank You Page as provided in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>, customizing the recurring header and/or subheader elements with its logo.</p>
+<p>Relying Parties MUST implement the Thank You Page provided in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>.</p>
 <figure class="align-center" id="id149">
 <a class="reference internal image-reference" href="_images/thank-you-page.svg"><img alt="Thank You Page" src="_images/thank-you-page.svg" style="width: 100%;" /></a>
 <figcaption>
@@ -904,7 +898,7 @@
 </ul>
 <p><strong>Error Page</strong></p>
 <p>The Error Page is displayed when an issue occurs during the Authentication process. Its purpose is to inform the User about the nature of the error (e.g., technical issue, network issues, Wallet Instance malfunction, denied data sharing, etc.) and to present the available next steps. For further details, refer to the <a class="reference internal" href="#error-management"><span class="std std-ref">Error Management</span></a> section.</p>
-<p>Relying Parties MUST implement the Error Page as provided in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>, customizing the recurring header and/or subheader elements with its logo.</p>
+<p>Relying Parties MUST implement the Error Page provided in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>.</p>
 <figure class="align-center" id="id151">
 <a class="reference internal image-reference" href="_images/error-page.svg"><img alt="Error Page" src="_images/error-page.svg" style="width: 100%;" /></a>
 <figcaption>
@@ -916,20 +910,6 @@
 <li><p>MUST include the Visual Identity elements of the IT-Wallet System, including the logo and an icon or graphical element that conveys the type of error;</p></li>
 <li><p>MUST ensure that the copy on the page mirrors that reported in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>;</p></li>
 <li><p>MUST include one or more Call To Action guiding the User toward the appropriate next step (e.g., retry, contact support, etc.).</p></li>
-</ul>
-<p><strong>Loading Page</strong>
-The Loading Page is the page the User sees when the transition from one step to the next in the flow takes time on the backend, which results in a waiting time for the User. For example, between presenting their personal data on the IT-Wallet Solution and verifying that information on the Relying Party's service page.</p>
-<p>Relying Parties MUST implement the Loading Page provided in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>.</p>
-<figure class="align-center" id="id153">
-<a class="reference internal image-reference" href="_images/loading-page.svg"><img alt="Loading Page" src="_images/loading-page.svg" style="width: 100%;" /></a>
-<figcaption>
-<p><span class="caption-number">Fig. 5.58 </span><span class="caption-text">Loading Page</span><a class="headerlink" href="#id153" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
-<p>The Relying Party implementing the page:</p>
-<ul class="simple">
-<li><p>MUST include the Visual Identity elements of the IT-Wallet System, including the logo and an icon or graphical element that conveys the type of operation;</p></li>
-<li><p>MUST ensure that the copy on the page is aligned to the tone of voice of the assets reported in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a>.</p></li>
 </ul>
 <section id="authentication-button">
 <h5><span class="section-number">5.5.2.1.1. </span>Authentication Button<a class="headerlink" href="#authentication-button" title="Link to this heading">¶</a></h5>
@@ -947,17 +927,17 @@ The Loading Page is the page the User sees when the transition from one step to 
 <li><p>Where space allows and/or the context requires it, the Authentication Button SHOULD be accompanied by a descriptive text: &quot;IT-Wallet is the Italian digital wallet system that allows you to authenticate online and access public and private services quickly and securely, using the data, documents, and attestations you can obtain digitally in one of the participating wallets.&quot;.</p></li>
 </ul>
 <p>Below are some non-mandatory examples of Authentication Button layout:</p>
-<figure class="align-center" id="id154">
+<figure class="align-center" id="id153">
 <a class="reference internal image-reference" href="_images/authentication-button-layout.svg"><img alt="Variants of Authentication Button layout" src="_images/authentication-button-layout.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.59 </span><span class="caption-text">Variants of Authentication Button layout</span><a class="headerlink" href="#id154" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.58 </span><span class="caption-text">Variants of Authentication Button layout</span><a class="headerlink" href="#id153" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>The integration of the Authentication Button within the Discovery Page may vary depending on the page layout. Below are illustrative, non-exhaustive examples of Discovery Pages using grid, tab, and list layouts, respectively.</p>
-<figure class="align-center" id="id156">
+<figure class="align-center" id="id155">
 <a class="reference internal image-reference" href="_images/discovery-page-layouts.svg"><img alt="Examples of Discovery Page layouts: grid, tab, and list" src="_images/discovery-page-layouts.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.61 </span><span class="caption-text">Examples of Discovery Page layouts: grid, tab, and list</span><a class="headerlink" href="#id156" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.60 </span><span class="caption-text">Examples of Discovery Page layouts: grid, tab, and list</span><a class="headerlink" href="#id155" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>For further details on the use of the Authentication Button, please refer to the <a class="reference internal" href="#authentication"><span class="std std-ref">Authentication</span></a> section.</p>
@@ -970,22 +950,22 @@ The Loading Page is the page the User sees when the transition from one step to 
 <p>The Official Resource of the Authentication Button is available in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a> of these Technical Specification.</p>
 <p><strong>&quot;Login with IT-Wallet&quot; button – svg</strong>
 For further information on the Authentication button refer to the Brand Manual, indicated in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a> section. The Authentication button Official Resource is available in the <a class="reference internal" href="official-resources.html#official-resources"><span class="std std-ref">Official Resources</span></a> section of these Technical Specifications.</p>
-<figure class="align-center" id="id158">
+<figure class="align-center" id="id157">
 <a class="reference internal image-reference" href="_images/Authentication-button-ENG_size_variants.svg"><img alt="Authentication button in its dimension variants" src="_images/Authentication-button-ENG_size_variants.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.63 </span><span class="caption-text">Example of Authentication button in its dimension variants</span><a class="headerlink" href="#id158" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.62 </span><span class="caption-text">Example of Authentication button in its dimension variants</span><a class="headerlink" href="#id157" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<figure class="align-center" id="id160">
+<figure class="align-center" id="id159">
 <a class="reference internal image-reference" href="_images/IT-Wallet-Authentication-Button-ENG-Fixed-Justified.svg"><img alt="Authentication button fixed justified" src="_images/IT-Wallet-Authentication-Button-ENG-Fixed-Justified.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.65 </span><span class="caption-text">Authentication button fixed justified</span><a class="headerlink" href="#id160" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.64 </span><span class="caption-text">Authentication button fixed justified</span><a class="headerlink" href="#id159" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<figure class="align-center" id="id162">
+<figure class="align-center" id="id161">
 <a class="reference internal image-reference" href="_images/IT-Wallet-Authentication-Button-ENG-Fixed-Centered.svg"><img alt="Authentication button fixed centered" src="_images/IT-Wallet-Authentication-Button-ENG-Fixed-Centered.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.67 </span><span class="caption-text">Authentication button fixed centered</span><a class="headerlink" href="#id162" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.66 </span><span class="caption-text">Authentication button fixed centered</span><a class="headerlink" href="#id161" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1113,10 +1093,10 @@ For further information on the Authentication button refer to the Brand Manual, 
 <li><p>The User sees specific Call To Action buttons in the Detail View to delete the Electronic Attestation or update it if no longer valid.</p></li>
 </ul>
 <p>The flow is shown below with illustrative wireframes.</p>
-<figure class="align-default" id="id164">
+<figure class="align-default" id="id163">
 <a class="reference internal image-reference" href="_images/Update-EAA.svg"><img alt="Example of User Experience in Updating an Electronic Attestation" src="_images/Update-EAA.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.69 </span><span class="caption-text">Example of User Experience in Updating an Electronic Attestation.</span><a class="headerlink" href="#id164" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.68 </span><span class="caption-text">Example of User Experience in Updating an Electronic Attestation.</span><a class="headerlink" href="#id163" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <section id="revocation-of-electronic-attestations">
@@ -1149,10 +1129,10 @@ For further information on the Authentication button refer to the Brand Manual, 
 - The User reviews all information relevant to the action being performed and either gives their consent to proceed or denies consent to cancel the operation;
 - The User sees the successful outcome of the revocation.</p>
 <p>The flow is shown below with illustrative wireframes.</p>
-<figure class="align-center" id="id166">
+<figure class="align-center" id="id165">
 <a class="reference internal image-reference" href="_images/Revocation-EAA-from-wallet-1.svg"><img alt="Example of User Experience in Revoking an Electronic Attestation" src="_images/Revocation-EAA-from-wallet-1.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.71 </span><span class="caption-text">Example of User Experience in Revoking an Electronic Attestation</span><a class="headerlink" href="#id166" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.70 </span><span class="caption-text">Example of User Experience in Revoking an Electronic Attestation</span><a class="headerlink" href="#id165" title="Link to this image">¶</a></p>
 <div class="legend">
 <p>Example of User Experience in Revoking an Electronic Attestation.</p>
 </div>
@@ -1219,10 +1199,10 @@ For further information on the Authentication button refer to the Brand Manual, 
 <p>Once the Wallet Instance is reactivated, Electronic Attestations of Attributes can be re-obtained by starting the issuance or restore process again. For more details, please refer to sections <a class="reference internal" href="#issuance-of-electronic-attestations-of-attributes"><span class="std std-ref">Issuance of Electronic Attestations of Attributes</span></a> and <a class="reference internal" href="#backup-and-restore-of-electronic-attestation-of-attributes"><span class="std std-ref">Backup and Restore of Electronic Attestation of Attributes</span></a>.</p>
 <p>In case of errors using the Wallet Instance, the Wallet Provider MUST guarantee that the User receives consistent messages that inform them and guide them toward resolving the issue. For more details, please refer to the <a class="reference internal" href="#error-management"><span class="std std-ref">Error Management</span></a> section.</p>
 <p>The flow is shown below with illustrative wireframes.</p>
-<figure class="align-default" id="id168">
+<figure class="align-default" id="id167">
 <a class="reference internal image-reference" href="_images/wallet-deactivation.svg"><img alt="Example of User Experience in Deactivating a Wallet Instance" src="_images/wallet-deactivation.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.73 </span><span class="caption-text">Example of User Experience in Deactivating a Wallet Instance.</span><a class="headerlink" href="#id168" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.72 </span><span class="caption-text">Example of User Experience in Deactivating a Wallet Instance.</span><a class="headerlink" href="#id167" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1320,10 +1300,31 @@ For further information on the Authentication button refer to the Brand Manual, 
 </thead>
 <tbody>
 <tr class="row-even"><td><p>The User does not hold the required Attributes contained in one or more Electronic Attestations within their Wallet Instance to access a specific service</p></td>
-<td><p>Wallet Instance</p></td>
+<td><p>Wallet Provider</p></td>
 </tr>
-<tr class="row-odd"><td><p>The Wallet Provider's services or the Relying Party's services are unresponsive (e.g. technical errors or lack of connection)</p></td>
+<tr class="row-odd"><td><p>The User refuses the presentation of the Attributes contained in one or more Electronic Attestations required to use a specific service</p></td>
+<td><p>Wallet provider, Relying Party</p></td>
+</tr>
+<tr class="row-even"><td><p>One or more Electronic Attestations containing the Attributes required by the Relying Party have expired or are invalid</p></td>
+<td><p>Wallet Provider</p></td>
+</tr>
+<tr class="row-odd"><td><p>The Wallet Provider's services or the Relying Party's services are unresponsive (e.g. technical errors, timeout, HTTP request failed, generic “invalid request” error or lack of connection)</p></td>
 <td><p>Wallet Provider, Relying Party</p></td>
+</tr>
+<tr class="row-even"><td><p>The QR code is not valid (cross-device only)</p></td>
+<td><p>Wallet Provider</p></td>
+</tr>
+<tr class="row-odd"><td><p>The User doesn’t have a Wallet Instance installed or they have it but it’s not valid (only when the requested data include the PID)</p></td>
+<td><p>Wallet Provider</p></td>
+</tr>
+<tr class="row-even"><td><p>The Relying Party is not registered in the Infrastructure of Trust</p></td>
+<td><p>Wallet Provider</p></td>
+</tr>
+<tr class="row-odd"><td><p>The Relying Party returns a “KO” on the request object (request object does not comply, DCQL query does not comply, the request object's signature does not comply, it's not possible to verify in a safe manner the response of the Wallet Instance)</p></td>
+<td><p>Relying Party</p></td>
+</tr>
+<tr class="row-even"><td><p>The Authentication session is not valid (e.g. no longer available, already used, or invalid return link)</p></td>
+<td><p>Relying Party</p></td>
 </tr>
 </tbody>
 </table>
@@ -1590,7 +1591,7 @@ For further information on the Authentication button refer to the Brand Manual, 
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 15/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 18/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

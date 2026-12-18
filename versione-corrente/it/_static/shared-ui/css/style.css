@@ -403,6 +403,7 @@
     border-radius: calc(var(--qr-size, 250px) * 0.032);
     box-sizing: border-box;
     padding: calc(var(--qr-size, 250px) * 0.028);
+    overflow: visible;
 }
 
 .icon-qr-code {
@@ -410,7 +411,9 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    object-position: center;
     margin: 0;
+    overflow: visible;
 }
 
 /* ----- disco.html / eid-cards layout ----- */
@@ -452,21 +455,65 @@ main {
   line-height: 1.3;
 }
 
-/* EID cards: no rounded corners on buttons */
-#eid-cards-container .btn,
-#eid-alternative-section .btn {
+/* Digital-id branded buttons: no rounded corners (SPID/CIE style) */
+#eid-cards-container .btn {
   border-radius: 0 !important;
 }
 
-/* IT-Wallet button: rounded corners (only exception) */
-#eid-cards-container .eid-card-btn-wallet,
-#eid-alternative-section .eid-card-btn-wallet {
+/* Alternative methods: Bootstrap Italia standard button (no separator) */
+#eid-alternative-section .eid-card-btn-standard {
+  border-radius: 0.375rem !important;
+  justify-content: center !important;
+}
+
+/* With logo: pin logo left; label is the only in-flow child so it stays centered */
+#eid-alternative-section .eid-card-btn-standard:has(.eid-card-logo) {
+  position: relative !important;
+}
+
+#eid-alternative-section .eid-card-btn-standard .eid-card-logo {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+#eid-alternative-section .eid-card-btn-standard:has(.eid-card-logo) .eid-card-btn-label {
+  position: static !important;
+  left: auto !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: calc(100% - 3.5rem) !important;
+  min-width: 0;
+  text-align: center !important;
+  pointer-events: auto;
+}
+
+/* Text-only: centered label */
+#eid-alternative-section .eid-card-btn-standard:not(:has(.eid-card-logo)) {
+  position: static !important;
+}
+
+#eid-alternative-section .eid-card-btn-standard:not(:has(.eid-card-logo)) .eid-card-btn-label {
+  position: static !important;
+  left: auto !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: none !important;
+  text-align: center !important;
+  pointer-events: auto;
+}
+
+/* IT-Wallet button: rounded corners (only exception among digital-id buttons) */
+#eid-cards-container .eid-card-btn-wallet {
   border-radius: 0.375rem !important;
 }
 
 /* eIDAS: rounded corners; vertical rule dark blue */
-#eid-cards-container .eid-card-btn-eidas,
-#eid-alternative-section .eid-card-btn-eidas {
+#eid-cards-container .eid-card-btn-eidas {
   border-radius: 0.375rem !important;
   background-color: #005EAC !important;
   border-color: #005EAC !important;
@@ -474,16 +521,12 @@ main {
 
 #eid-cards-container .eid-card-btn-eidas:hover,
 #eid-cards-container .eid-card-btn-eidas:focus,
-#eid-cards-container .eid-card-btn-eidas:focus-visible,
-#eid-alternative-section .eid-card-btn-eidas:hover,
-#eid-alternative-section .eid-card-btn-eidas:focus,
-#eid-alternative-section .eid-card-btn-eidas:focus-visible {
+#eid-cards-container .eid-card-btn-eidas:focus-visible {
   background-color: #005EAC !important;
   border-color: #005EAC !important;
 }
 
-#eid-cards-container .eid-card-btn-eidas .eid-card-separator,
-#eid-alternative-section .eid-card-btn-eidas .eid-card-separator {
+#eid-cards-container .eid-card-btn-eidas .eid-card-separator {
   background: #005EAC;
 }
 
@@ -559,6 +602,25 @@ main {
   margin-right: 0.25rem;
 }
 
+/* Direct navigation cards use <a class="btn">; keep button look. */
+a.eid-card-btn {
+  text-decoration: none;
+}
+
+/* Sprite icons via <svg><use> inherit button text color. */
+svg.eid-card-logo {
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* SPID IdP menu: list semantics aligned with CIE dropdown. */
+.ita .ita-menu ul.ita-menu-list,
+.ita .ita-menu ul[role="list"] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 /* Vertical line between logo and label (all buttons except IT-Wallet) */
 .eid-card-btn .eid-card-separator {
   width: 1px;
@@ -601,6 +663,7 @@ header svg.icon {
 .eid-havent-digital-id-heading {
   color: #2f475e;
   font-size: 24px;
+  font-weight: 600;
   line-height: 32px;
 }
 
@@ -875,11 +938,14 @@ html.it-wallet-html {
   margin: 0 auto;
 }
 
+/* Match QR page .it-wallet-title-heading (size/weight/color) */
 .error-page-description {
-  color: #003366;
+  color: #17324d;
+  font-family: var(--font-sans, "Titillium Web", HelveticaNeue, "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif);
   font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.4;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: var(--font-tracking-normal, 0);
   margin-bottom: 1.5rem;
   -webkit-line-clamp: 3;
   line-clamp: 3;
@@ -919,18 +985,24 @@ html.it-wallet-html {
   display: inline-flex;
   align-items: center;
   font-size: 0.875rem;
-  color: #5c6f82;
-  text-decoration: none;
+  color: #0066cc;
+  text-decoration: underline;
 }
 
-.error-page-assistance:hover {
-  color: #004C99;
+.error-page-assistance .icon {
+  color: #0066cc;
+  fill: currentColor;
+}
+
+.error-page-assistance:hover,
+.error-page-assistance:hover .icon {
+  color: #004d99;
 }
 
 footer {
   margin: 0;
   padding: 1rem 0;
-  background-color: #004C99;
+  background-color: #003366;
   color: #ffffff;
   position: relative;
   width: 100%;
@@ -1084,6 +1156,7 @@ html.it-wallet-html body.it-wallet-body {
   align-items: center;
   justify-content: flex-start;
   flex-wrap: nowrap;
+  gap: 12px;
   width: fit-content;
   max-width: 100%;
   min-width: 0;
@@ -1105,7 +1178,7 @@ html.it-wallet-html body.it-wallet-body {
 
 .it-wallet-body .header-title-section .navbar-separator {
   flex: 0 0 auto;
-  margin: 0 1rem;
+  margin: 0;
 }
 
 @media (max-width: 575.98px) {
@@ -1122,7 +1195,7 @@ html.it-wallet-html body.it-wallet-body {
 
   .it-wallet-body .header-title-section .navbar-separator {
     height: 28px;
-    margin: 0 0.5rem;
+    margin: 0;
   }
 }
 
@@ -1178,6 +1251,11 @@ html.it-wallet-html body.it-wallet-body {
     width: 24px;
     height: 24px;
   }
+
+  .it-wallet-page .it-wallet-icon-btn {
+    border: none;
+    background: transparent;
+  }
 }
 
 .it-wallet-title-row {
@@ -1225,6 +1303,29 @@ html.it-wallet-html body.it-wallet-body {
   line-height: 1.2;
   font-weight: 700;
   z-index: 1;
+}
+
+/* Thank you (post-auth) state: single-line title, no cancel CTA */
+.it-wallet-page.is-thank-you .it-wallet-title-heading {
+  max-width: min(36rem, calc(100% - 1rem));
+  white-space: nowrap;
+}
+
+.it-wallet-page.is-thank-you .it-wallet-back-link {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.it-wallet-page.is-thank-you .qr-cancel-wrap {
+  display: none;
+}
+
+.qr-thank-you-pictogram {
+  display: block;
+  width: 10em;
+  height: 10em;
+  margin: 0 auto;
+  object-fit: contain;
 }
 
 .it-wallet-title-actions {
@@ -1277,6 +1378,8 @@ html.it-wallet-html body.it-wallet-body {
 
 .it-wallet-subtitle {
   color: #17324D;
+  font-size: 1.5rem;
+  line-height: 1.4;
 }
 
 .it-wallet-layout-surface {
@@ -1332,6 +1435,7 @@ html.it-wallet-html body.it-wallet-body {
   width: 48px;
   height: 48px;
   flex-shrink: 0;
+  align-self: start;
   box-sizing: border-box;
 }
 
@@ -1461,7 +1565,7 @@ html.it-wallet-html body.it-wallet-body {
 
   .it-wallet-controls.it-wallet-controls-panel.is-mobile-panel-open .it-wallet-sort-wrap {
     flex-shrink: 0;
-    align-self: center;
+    align-self: flex-start;
   }
 }
 
@@ -1860,7 +1964,7 @@ html.it-wallet-html body.it-wallet-body {
   }
 
   .it-wallet-title-row {
-    padding-top: 2rem;
+    margin-top: 2rem;
   }
 
 }
@@ -1935,13 +2039,18 @@ html.it-wallet-html body.it-wallet-body {
     max-width: 100%;
   }
 
-  .it-wallet-title-heading {
+  .it-wallet-title-heading,
+  .error-page-description {
     font-family: var(--font-sans, "Titillium Web", HelveticaNeue, "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif);
     font-weight: 700 !important;
     font-size: 28px !important;
     line-height: 120% !important;
     letter-spacing: var(--font-tracking-normal, 0) !important;
     text-align: center !important;
+  }
+
+  .it-wallet-page.is-thank-you .it-wallet-title-heading {
+    font-size: clamp(1.25rem, 6vw, 1.75rem) !important;
   }
 
   .it-wallet-card-title {
@@ -1952,8 +2061,8 @@ html.it-wallet-html body.it-wallet-body {
   .it-wallet-subtitle {
     font-family: "Titillium Web", HelveticaNeue, "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
     font-weight: 400 !important;
-    font-size: 20px !important;
-    line-height: 32px !important;
+    font-size: 1.5rem !important;
+    line-height: 1.4 !important;
     letter-spacing: 0 !important;
     text-align: center !important;
   }
