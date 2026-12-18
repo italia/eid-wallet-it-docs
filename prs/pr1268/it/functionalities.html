@@ -800,7 +800,8 @@
 <li><p><strong>Selection Page</strong>: ha lo scopo di mostrare all’Utente tutte le Soluzioni Wallet presenti nel Registro del Sistema IT-Wallet e permettere di scegliere con quale continuare il processo di Autenticazione;</p></li>
 <li><p><strong>QR Code Page</strong> (<em>solo per modalità cross-device</em>): ha lo scopo di invitare l'Utente a inquadrare il codice QR;</p></li>
 <li><p><strong>Thank You Page</strong>: ha lo scopo di comunicare all'Utente l'avvenuta Autenticazione;</p></li>
-<li><p><strong>Error Page</strong>: ha lo scopo di comunicare all'Utente eventuali errori legati al flusso di Autenticazione.</p></li>
+<li><p><strong>Error Page</strong>: ha lo scopo di comunicare all'Utente eventuali errori legati al flusso di Autenticazione;</p></li>
+<li><p><strong>Loading Page</strong>: ha lo scopo di tenere informato l'Utente sull'operazione in corso a backend tra uno step e l'altro del flusso.</p></li>
 </ul>
 <p>Tali pagine DEVONO prevedere i seguenti elementi trasversali ricorrenti, in continuità con l'Identità Visiva del Touchpoint del Verificatore di Attestati Elettronici:</p>
 <ul class="simple">
@@ -905,6 +906,20 @@
 <li><p>DEVE assicurare che i copy presenti nella pagina rispecchino quelli riportati nelle <a class="reference internal" href="official-resources.html#risorse-ufficiali"><span class="std std-ref">Risorse Ufficiali</span></a>;</p></li>
 <li><p>DEVE prevedere una o più Call to Action che invitino l'Utente a intraprendere le azioni previste (es. riprova, contatta l'assistenza, etc.).</p></li>
 </ul>
+<p><strong>Loading Page</strong>
+La Loading Page è la pagina che l'Utente vede quando il passaggio tra uno step e il successivo richiede del tempo a backend che equivale a tempo di attesa per l'Utente. Ad esempio tra la presentazione dei propri dati personali sull'IT-Wallet e la verifica degli stessi sulla pagina del servizio del Verificatore di Attestati Elettronici.</p>
+<p>Il Verificatore di Attestati Elettronici DEVE implementare la Loading Page resa disponibile nelle <a class="reference internal" href="official-resources.html#risorse-ufficiali"><span class="std std-ref">Risorse Ufficiali</span></a>.</p>
+<figure class="align-center" id="id153">
+<a class="reference internal image-reference" href="_images/loading-page.svg"><img alt="Loading Page" src="_images/loading-page.svg" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.58 </span><span class="caption-text">Loading Page</span><a class="headerlink" href="#id153" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Il Verificatore di Attestati Elettronici che implementa la pagina:</p>
+<ul class="simple">
+<li><p>DEVE includere gli elementi propri dell'Identità Visiva del Sistema IT-Wallet, tra cui il Logo e un'icona o altro elemento grafico che aiuti a veicolare la natura dell'operazione;</p></li>
+<li><p>DEVE assicurare che i copy presenti nella pagina siano in linea con il tono di voce degli altri asset riportati nelle <a class="reference internal" href="official-resources.html#risorse-ufficiali"><span class="std std-ref">Risorse Ufficiali</span></a>.</p></li>
+</ul>
 <section id="authentication-button">
 <h5><span class="section-number">5.5.2.1.1. </span>Authentication Button<a class="headerlink" href="#authentication-button" title="Link to this heading">¶</a></h5>
 <p>L'Authentication Button &quot;Entra con IT-Wallet&quot; funge da <a class="reference internal" href="#engagement-button"><span class="std std-ref">Engagement Button</span></a>, fornendo agli Utenti un modo standardizzato per Autenticarsi utilizzando il proprio portafoglio digitale.</p>
@@ -928,10 +943,10 @@
 </div></blockquote>
 <p>Varianti di Authentication Button</p>
 <p>Le modalità di integrazione dell'Authentication Button nella Discovery Page possono essere molteplici a seconda del layout della pagina stessa. Di seguito alcuni esempi illustrativi e non esaustivi di Discovery Page, rispettivamente con struttura a griglia, a tab e in lista.</p>
-<figure class="align-default" id="id153">
+<figure class="align-default" id="id154">
 <img alt="Esempi di layout di Discovery Page a griglia, a tab e in lista :width: 100% :align: center" src="_images/discovery-page-layouts.svg" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.58 </span><span class="caption-text">Esempi di layout di Discovery Page a griglia, a tab e in lista</span><a class="headerlink" href="#id153" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.59 </span><span class="caption-text">Esempi di layout di Discovery Page a griglia, a tab e in lista</span><a class="headerlink" href="#id154" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>Per maggiori dettagli sull'utilizzo dell'Authentication Button vedi la sezione <a class="reference internal" href="#autenticazione"><span class="std std-ref">Autenticazione</span></a>.</p>
@@ -944,22 +959,22 @@
 <p>La Risorsa Ufficiale dell'Authentication button html è disponibile nella sezione <a class="reference internal" href="official-resources.html#risorse-ufficiali"><span class="std std-ref">Risorse Ufficiali</span></a> di queste Specifiche Tecniche.</p>
 <p><strong>Authentication Button &quot;Entra con IT-Wallet&quot; - svg</strong>
 Per approfondimenti sull'Authentication button consultare il Brand Manual, indicato nella sezione <a class="reference internal" href="official-resources.html#risorse-ufficiali"><span class="std std-ref">Risorse Ufficiali</span></a>. La Risorsa Ufficiale dell'Authentication button è disponibile nella sezione <a class="reference internal" href="official-resources.html#risorse-ufficiali"><span class="std std-ref">Risorse Ufficiali</span></a> di queste Specifiche Tecniche.</p>
-<figure class="align-center" id="id155">
+<figure class="align-center" id="id156">
 <a class="reference internal image-reference" href="_images/Authentication-button-ITA_size_variants.svg"><img alt="Authentication button nelle varianti di dimensione (S, M, L)" src="_images/Authentication-button-ITA_size_variants.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.60 </span><span class="caption-text">Authentication button nelle varianti di dimensione (S, M, L)</span><a class="headerlink" href="#id155" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.61 </span><span class="caption-text">Authentication button nelle varianti di dimensione (S, M, L)</span><a class="headerlink" href="#id156" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<figure class="align-center" id="id157">
+<figure class="align-center" id="id158">
 <a class="reference internal image-reference" href="_images/IT-Wallet-Authentication-Button-ITA-Fixed-Justified.svg"><img alt="Authentication button giustificato, a larghezza fissa" src="_images/IT-Wallet-Authentication-Button-ITA-Fixed-Justified.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.62 </span><span class="caption-text">Authentication button giustificato, a larghezza fissa</span><a class="headerlink" href="#id157" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.63 </span><span class="caption-text">Authentication button giustificato, a larghezza fissa</span><a class="headerlink" href="#id158" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<figure class="align-center" id="id159">
+<figure class="align-center" id="id160">
 <a class="reference internal image-reference" href="_images/IT-Wallet-Authentication-Button-ITA-Fixed-Centered.svg"><img alt="Authentication button centrato, a larghezza fissa" src="_images/IT-Wallet-Authentication-Button-ITA-Fixed-Centered.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.64 </span><span class="caption-text">Authentication button centrato, a larghezza fissa</span><a class="headerlink" href="#id159" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.65 </span><span class="caption-text">Authentication button centrato, a larghezza fissa</span><a class="headerlink" href="#id160" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1087,10 +1102,10 @@ Per approfondimenti sull'Authentication button consultare il Brand Manual, indic
 <li><p>L'Utente visualizza all'interno della Vista di Dettaglio apposite Call To Action per eliminare l'Attestato Elettronico o aggiornarlo se in stato non più valido.</p></li>
 </ul>
 <p>Il flusso è rappresentato di seguito con wireframe esemplificativi.</p>
-<figure class="align-default" id="id161">
+<figure class="align-default" id="id162">
 <a class="reference internal image-reference" href="_images/Aggiornamento-EAA.svg"><img alt="Esempio di Esperienza Utente nell'Aggiornamento di un Attestato Elettronico" src="_images/Aggiornamento-EAA.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.66 </span><span class="caption-text">Esempio di Esperienza Utente nell'Aggiornamento di un Attestato Elettronico.</span><a class="headerlink" href="#id161" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.67 </span><span class="caption-text">Esempio di Esperienza Utente nell'Aggiornamento di un Attestato Elettronico.</span><a class="headerlink" href="#id162" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <section id="revoca-degli-attestati-elettronici">
@@ -1123,10 +1138,10 @@ Per approfondimenti sull'Authentication button consultare il Brand Manual, indic
 - l'Utente prende visione di tutte le informazioni rilevanti l’azione in corso e dà il proprio consenso per proseguire oppure lo nega per annullare l'operazione;
 - l’Utente visualizza l'esito positivo della revoca avvenuta.</p>
 <p>Il flusso è rappresentato di seguito con wireframe esemplificativi.</p>
-<figure class="align-center" id="id163">
+<figure class="align-center" id="id164">
 <a class="reference internal image-reference" href="_images/Revoca-EAA-da-wallet-1.svg"><img alt="Esempio di Esperienza Utente nella Revoca di un Attestato Elettronico" src="_images/Revoca-EAA-da-wallet-1.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.68 </span><span class="caption-text">Esempio di Esperienza Utente nella Revoca di un Attestato Elettronico</span><a class="headerlink" href="#id163" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.69 </span><span class="caption-text">Esempio di Esperienza Utente nella Revoca di un Attestato Elettronico</span><a class="headerlink" href="#id164" title="Link to this image">¶</a></p>
 <div class="legend">
 <p>Esempio di Esperienza Utente nella Revoca di un Attestato Elettronico.</p>
 </div>
@@ -1193,10 +1208,10 @@ Per approfondimenti sull'Authentication button consultare il Brand Manual, indic
 <p>Una volta riattivata l'Istanza del Wallet, gli Attestati Elettronici di Attributi potranno essere ri-ottenuti avviando nuovamente il processo di ottenimento o di ripristino. Per approfondimenti si rimanda rispettivamente alle sezioni <a class="reference internal" href="#ottenimento-degli-attestati-elettronici-di-attributi"><span class="std std-ref">Ottenimento degli Attestati Elettronici di Attributi</span></a> e <a class="reference internal" href="#archiviazione-e-ripristino-degli-attestati-elettronici-di-attributi"><span class="std std-ref">Archiviazione e ripristino degli Attestati Elettronici di Attributi</span></a>.</p>
 <p>In caso di errori nell'utilizzo dell'Istanza del Wallet, il Fornitore di Wallet DEVE garantire all'Utente la visualizzazione di messaggi coerenti che lo informino e guidino alla loro risoluzione. Per approfondimenti si rimanda alla sezione <a class="reference internal" href="#gestione-degli-errori"><span class="std std-ref">Gestione degli errori</span></a>.</p>
 <p>Il flusso è rappresentato di seguito con wireframe esemplificativi.</p>
-<figure class="align-default" id="id165">
+<figure class="align-default" id="id166">
 <a class="reference internal image-reference" href="_images/Disattivazione-wallet.svg"><img alt="Esempio di Esperienza Utente nella Disattivazione di un'Istanza del Wallet" src="_images/Disattivazione-wallet.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5.70 </span><span class="caption-text">Esempio di Esperienza Utente nella Disattivazione di un'Istanza del Wallet</span><a class="headerlink" href="#id165" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 5.71 </span><span class="caption-text">Esempio di Esperienza Utente nella Disattivazione di un'Istanza del Wallet</span><a class="headerlink" href="#id166" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1314,37 +1329,10 @@ Per approfondimenti sull'Authentication button consultare il Brand Manual, indic
 <tr class="row-even"><td><p>Il Verificatore di Attestati Elettronici non è registrato nell’Infrastruttura di Trust</p></td>
 <td><p>Fornitore di Wallet</p></td>
 </tr>
-<tr class="row-odd"><td><p>Il Verificatore di Attestati Elettronici restituisce un KO sul request object (request object non conforme, DCQL query non conforme, la firma del request object non è conforme)</p></td>
-<td><p>Fornitore di Wallet, Verificatore di Attestati Elettronici</p></td>
-</tr>
-<tr class="row-even"><td><p>Non sono stati ricevuti i dati necessari per completare la richiesta (e.g. condivisione non autorizzata, documenti o requisiti assenti)</p></td>
+<tr class="row-odd"><td><p>Il Verificatore di Attestati Elettronici restituisce un KO sul request object (request object non conforme, DCQL query non conforme, la firma del request object non è conforme, non è possibile verificare in modo sicuro la risposta dell'Istanza del Wallet)</p></td>
 <td><p>Verificatore di Attestati Elettronici</p></td>
 </tr>
-<tr class="row-odd"><td><p>L'Utente non acconsente alla condivisione dei dati richiesti per la presentazione</p></td>
-<td><p>Verificatore di Attestati Elettronici</p></td>
-</tr>
-<tr class="row-even"><td><p>Il processo di Autenticazione non va a buon fine</p></td>
-<td><p>Verificatore di Attestati Elettronici</p></td>
-</tr>
-<tr class="row-odd"><td><p>L'Istanza del Wallet rifiuta la richiesta di presentazione</p></td>
-<td><p>Verificatore di Attestati Elettronici</p></td>
-</tr>
-<tr class="row-even"><td><p>I dati presentati non sono validi (e.g. Attestato scaduto, revocato o incompleto)</p></td>
-<td><p>Verificatore di Attestati Elettronici</p></td>
-</tr>
-<tr class="row-odd"><td><p>Il formato dei dati presentati non è supportato dal servizio</p></td>
-<td><p>Verificatore di Attestati Elettronici</p></td>
-</tr>
-<tr class="row-even"><td><p>La richiesta di Autenticazione è scaduta</p></td>
-<td><p>Verificatore di Attestati Elettronici</p></td>
-</tr>
-<tr class="row-odd"><td><p>La sessione di Autenticazione non è valida (e.g. non più disponibile, già usata o collegamento di ritorno non valido)</p></td>
-<td><p>Verificatore di Attestati Elettronici</p></td>
-</tr>
-<tr class="row-even"><td><p>La risposta ricevuta dall'Istanza del Wallet non è nel formato atteso</p></td>
-<td><p>Verificatore di Attestati Elettronici</p></td>
-</tr>
-<tr class="row-odd"><td><p>Non è possibile verificare in modo sicuro la risposta dell'Istanza del Wallet</p></td>
+<tr class="row-even"><td><p>La sessione di Autenticazione non è valida (e.g. non più disponibile, già usata o collegamento di ritorno non valido)</p></td>
 <td><p>Verificatore di Attestati Elettronici</p></td>
 </tr>
 </tbody>
@@ -1612,7 +1600,7 @@ Per approfondimenti sull'Authentication button consultare il Brand Manual, indic
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 15/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 18/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

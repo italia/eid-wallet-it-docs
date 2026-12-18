@@ -851,7 +851,8 @@ Relying Parties MUST implement and provide the following pages as part of the Au
 - **Selection Page**: shows the User all the Wallet Solutions available in the IT-Wallet System Register and let them choose which one to continue the Authentication process with;
 - **QR Code Page** (*cross-device only*): prompts the User to scan a QR code;
 - **Thank You Page**: confirms the successful Authentication;
-- **Error Page**: displays error messages related to the Authentication process.
+- **Error Page**: displays error messages related to the Authentication process;
+- **Loading Page**: keeps the user informed about the backend operation taking place between one step and the next in the flow. 
 
 Each of these pages MUST include the following recurring elements, in line with the Visual Identity of the Relying Party's Touchpoint:
 
@@ -1061,6 +1062,25 @@ The Relying Party implementing the page:
 - MUST ensure that the copy on the page mirrors that reported in the :ref:`official-resources:Official Resources`;
 - MUST include one or more Call To Action guiding the User toward the appropriate next step (e.g., retry, contact support, etc.).
 
+
+**Loading Page**
+The Loading Page is the page the User sees when the transition from one step to the next in the flow takes time on the backend, which results in a waiting time for the User. For example, between presenting their personal data on the IT-Wallet Solution and verifying that information on the Relying Party's service page.
+
+Relying Parties MUST implement the Loading Page provided in the :ref:`official-resources:Official Resources`.
+
+.. only:: format_html
+
+  .. figure:: ./images/svg/loading-page.svg
+     :alt: Loading Page
+     :width: 100%
+     :align: center
+
+     Loading Page
+
+The Relying Party implementing the page:
+
+- MUST include the Visual Identity elements of the IT-Wallet System, including the logo and an icon or graphical element that conveys the type of operation;
+- MUST ensure that the copy on the page is aligned to the tone of voice of the assets reported in the :ref:`official-resources:Official Resources`.
 
 Authentication Button
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -1520,27 +1540,9 @@ Presentation of Electronic Attestations Errors
     - Wallet Provider
   * - The Relying Party is not registered in the Infrastructure of Trust 
     - Wallet Provider
-  * - The Relying Party returns a “KO” on the request object (request object does not comply, DCQL query does not comply, the request object's signature does not comply) 
-    - Wallet Provider, Relying Party
-  * - The data required to complete the request was not received (e.g. sharing not authorized, documents or requirements missing)
-    - Relying Party
-  * - The User does not consent to sharing the data required for the presentation
-    - Relying Party
-  * - The Authentication process is unsuccessful
-    - Relying Party
-  * - The Wallet Instance rejects the presentation request
-    - Relying Party
-  * - The presented data is not valid (e.g. expired, revoked, or incomplete Attestation)
-    - Relying Party
-  * - The format of the presented data is not supported by the service
-    - Relying Party
-  * - The Authentication request has expired
+  * - The Relying Party returns a “KO” on the request object (request object does not comply, DCQL query does not comply, the request object's signature does not comply, it's not possible to verify in a safe manner the response of the Wallet Instance) 
     - Relying Party
   * - The Authentication session is not valid (e.g. no longer available, already used, or invalid return link)
-    - Relying Party
-  * - The response received from the Wallet Instance is not in the expected format
-    - Relying Party
-  * - The Wallet Instance response cannot be securely verified
     - Relying Party
 
 Management of Electronic Attestations Errors

@@ -124,22 +124,19 @@ Ogni slug espone:
 | `network` | `network_error` | Assenza di rete / HTTP client failures |
 | `server-error` | `server_error` | `_handle_500`, storage / internal state |
 
-In `functionalities.rst` (IT e EN) le casistiche del touchpoint del Verificatore di Attestati Elettronici, sezione «Errori di presentazione», sono queste:
+In `functionalities.rst` (IT e EN) le casistiche della sezione «Errori di presentazione» sono una lista non esaustiva di alto livello. Il catalogo `errors.json` resta più granulare per i copy della Error Page.
 
-| Casistica | Slug | Attore |
-|-----------|------|--------|
-| L'Utente non possiede gli Attributi richiesti | `required-attributes-missing` | Fornitore di Wallet |
-| I servizi del Fornitore di Wallet e/o del Verificatore non rispondono (errore tecnico o assenza di connessione) | `wallet-malfunction`, `network`, `technical`, `server-error` | Fornitore di Wallet, Verificatore |
-| Non sono stati ricevuti i dati necessari per completare la richiesta | `required-data-missing` | Verificatore di Attestati Elettronici |
-| L'Utente non acconsente alla condivisione dei dati | `consent-denied` | Verificatore di Attestati Elettronici |
-| Il processo di Autenticazione non va a buon fine | `authentication-failed` | Verificatore di Attestati Elettronici |
-| L'Istanza del Wallet rifiuta la richiesta di presentazione | `wallet-rejected` | Verificatore di Attestati Elettronici |
-| I dati presentati non sono validi | `presentation-invalid` | Verificatore di Attestati Elettronici |
-| Il formato dei dati presentati non è supportato | `presentation-unsupported-format` | Verificatore di Attestati Elettronici |
-| La richiesta di Autenticazione è scaduta | `request-expired` | Verificatore di Attestati Elettronici |
-| La sessione di Autenticazione non è valida | `session-invalid` | Verificatore di Attestati Elettronici |
-| La risposta del Wallet non è nel formato atteso | `response-malformed` | Verificatore di Attestati Elettronici |
-| La risposta del Wallet non è verificabile in modo sicuro | `response-crypto-failed` | Verificatore di Attestati Elettronici |
+| Casistica | Attore |
+|-----------|--------|
+| L'Utente non possiede gli Attributi richiesti | Fornitore di Wallet |
+| L'Utente rifiuta la presentazione degli Attributi richiesti | Fornitore di Wallet, Verificatore |
+| Uno o più Attestati richiesti sono scaduti o in stato non valido | Fornitore di Wallet |
+| I servizi del Fornitore di Wallet e/o del Verificatore non rispondono (errore tecnico, timeout, HTTP, `invalid_request` generico o assenza di connessione) | Fornitore di Wallet, Verificatore |
+| Codice QR non valido (solo cross-device) | Fornitore di Wallet |
+| Istanza del Wallet assente o non valida (solo se tra i dati richiesti c’è il PID) | Fornitore di Wallet |
+| Verificatore non registrato nell’Infrastruttura di Trust | Fornitore di Wallet |
+| Il Verificatore restituisce un KO sul request object, inclusa la verifica sicura della risposta del Wallet | Verificatore di Attestati Elettronici |
+| La sessione di Autenticazione non è valida | Verificatore di Attestati Elettronici |
 
 Attivazione, ottenimento, gestione e disattivazione restano fuori da questo catalogo: non sono errori della error page di autenticazione. Tra questi, la cancellazione dei dati inviati a una Relying Party ha come attore la Relying Party, ma non è un errore del flusso di autenticazione.
 
