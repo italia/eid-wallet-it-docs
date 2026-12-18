@@ -1,6 +1,6 @@
 # IT-Wallet Presentation QR Code Page
 
-Pagina ufficiale statica per il **flusso Cross Device** della presentazione remota (OpenID4VP), mostrata dopo la selezione del wallet in `it-wallet-selection-page`.
+Pagina ufficiale statica per il **flusso Cross Device** della presentazione remota (OpenID4VP), mostrata dopo la selezione del wallet in `it-wallet-selection-page`. Con `?flow=same-device` la stessa pagina diventa la variante **same-device cross user-agent**: il codice QR è sostituito dal bottone di apertura dell'Istanza del Wallet.
 
 L'export è pensato per anteprima, review UX e integrazione documentale: non richiede backend SATOSA/pyeduwi. Il countdown del timer è simulato lato client; non è presente polling sullo `status` endpoint. Gli asset UI comuni (CSS, JS, font, sprite, favicon, loghi) sono in `../shared-ui/`.
 
@@ -13,6 +13,8 @@ Le card in `../it-wallet-selection-page/data/it-wallets.json` puntano a questa p
 ```
 
 Aprendo `it-wallet.html` e selezionando un wallet si visualizza staticamente la QR code page.
+
+Se la Selection Page è aperta con `?flow=same-device`, il parametro viene inoltrato alla QR code page insieme a `wallet_id`. Il default resta la vista QR.
 
 ## Contenuto del QR (custom URI scheme)
 
@@ -33,7 +35,22 @@ haip://?client_id=openid_federation%3A%2F%2Frelying-party.example.org%2FOpenID4V
 Per verificare manualmente il payload in pagina (accordion e link cliccabile sul QR), aggiungere `debug=true` ai parametri URL, ad esempio:
 
 ```text
-qr-code-page.html?wallet_id=it-wallet&debug=true
+qr-code-page.html?wallet_id=https://it-wallet-app.example&debug=true
+```
+
+### Query param
+
+| Parametro | Valore | Comportamento |
+|-----------|--------|---------------|
+| *(assente / altro valore di `flow`)* | — | Vista cross-device: codice QR |
+| `flow` | `same-device` | Vista same-device cross user-agent: bottone al posto del QR |
+| `wallet_id` | id presente nel registro wallet | Branding del wallet selezionato |
+| `debug` | `true` | Mostra il payload dimostrativo dell'Authorization Request |
+
+Esempio same-device:
+
+```text
+qr-code-page.html?wallet_id=https://it-wallet-app.example&flow=same-device
 ```
 
 ## Utilizzo

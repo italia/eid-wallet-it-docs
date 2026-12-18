@@ -7,10 +7,12 @@
     "lang_trigger": "Language selection, {{name}} selected"
   },
   "meta": {
-    "description": "Sign in with {{walletName}} using a QR code."
+    "description": "Sign in with {{walletName}} using a QR code.",
+    "descriptionSameDevice": "Sign in with {{walletName}} on the same device."
   },
   "noscript": {
-    "message": "JavaScript must be enabled to use the QR code page."
+    "message": "JavaScript must be enabled to use the QR code page.",
+    "sameDeviceMessage": "JavaScript must be enabled to open the {{walletName}} app."
   },
   "skip_links": {
     "nav_label": "Skip links",
@@ -29,6 +31,7 @@
   "qrCodeReloadLabel": "Generate a new code",
   "appTitle": "Continue on the {{walletName}} app",
   "appText": "To continue, follow the instructions on the app and authorize access",
+  "openWalletLabel": "Continue on the {{walletName}} app",
   "connectedTitle": "Authentication completed!",
   "connectedText": "Continue on the {{siteName}} site",
   "clickAccessLabel": "Continue",

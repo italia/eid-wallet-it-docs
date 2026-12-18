@@ -228,12 +228,14 @@ function buildWalletUri(wallet) {
       if (pageParams.has('entityID')) u.searchParams.set('entityID', pageParams.get('entityID'));
     }
     if (wallet.id) u.searchParams.set('wallet_id', wallet.id);
+    if (pageParams.get('flow') === 'same-device') u.searchParams.set('flow', 'same-device');
     return u.toString();
   } catch {
     const params = new URLSearchParams();
     if (pageParams.has('return')) params.set('return', pageParams.get('return'));
     if (pageParams.has('entityID')) params.set('entityID', pageParams.get('entityID'));
     if (wallet.id) params.set('wallet_id', wallet.id);
+    if (pageParams.get('flow') === 'same-device') params.set('flow', 'same-device');
     const query = params.toString();
     const separator = uri.includes('?') ? '&' : '?';
     return query ? `${uri}${separator}${query}` : uri;

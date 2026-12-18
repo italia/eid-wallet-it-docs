@@ -32,6 +32,11 @@ function isDebugMode() {
   return new URLSearchParams(window.location.search).get('debug') === 'true';
 }
 
+// ?flow=same-device: same-device cross user-agent, QR replaced by the open-wallet button.
+function isSameDeviceFlow() {
+  return new URLSearchParams(window.location.search).get('flow') === 'same-device';
+}
+
 function escapeHtml(text) {
   return String(text)
     .replace(/&/g, '&amp;')
@@ -198,6 +203,13 @@ function walletTranslation(t, key, extra = {}) {
   );
 }
 
+function walletPlainText(t, key) {
+  return t(key, {
+    walletName: getWalletBrandName(),
+    interpolation: { escapeValue: false },
+  });
+}
+
 function adjustQrIconLayout() {
   const qrCode = document.querySelector('qr-code');
   const wrapper = qrCode?.shadowRoot?.querySelector('#icon-wrapper');
@@ -250,6 +262,49 @@ function applyDebugPanel(t) {
   }
 }
 
+function applySameDeviceButton(payloadUrl) {
+  const openBtn = document.getElementById('same-device-open-btn');
+  if (!openBtn) return;
+  if (payloadUrl) {
+    openBtn.href = payloadUrl;
+  } else {
+    openBtn.removeAttribute('href');
+  }
+}
+
+function syncSameDeviceTitleRowHeight() {
+  const row = document.querySelector('.it-wallet-title-row');
+  const heading = document.getElementById('content-title');
+  if (!row || !heading) return;
+
+  if (!isSameDeviceFlow()) {
+    row.style.minHeight = '';
+    return;
+  }
+
+  const headingHeight = Math.ceil(heading.getBoundingClientRect().height);
+  row.style.minHeight = headingHeight > 0 ? `${headingHeight}px` : '';
+}
+
+function applyFlowMode() {
+  const sameDevice = isSameDeviceFlow();
+  const qrBlock = document.getElementById('content-qrcode');
+  const qrInfo = document.getElementById('content-qrcode-info-text');
+  const sameDeviceBlock = document.getElementById('content-same-device');
+  const main = document.getElementById('main-content');
+
+  if (qrBlock) qrBlock.hidden = sameDevice;
+  if (qrInfo) qrInfo.hidden = sameDevice;
+  if (sameDeviceBlock) sameDeviceBlock.hidden = !sameDevice;
+  if (main) main.classList.toggle('is-same-device', sameDevice);
+
+  if (sameDevice) {
+    applySameDeviceButton(currentQrPayloadUrl);
+  }
+
+  syncSameDeviceTitleRowHeight();
+}
+
 function applyQrVisualConfig(config) {
   const root = document.documentElement;
   root.style.setProperty('--qr-size', `${config.qrcode_size}px`);
@@ -280,6 +335,8 @@ function applyQrVisualConfig(config) {
     applyQrCodeLink(payloadUrl);
   }
 
+  applySameDeviceButton(payloadUrl);
+  applyFlowMode();
   applyDebugPanel();
 
   requestAnimationFrame(adjustQrIconLayout);
@@ -375,7 +432,11 @@ function updateShellTexts(t) {
   if (footerNav) footerNav.setAttribute('aria-label', t('footer.nav_label'));
 
   const noscriptMsg = document.getElementById('noscript-message');
-  if (noscriptMsg) noscriptMsg.textContent = t('noscript.message');
+  if (noscriptMsg) {
+    noscriptMsg.textContent = isSameDeviceFlow()
+      ? walletPlainText(t, 'noscript.sameDeviceMessage')
+      : t('noscript.message');
+  }
 
   const pageTitle = t('page_title');
   const tabTitle = document.getElementById('tab-title');
@@ -383,13 +444,23 @@ function updateShellTexts(t) {
   document.title = pageTitle;
 
   const metaDesc = document.getElementById('meta-description');
-  if (metaDesc) metaDesc.setAttribute('content', walletTranslation(t, 'meta.description'));
+  if (metaDesc) {
+    metaDesc.setAttribute(
+      'content',
+      walletTranslation(t, isSameDeviceFlow() ? 'meta.descriptionSameDevice' : 'meta.description'),
+    );
+  }
 
   const reloadLabel = document.getElementById('qr-reload-label');
   if (reloadLabel) reloadLabel.textContent = t('qrCodeReloadLabel');
 
   const cancelLink = document.getElementById('qr-cancel-link');
   if (cancelLink) cancelLink.textContent = t('cancelLabel');
+
+  const openBtn = document.getElementById('same-device-open-btn');
+  if (openBtn) {
+    openBtn.textContent = walletPlainText(t, 'openWalletLabel');
+  }
 
   applyDebugPanel(t);
 
@@ -398,8 +469,18 @@ function updateShellTexts(t) {
 
 function updateTexts(t) {
   updateShellTexts(t);
+  applyFlowMode();
 
   const title = document.getElementById('content-title');
+  const support = document.getElementById('content-text');
+
+  if (isSameDeviceFlow()) {
+    if (title) title.textContent = walletPlainText(t, 'appTitle');
+    if (support) support.textContent = walletPlainText(t, 'appText');
+    syncSameDeviceTitleRowHeight();
+    return;
+  }
+
   if (title) title.textContent = t('contentTitle');
 
   const info = document.getElementById('content-qrcode-info-text');
@@ -413,7 +494,6 @@ function updateTexts(t) {
       });
   }
 
-  const support = document.getElementById('content-text');
   if (support) support.innerHTML = walletTranslation(t, 'supportText');
 }
 
@@ -507,7 +587,7 @@ function initI18n() {
       lng: initialLang,
       fallbackLng: 'it',
       backend: {
-        loadPath: `${getBasePath()}locales/qr-{{lng}}.json?v=wallet-ui-qr-20261117d`,
+        loadPath: `${getBasePath()}locales/qr-{{lng}}.json?v=wallet-ui-qr-20261218b`,
       },
     })
     .then((t) => {
@@ -520,7 +600,7 @@ function initI18n() {
         });
       }
       updateTexts(t);
-      startCountdown();
+      if (!isSameDeviceFlow()) startCountdown();
     })
     .catch((err) => {
       console.error('qr-code-page: i18next init failed', err);
@@ -532,8 +612,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadTrustedWallets();
   resolveSelectedWalletFromUrl();
   applyDemoConfig();
+  applyFlowMode();
   setupBackLink();
   setupCancelLink();
   document.querySelector('qr-code')?.addEventListener('codeRendered', adjustQrIconLayout);
+  window.addEventListener('resize', syncSameDeviceTitleRowHeight);
   initI18n();
 });
