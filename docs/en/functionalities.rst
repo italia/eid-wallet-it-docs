@@ -1520,27 +1520,9 @@ Presentation of Electronic Attestations Errors
     - Wallet Provider
   * - The Relying Party is not registered in the Infrastructure of Trust 
     - Wallet Provider
-  * - The Relying Party returns a “KO” on the request object (request object does not comply, DCQL query does not comply, the request object's signature does not comply) 
-    - Wallet Provider, Relying Party
-  * - The data required to complete the request was not received (e.g. sharing not authorized, documents or requirements missing)
-    - Relying Party
-  * - The User does not consent to sharing the data required for the presentation
-    - Relying Party
-  * - The Authentication process is unsuccessful
-    - Relying Party
-  * - The Wallet Instance rejects the presentation request
-    - Relying Party
-  * - The presented data is not valid (e.g. expired, revoked, or incomplete Attestation)
-    - Relying Party
-  * - The format of the presented data is not supported by the service
-    - Relying Party
-  * - The Authentication request has expired
+  * - The Relying Party returns a “KO” on the request object (request object does not comply, DCQL query does not comply, the request object's signature does not comply, it's not possible to verify in a safe manner the response of the Wallet Instance) 
     - Relying Party
   * - The Authentication session is not valid (e.g. no longer available, already used, or invalid return link)
-    - Relying Party
-  * - The response received from the Wallet Instance is not in the expected format
-    - Relying Party
-  * - The Wallet Instance response cannot be securely verified
     - Relying Party
 
 Management of Electronic Attestations Errors
