@@ -30,8 +30,8 @@
     "close": "Chiudi"
   },
   "body": {
-    "description": "Autenticazione non riuscita",
-    "guidance": "Si è verificato un errore durante il processo di autenticazione. Riprova oppure contatta l'assistenza se il problema persiste.",
+    "description": "Si è verificato un problema tecnico",
+    "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore ###). Riprova, se il problema persiste contatta l’assistenza.",
     "action": "Riprova",
     "assistance_link": "Contatta l'assistenza",
     "assistance_link_title": "Vai alla pagina di assistenza"
