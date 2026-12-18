@@ -8,14 +8,12 @@
       "it": {
         "title": "Non siamo riusciti a recuperare i dati necessari",
         "guidance": "Non abbiamo ricevuto i dati necessari per completare la richiesta. Verifica di aver autorizzato la condivisione dei dati e di possedere i documenti e i requisiti necessari per accedere.",
-        "action": "Riprova",
-        "assistance": "Contatta l'assistenza"
+        "action": "Riprova"
       },
       "en": {
-        "title": "We were unable to retrieve the required data",
-        "guidance": "We did not receive the data needed to complete the request. Check that you have authorized data sharing and that you have the documents and requirements needed to access.",
-        "action": "Try again",
-        "assistance": "Contact support"
+        "title": "We were unable to retrieve the necessary data",
+        "guidance": "We did not receive the information needed to complete your request. Please verify that you have authorized the presentation of your information and that you have the necessary documents and meet the requirements for access.",
+        "action": "Try again"
       }
     },
     "consent-denied": {
@@ -25,16 +23,14 @@
         "create_authorize_error_response_user_denies"
       ],
       "it": {
-        "title": "Non siamo riusciti a recuperare i dati della tua identità digitale",
-        "guidance": "Ricorda che per accedere con IT-Wallet devi acconsentire alla lettura dei tuoi dati. Se il problema si ripete, contatta l'assistenza.",
-        "action": "Riprova",
-        "assistance": "Contatta l'assistenza"
+        "title": "Non siamo riusciti a recuperare i dati necessari",
+        "guidance": "Non abbiamo ricevuto i dati necessari per completare la richiesta. Verifica di aver autorizzato la condivisione dei dati e di possedere i documenti e i requisiti necessari per accedere.",
+        "action": "Riprova"
       },
       "en": {
-        "title": "We were unable to retrieve your digital identity data",
-        "guidance": "Remember that to log in with IT-Wallet you must consent to the reading of your information. If the problem persists, please contact support.",
-        "action": "Try again",
-        "assistance": "Contact support"
+        "title": "We were unable to retrieve the necessary data",
+        "guidance": "We did not receive the information needed to complete your request. Please verify that you have authorized the presentation of your information and that you have the necessary documents and meet the requirements for access.",
+        "action": "Try again"
       }
     },
     "authentication-failed": {
@@ -44,14 +40,14 @@
         "status_endpoint when session finalized with error_response"
       ],
       "it": {
-        "title": "Autenticazione non riuscita",
-        "guidance": "Si è verificato un errore durante il processo di autenticazione. Riprova dall'homepage del servizio oppure contatta l'assistenza se il problema persiste.",
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `authentication_failed`). Riprova, se il problema persiste contatta l’assistenza.",
         "action": "Riprova",
         "assistance": "Contatta l'assistenza"
       },
       "en": {
-        "title": "Authentication failed",
-        "guidance": "An error occurred during the authentication process. Try again from the service homepage, or contact support if the problem persists.",
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`authentication_failed` error). Try again, if the error persists contact support.",
         "action": "Try again",
         "assistance": "Contact support"
       }
@@ -63,30 +59,28 @@
         "authorization_error.html wallet error passthrough"
       ],
       "it": {
-        "title": "La richiesta è stata rifiutata dall'app Wallet",
-        "guidance": "L'Istanza del Wallet ha rifiutato la richiesta di autenticazione. Riprova oppure verifica lo stato dell'app e contatta l'assistenza se il problema continua.",
-        "action": "Riprova",
-        "assistance": "Contatta l'assistenza"
+        "title": "Non siamo riusciti a recuperare i dati necessari",
+        "guidance": "Non abbiamo ricevuto i dati necessari per completare la richiesta. Verifica di aver autorizzato la condivisione dei dati e di possedere i documenti e i requisiti necessari per accedere.",
+        "action": "Riprova"
       },
       "en": {
-        "title": "The request was rejected by the Wallet app",
-        "guidance": "The Wallet Instance rejected the authentication request. Try again, or check the app status and contact support if the problem continues.",
-        "action": "Try again",
-        "assistance": "Contact support"
+        "title": "We were unable to retrieve the necessary data",
+        "guidance": "We did not receive the information needed to complete your request. Please verify that you have authorized the presentation of your information and that you have the necessary documents and meet the requirements for access.",
+        "action": "Try again"
       }
     },
     "wallet-malfunction": {
       "code": "wallet_malfunction",
       "pyeudiw": [],
       "it": {
-        "title": "Problema con l'Istanza del Wallet",
-        "guidance": "L'Istanza del Wallet non risponde correttamente. Chiudi e riapri l'app, verifica di avere l'ultima versione e riprova. Se il problema persiste, contatta l'assistenza.",
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `wallet_malfunction`). Riprova, se il problema persiste contatta l’assistenza.",
         "action": "Riprova",
         "assistance": "Contatta l'assistenza"
       },
       "en": {
-        "title": "Wallet Instance issue",
-        "guidance": "The Wallet Instance is not responding correctly. Close and reopen the app, make sure you have the latest version, then try again. If the problem persists, contact support.",
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`wallet_malfunction` error). Try again, if the error persists contact support.",
         "action": "Try again",
         "assistance": "Contact support"
       }
@@ -95,16 +89,14 @@
       "code": "required_attributes_missing",
       "pyeudiw": [],
       "it": {
-        "title": "Non possiedi gli attestati richiesti per questo servizio",
-        "guidance": "Nella tua Istanza del Wallet non risultano gli Attributi contenuti in uno o più Attestati Elettronici necessari per accedere. Verifica di avere i documenti richiesti e riprova.",
-        "action": "Riprova",
-        "assistance": "Contatta l'assistenza"
+        "title": "Non siamo riusciti a recuperare i dati necessari",
+        "guidance": "Non abbiamo ricevuto i dati necessari per completare la richiesta. Verifica di aver autorizzato la condivisione dei dati e di possedere i documenti e i requisiti necessari per accedere.",
+        "action": "Riprova"
       },
       "en": {
-        "title": "You do not hold the attestations required for this service",
-        "guidance": "Your Wallet Instance does not contain the Attributes from one or more Electronic Attestations needed to access this service. Check that you have the required documents and try again.",
-        "action": "Try again",
-        "assistance": "Contact support"
+        "title": "We were unable to retrieve the necessary data",
+        "guidance": "We did not receive the information needed to complete your request. Please verify that you have authorized the presentation of your information and that you have the necessary documents and meet the requirements for access.",
+        "action": "Try again"
       }
     },
     "presentation-invalid": {
@@ -119,15 +111,13 @@
       ],
       "it": {
         "title": "I dati presentati non sono validi",
-        "guidance": "L'attestato o i dati presentati non possono essere accettati (ad esempio scaduti, revocati o incompleti). Verifica i documenti nel Wallet e riprova.",
-        "action": "Riprova",
-        "assistance": "Contatta l'assistenza"
+        "guidance": "La verifica non è andata a buon fine perché i dati presentati non sembrano essere validi. Controlla che i documenti non siano scaduti, in caso aggiornali e riprova.",
+        "action": "Riprova"
       },
       "en": {
-        "title": "The presented data is not valid",
-        "guidance": "The credential or data presented cannot be accepted (for example expired, revoked, or incomplete). Check the documents in your Wallet and try again.",
-        "action": "Try again",
-        "assistance": "Contact support"
+        "title": "The submitted data is invalid",
+        "guidance": "Verification was unsuccessful because the submitted data appears to be invalid. Check that your documents have not expired. If they have, update them and try again.",
+        "action": "Try again"
       }
     },
     "presentation-unsupported-format": {
@@ -138,14 +128,14 @@
         "invalid DCQL response: vp_format not supported"
       ],
       "it": {
-        "title": "Formato di presentazione non supportato",
-        "guidance": "Il formato dei dati inviato dal Wallet non è supportato da questo servizio. Aggiorna l'app Wallet e riprova. Se il problema persiste, contatta l'assistenza.",
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `invalid_request`). Riprova, se il problema persiste contatta l’assistenza.",
         "action": "Riprova",
         "assistance": "Contatta l'assistenza"
       },
       "en": {
-        "title": "Presentation format not supported",
-        "guidance": "The data format sent by the Wallet is not supported by this service. Update the Wallet app and try again. If the problem persists, contact support.",
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`invalid_request` error). Try again, if the error persists contact support.",
         "action": "Try again",
         "assistance": "Contact support"
       }
@@ -158,16 +148,14 @@
         "status_endpoint / get_response_endpoint expired session"
       ],
       "it": {
-        "title": "La richiesta di autenticazione è scaduta",
-        "guidance": "Il tempo a disposizione per completare l'autenticazione è terminato. Avvia di nuovo l'accesso dal servizio.",
-        "action": "Riprova",
-        "assistance": "Contatta l'assistenza"
+        "title": "La sessione è scaduta",
+        "guidance": "Il tempo disponibile per completare l'operazione è terminato. Torna al servizio e ripeti l'accesso.",
+        "action": "Riprova"
       },
       "en": {
-        "title": "The authentication request has expired",
-        "guidance": "The time available to complete authentication has ended. Start the login again from the service.",
-        "action": "Try again",
-        "assistance": "Contact support"
+        "title": "Your session has expired",
+        "guidance": "The time allowed to complete the operation has expired. Return to the service and sign in again.",
+        "action": "Try again"
       }
     },
     "session-invalid": {
@@ -182,16 +170,14 @@
         "previous authn session not found"
       ],
       "it": {
-        "title": "Sessione di autenticazione non valida",
-        "guidance": "La sessione non è più disponibile, è già stata usata oppure il collegamento di ritorno non è valido. Riparti dall'accesso al servizio.",
-        "action": "Riprova",
-        "assistance": "Contatta l'assistenza"
+        "title": "La sessione è scaduta",
+        "guidance": "Il tempo disponibile per completare l'operazione è terminato. Torna al servizio e ripeti l'accesso.",
+        "action": "Riprova"
       },
       "en": {
-        "title": "Invalid authentication session",
-        "guidance": "The session is no longer available, has already been used, or the return link is invalid. Start again from the service login.",
-        "action": "Try again",
-        "assistance": "Contact support"
+        "title": "Your session has expired",
+        "guidance": "The time allowed to complete the operation has expired. Return to the service and sign in again.",
+        "action": "Try again"
       }
     },
     "response-malformed": {
@@ -201,14 +187,14 @@
         "invalid authorization response: cannot parse the payload"
       ],
       "it": {
-        "title": "Risposta di autenticazione non corretta",
-        "guidance": "La risposta ricevuta dal Wallet non è nel formato atteso. Riprova l'accesso. Se il problema si ripete, contatta l'assistenza.",
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `invalid_request`). Riprova, se il problema persiste contatta l’assistenza.",
         "action": "Riprova",
         "assistance": "Contatta l'assistenza"
       },
       "en": {
-        "title": "Incorrect authentication response",
-        "guidance": "The response received from the Wallet is not in the expected format. Try logging in again. If the problem repeats, contact support.",
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`invalid_request` error). Try again, if the error persists contact support.",
         "action": "Try again",
         "assistance": "Contact support"
       }
@@ -221,14 +207,14 @@
         "JWE/JWT decrypt or algorithm validation failure"
       ],
       "it": {
-        "title": "Errore nella verifica sicura della risposta",
-        "guidance": "Non è stato possibile verificare in modo sicuro la risposta del Wallet. Riprova. Se il problema persiste, contatta l'assistenza.",
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `invalid_client`). Riprova, se il problema persiste contatta l’assistenza.",
         "action": "Riprova",
         "assistance": "Contatta l'assistenza"
       },
       "en": {
-        "title": "Secure response verification failed",
-        "guidance": "The Wallet response could not be securely verified. Try again. If the problem persists, contact support.",
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (error `invalid_client`). Try again, if the error persists contact support.",
         "action": "Try again",
         "assistance": "Contact support"
       }
@@ -242,14 +228,14 @@
         "generic invalid_request without a more specific slug"
       ],
       "it": {
-        "title": "Si è verificato un errore tecnico",
-        "guidance": "Un problema tecnico ha interrotto l'autenticazione. Attendi qualche minuto e riprova. Se il problema persiste, contatta l'assistenza.",
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `invalid_request`). Riprova, se il problema persiste contatta l’assistenza.",
         "action": "Riprova",
         "assistance": "Contatta l'assistenza"
       },
       "en": {
-        "title": "A technical error occurred",
-        "guidance": "A technical issue interrupted authentication. Wait a few minutes and try again. If the problem persists, contact support.",
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`invalid_request` error). Try again, if the error persists contact support.",
         "action": "Try again",
         "assistance": "Contact support"
       }
@@ -263,16 +249,14 @@
         "connectivity failures surfaced to the RP touchpoint"
       ],
       "it": {
-        "title": "Problema di connessione",
-        "guidance": "Non è stato possibile completare l'autenticazione per un problema di rete. Controlla la connessione e riprova.",
-        "action": "Riprova",
-        "assistance": "Contatta l'assistenza"
+        "title": "Si è verificato un problema di connessione",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta per un problema di rete. Controlla la connessione e riprova.",
+        "action": "Riprova"
       },
       "en": {
-        "title": "Connection problem",
-        "guidance": "Authentication could not be completed due to a network issue. Check your connection and try again.",
-        "action": "Try again",
-        "assistance": "Contact support"
+        "title": "A connection problem has occurred",
+        "guidance": "Your request could not be completed due to a network issue. Check your internet connection and try again.",
+        "action": "Try again"
       }
     },
     "server-error": {
@@ -285,14 +269,32 @@
         "_handle_500"
       ],
       "it": {
-        "title": "Errore del servizio",
-        "guidance": "Il servizio non è riuscito a completare l'autenticazione per un problema interno. Riprova tra qualche minuto. Se il problema persiste oltre un'ora, contatta l'assistenza.",
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `server_error`). Riprova, se il problema persiste contatta l’assistenza.",
         "action": "Riprova",
         "assistance": "Contatta l'assistenza"
       },
       "en": {
-        "title": "Service error",
-        "guidance": "The service could not complete authentication due to an internal issue. Try again in a few minutes. If the problem persists for more than one hour, contact support.",
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`server_error` error). Try again, if the error persists contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "same-device-cross-agent": {
+      "code": "invalid_session",
+      "pyeudiw": [
+        "same-device flow resumed in a different user-agent / default browser"
+      ],
+      "it": {
+        "title": "Autenticazione non riuscita",
+        "guidance": "Non è stato possibile effettuare l’accesso per un errore di sistema. Inizia l’autenticazione dal browser normalmente in uso sul sistema operativo e riprova. Se il problema persiste contatta l’assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "Authentication failed",
+        "guidance": "You couldn't sign in due to a system error. Start the authentication process using the browser you normally use on your operating system and try again. If the problem persists, contact support.",
         "action": "Try again",
         "assistance": "Contact support"
       }

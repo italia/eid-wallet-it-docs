@@ -64,6 +64,7 @@ https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/err
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=technical
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=network
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=server-error
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/it/_static/error-page/error_page.html?error=same-device-cross-agent
 ```
 
 #### English
@@ -85,6 +86,7 @@ https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/err
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=technical
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=network
 https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=server-error
+https://italia.github.io/eid-wallet-it-docs/prs/pr1268/en/_static/error-page/error_page.html?error=same-device-cross-agent
 ```
 
 ### Personalizzazione
@@ -102,7 +104,7 @@ Ogni slug espone:
 
 - `code`: codice macchina (allineato dove possibile a OAuth / pyeudiw)
 - `pyeudiw`: riferimenti a errori/eccezioni del backend OpenID4VP
-- `it` / `en`: `title`, `guidance`, `action`, `assistance`
+- `it` / `en`: `title`, `guidance`, `action`; `assistance` solo quando va mostrato il link di assistenza
 
 ### Slug disponibili
 
@@ -123,6 +125,7 @@ Ogni slug espone:
 | `technical` | `invalid_request` | Errore tecnico generico (spec + pyeudiw) |
 | `network` | `network_error` | Assenza di rete / HTTP client failures |
 | `server-error` | `server_error` | `_handle_500`, storage / internal state |
+| `same-device-cross-agent` | `invalid_session` | Flusso same-device ripreso in un user-agent diverso / browser predefinito |
 
 In `functionalities.rst` (IT e EN) le casistiche della sezione «Errori di presentazione» sono una lista non esaustiva di alto livello. Il catalogo `errors.json` resta più granulare per i copy della Error Page.
 
@@ -155,6 +158,7 @@ Attivazione, ottenimento, gestione e disattivazione restano fuori da questo cata
 | `invalid_request` (parse payload) | `response-malformed` |
 | altri errori wallet | `wallet-rejected` |
 | fallimento generico | `technical` o `authentication-failed` |
+| same-device cross-agent | `same-device-cross-agent` |
 
 ## Dipendenze esterne (CDN)
 
