@@ -116,9 +116,9 @@ For Digital Credentials issued in a single batch, each Credential immediately en
 Credential Lifecycle Management
 -------------------------------
 
-While :numref:`fig_DigitalCredential_States` shows the different states a Digital Credential may acquire during its lifecycle,
-:numref:`fig_DigitalCredential_Lifecycle` shows the point of view of Wallet Instances and Credential Issuers in managing the Digital Credential lifecycle
-and the effect on their local storage.
+:numref:`fig_DigitalCredential_States` shows the different states a Digital Credential may acquire during its lifecycle.
+:numref:`fig_DigitalCredential_Lifecycle` shows the point of view of Wallet Instances and Credential Issuers in managing the Digital Credential lifecycle.
+That figure also shows the effect on their local storage.
 
 .. _fig_DigitalCredential_Lifecycle:
 .. plantuml:: plantuml/credential-lifecycle.puml

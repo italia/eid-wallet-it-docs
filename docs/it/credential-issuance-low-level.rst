@@ -462,7 +462,7 @@ La figura seguente mostra come ottenere un nuovo Access Token DPoP dal Token End
 ..     Refresh Token Flow
 
 .. note::
-  L'aggiornamento di un Token può essere attivato da diverse azioni (ad esempio, l'eliminazione di un Attestato Elettronico da parte dell'Utente). In ogni caso, si suppone che le Istanze del Wallet siano in esecuzione e che il relativo materiale crittografico sia sbloccato.
+  L'aggiornamento di un Token può essere attivato da diverse azioni (ad esempio, l'emissione differita o la riemissione di un Attestato Elettronico). In ogni caso, si suppone che le Istanze del Wallet siano in esecuzione e che il relativo materiale crittografico sia sbloccato.
 
 **Passo 1**: L'Istanza del Wallet DEVE creare un nuovo JWT di `DPoP proof` e una nuova prova di possesso dell'Attestato di Unità di Wallet per la richiesta di token del Credential Issuer (:ref:`WP_068a <wallet-credential-issuance-testcases>`).
 
