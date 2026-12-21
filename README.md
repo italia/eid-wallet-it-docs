@@ -88,7 +88,16 @@ For previous releases see [RELEASES-HISTORY.md](RELEASES-HISTORY.md).
 <img width="1894" height="734" alt="image" src="https://github.com/user-attachments/assets/cdc81d14-4665-41c8-b251-385a1170a299" />
 
 
-#### Build HTML with Sphinx
+#### Local CI
+
+```bash
+make deps
+make ci
+```
+
+`make ci` runs the pull-request checks, including the editorial clarity index. `make help` lists the individual targets.
+
+### Build HTML with Sphinx
 ````
 pip install -r requirements-dev.txt
 
