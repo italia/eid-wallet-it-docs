@@ -105,7 +105,7 @@ Quando è richiesta una validazione del Federation Trust Anchor, tutte le Entit�
 Le Entità POSSONO inoltre conservare una copia locale nota delle chiavi pubbliche del Federation Trust Anchor.
 Una copia locale nota PUÒ essere usata solo finché è valida. Una copia locale nota DEVE essere aggiornata quando si verifica una rotazione di chiave.
 
-L'Entity Configuration del Federation Trust Anchor fornisce inoltre i Signing Trust Anchor della PKI di firma X.509, usati per verificare le Credenziali ancorate a questo framework, e i National Wallet Trust Anchor usati per verificare le Wallet Unit Attestation e le Key Attestation.
+L'Entity Configuration del Federation Trust Anchor fornisce inoltre i Signing Trust Anchor della PKI di firma X.509, usati per verificare le Credenziali ancorate a questo framework, e i National Wallet Trust Anchor.
 La loro distribuzione e validazione sono definite in :ref:`trust-evaluation:Signing Trust Anchor Distribution` e :ref:`trust-evaluation:Wallet Trust Anchor Distribution`, rispettivamente, in quanto concernono la verifica di un'attestation e non la validazione del Federation Trust Anchor.
 
 Federation Trust Anchor Validation
@@ -302,9 +302,9 @@ Signing Trust Anchor Validation Procedure
 
 La procedura dipende dal formato dell'attestation.
 
-Per le attestation in formato JOSE, come gli Attestati Elettronici in formato SD-JWT VC e la Wallet Instance Attestation, l'issuer è identificato dal claim ``iss`` e la chiave di verifica della firma è referenziata dal parametro di header ``kid``.
+Per le Credenziali in formato JOSE, come gli Attestati Elettronici in formato SD-JWT VC, l'issuer è identificato dal claim ``iss`` e la chiave di verifica della firma è referenziata dal parametro di header ``kid``.
 La chiave DEVE essere risolta all'interno dei metadata finali dell'issuer, ottenuti attraverso la Federation Trust Chain.
-L'artifact PUÒ recare l'header JOSE ``trust_chain`` per consentire la validazione senza un nuovo processo di discovery.
+La Credenziale PUÒ recare l'header JOSE ``trust_chain`` per consentire la validazione senza un nuovo processo di discovery.
 
 Per le Credenziali in formato mdoc il Mobile Security Object reca il certificato Document Signer nell'header ``x5chain``.
 La firma è verificata con tale certificato.
@@ -339,37 +339,40 @@ All'interno di IT-Wallet, quando la configurazione di federazione e lo status de
 Wallet Trust Anchor Distribution and Validation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Questo processo stabilisce e valida il National Wallet Trust Anchor usato per validare le Wallet Instance Attestation e le Key Attestation emesse da un Wallet Provider nel Trust Framework Nazionale.
+Questo processo stabilisce e valida il National Wallet Trust Anchor usato per lo stato delle Wallet Instance Attestation e delle Key Attestation emesse da un Wallet Provider nel Trust Framework Nazionale.
 
-Il National Wallet Trust Anchor è la root della PKI X.509 usata dal Wallet Provider per firmare le Wallet Unit Attestation. È distinto dal Federation Trust Anchor, che è la root delle dichiarazioni di federazione, e dal Signing Trust Anchor usato da un Credential Issuer per gli Attestati Elettronici.
+Il National Wallet Trust Anchor è distinto dal Federation Trust Anchor, che è la root delle dichiarazioni di federazione, e dal Signing Trust Anchor usato da un Credential Issuer per gli Attestati Elettronici.
 
 Wallet Trust Anchor Validation
 """"""""""""""""""""""""""""""""""""""
 
-Per una Wallet Instance Attestation o una Key Attestation che reca una catena di certificati di firma X.509, il Trust Evaluator DEVE validare la catena rispetto al National Wallet Trust Anchor applicabile prima di accettare la firma dell'attestation.
+Questa procedura valida una Wallet Instance Attestation o una Key Attestation nel percorso Nazionale.
+Il Trust Evaluator DEVE rifiutare la Wallet Instance Attestation o la Key Attestation se l'header ``trust_chain`` è assente.
+Il Trust Evaluator DEVE rifiutare la Wallet Instance Attestation o la Key Attestation se l'header ``kid`` è assente.
+Il Trust Evaluator DEVE validare la Trust Chain contenuta nell'header ``trust_chain``.
+Il Trust Evaluator DEVE verificare la firma della Wallet Instance Attestation o della Key Attestation con la chiave identificata da ``kid`` nei metadata finali ``openid_wallet_provider``.
 
 Wallet Trust Anchor Validation: Input
 .....................................
 
-- La Wallet Instance Attestation o Key Attestation firmata e la sua catena di certificati di firma.
-- La Trust Chain validata del Wallet Provider.
-- Il National Wallet Trust Anchor applicabile ottenuto come definito in :ref:`trust-evaluation:Wallet Trust Anchor Distribution`.
+- La Wallet Instance Attestation o la Key Attestation firmata.
+- L'header ``trust_chain`` di quella attestation.
+- L'header ``kid`` di quella attestation.
 
 Wallet Trust Anchor Validation: Esito
 .....................................
 
-- Il certificato di firma del Wallet Provider e l'attestation validati.
-- La conferma che il certificato di firma appartiene al Wallet Provider identificato dalla Trust Chain validata.
+- L'attestation validata.
+- Il Wallet Provider identificato dal subject della Trust Chain.
 
 Wallet Trust Anchor Validation: Processo
 ........................................
 
-1. Validare la Trust Chain del Wallet Provider e derivarne i metadata finali come definito in :ref:`trust-evaluation:Federation Trust Chain` e :ref:`trust-evaluation:Metadata Retrieval and Validation`.
-2. Estrarre la catena di certificati di firma dall'header JOSE ``x5c`` della Wallet Instance Attestation o Key Attestation. Il National Wallet Trust Anchor NON DEVE essere incluso in questa catena.
-3. Validare la catena di certificati rispetto al National Wallet Trust Anchor applicabile come definito in :ref:`trust-evaluation:X.509 Certificate Chain Validation`.
-4. Verificare la firma dell'attestation con il certificato end-entity validato.
-5. Verificare che il Federation Entity Identifier estratto dal certificato end-entity corrisponda al Wallet Provider identificato dalla Trust Chain.
-6. Controllare la validità temporale e lo status di revoca dell'attestation come richiesto dal profilo di attestation applicabile.
+1. Validare la Trust Chain contenuta nell'header ``trust_chain`` e derivarne i metadata finali come definito in :ref:`trust-evaluation:Federation Trust Chain` e :ref:`trust-evaluation:Metadata Retrieval and Validation`.
+2. Identificare il Wallet Provider come subject del leaf Entity Statement.
+3. Selezionare nei metadata finali ``openid_wallet_provider`` la chiave pubblica referenziata dall'header ``kid``.
+4. Verificare la firma dell'attestation con la chiave selezionata.
+5. Controllare la validità temporale e lo status di revoca dell'attestation come richiesto dal profilo di attestation applicabile.
 
 Se un qualsiasi passo fallisce, la Wallet Instance Attestation o Key Attestation NON DEVE essere considerata emessa da un Wallet Provider fidato.
 
@@ -450,14 +453,13 @@ Nel flusso di emissione questo è realizzato con OAuth 2.0 Attestation-Based Cli
 Per stabilire la fiducia nella Wallet Unit, il Trust Evaluator DEVE:
 
 - Stabilire la fiducia nel Wallet Provider che ha emesso la Wallet Instance Attestation.
-- Validare la Wallet Instance Attestation come definito in :ref:`trust-evaluation:Wallet Trust Anchor Validation` usando il National Wallet Trust Anchor.
+- Validare la Wallet Instance Attestation come definito in :ref:`trust-evaluation:Wallet Trust Anchor Validation`.
 
 Wallet Unit Authentication: Input
 .................................
 
 - La Wallet Instance Attestation presentata dalla Wallet Unit.
 - La prova di possesso della chiave attestata nella Wallet Instance Attestation.
-- Una Trust Chain relativa al Wallet Provider.
 
 Wallet Unit Authentication: Esito
 .................................
@@ -467,10 +469,9 @@ Il Trust Evaluator DEVE produrre ``AUTHENTICATED`` o ``NON_AUTHENTICATED`` per l
 Wallet Unit Authentication: Processo
 ....................................
 
-1. Validare la Trust Chain relativa al Wallet Provider che ha emesso la Wallet Instance Attestation e derivarne i metadata finali (vedi :ref:`trust-evaluation:Federation Trust Chain` e :ref:`trust-evaluation:Metadata Retrieval and Validation`).
-2. Validare la Wallet Instance Attestation come definito in :ref:`trust-evaluation:Wallet Trust Anchor Validation` usando il National Wallet Trust Anchor.
-3. Controllare la validità temporale e lo status di revoca della Wallet Instance Attestation.
-4. Verificare la prova di possesso della chiave attestata, secondo il protocollo in uso.
+1. Validare la Wallet Instance Attestation come definito in :ref:`trust-evaluation:Wallet Trust Anchor Validation`.
+2. Controllare la validità temporale e lo status di revoca della Wallet Instance Attestation.
+3. Verificare la prova di possesso della chiave attestata, secondo il protocollo in uso.
 
 Relying Party Proximity Authentication
 """""""""""""""""""""""""""""""""""""""

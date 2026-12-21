@@ -1,0 +1,76 @@
+@startuml
+skinparam style strictuml
+skinparam ActivityBackgroundColor #F9F9F9
+skinparam ActivityBorderColor #333333
+skinparam PartitionBackgroundColor #EBF5FB
+skinparam PartitionBorderColor #2980B9
+skinparam NoteBackgroundColor #FEF9E7
+
+title WIA and KA validation at issuance
+
+start
+
+:The Wallet Instance presents the WIA or the KA;
+:The Credential Issuer receives the artifact;
+:Selects the Trust Framework;
+
+if (Selected Trust Framework?) then (EUDIW)
+  partition "EUDIW path" {
+    if (x5c present?) then (yes)
+      :Obtain the Trust Anchor\nfrom the Wallet Providers LoTE;
+      :Validate the certificate chain;
+      if (Chain valid?) then (yes)
+        :Verify the signature with the\nend-entity certificate;
+        if (Signature valid?) then (yes)
+        else (no)
+          :Reject the attestation;
+          stop
+        endif
+      else (no)
+        :Reject the attestation;
+        stop
+      endif
+    else (no)
+      :Reject the attestation;
+      stop
+    endif
+  }
+else (National)
+  partition "National path" {
+    if (trust_chain present?) then (yes)
+      if (kid present?) then (yes)
+        :Validate the Trust Chain;
+        if (Trust Chain valid?) then (yes)
+          :Wallet Provider equals\nthe leaf subject;
+          :Select the key with kid\nin the final metadata;
+          :Verify the signature;
+          if (Signature valid?) then (yes)
+          else (no)
+            :Reject the attestation;
+            stop
+          endif
+        else (no)
+          :Reject the attestation;
+          stop
+        endif
+      else (no)
+        :Reject the attestation;
+        stop
+      endif
+    else (no)
+      :Reject the attestation;
+      stop
+    endif
+  }
+endif
+
+:Verify PoP, cnf and temporal status;
+if (PoP and status valid?) then (yes)
+  :Trusted Wallet Provider;
+  stop
+else (no)
+  :Reject the attestation;
+  stop
+endif
+
+@enduml

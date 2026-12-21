@@ -236,7 +236,7 @@ L'``OAuth-Client-Attestation`` è firmato utilizzando la chiave privata associat
    3. Il Credential Issuer DEVE assicurarsi che il ``redirect_uri`` corrisponda al valore incluso nel precedente `Request Object` (vedi Sezione 3.1.3.1. di [`OIDC`_]).
    4. Il Credential Issuer DEVE validare il JWT di `DPoP proof`, secondo la Sezione 4.3 di (:rfc:`9449`).
    5. Il Credential Issuer DEVE verificare il parametro ``code_verifier`` secondo il meccanismo PKCE, assicurandosi che corrisponda al ``code_challenge`` associato al codice di autorizzazione come definito nella Sezione 4.6 di :rfc:`7636`. In caso contrario, il Credential Issuer DEVE rifiutare la richiesta (:ref:`CI_061a <test-plans-credential-issuer:Matrice dei Test per il Credential Issuer>`).
-   6. Il Credential Issuer DEVE ripetere i controlli definiti per il PAR Endpoint. I controlli riguardano il Fornitore di Wallet, la firma dell'Attestato di Unità di Wallet e la catena del certificato di firma, la validità temporale, lo status di revoca e la prova di possesso. Un trust artifact recuperato in precedenza PUÒ essere riutilizzato solo finché resta valido e aggiornato nell'ambito del trust framework applicabile.
+   6. Il Credential Issuer DEVE ripetere i controlli definiti per il PAR Endpoint. I controlli riguardano il Fornitore di Wallet, la firma dell'Attestato di Unità di Wallet, la validità temporale, lo status di revoca e la prova di possesso. Un trust artifact recuperato in precedenza PUÒ essere riutilizzato solo finché resta valido e aggiornato nell'ambito del trust framework applicabile.
 
 .. literalinclude:: ../../examples/shared/credential-issuance-low-level-4.http
    :language: http
@@ -308,10 +308,9 @@ Di seguito è riportato un esempio non normativo di una `Nonce Response`:
  3. Il parametro dell'header ``alg`` DEVE indicare un algoritmo di firma digitale asimmetrica registrato. Il parametro dell'header ``alg`` NON DEVE essere impostato su `none`.
  4. La firma sulla prova della chiave DEVE essere verificata utilizzando la chiave pubblica specificata nel parametro dell'header.
  5. Il parametro dell'header NON DEVE contenere una chiave privata.
- 6. La firma sul JWT di Key Attestation, come valore del parametro di intestazione ``key_attestation``, DEVE essere verificata utilizzando la chiave pubblica del Wallet Provider. Il parametro di intestazione ``kid`` all'interno del JWT di Key Attestation identifica quella chiave pubblica.
+ 6. Il Credential Issuer DEVE verificare la firma sul JWT di Key Attestation come specificato in :ref:`trust-evaluation:Selection at Issuance`.
  7. Se un valore ``c_nonce`` è stato precedentemente fornito dal server, il claim ``nonce`` nel JWT di prova e il claim ``nonce`` nel JWT di Key Attestation DEVONO corrispondere a tale valore ``c_nonce``. Inoltre, il tempo di creazione del JWT, indicato dal claim ``iat`` o da un timestamp gestito dal server tramite il claim ``nonce``, DEVE rientrare in una finestra temporale accettabile determinata dal server.
  8. Per ciascuna Key Attestation di una Wallet Unit, il Credential Issuer DEVE stabilire la fiducia nel Wallet Provider attraverso il Trust Framework selezionato per la Wallet Instance Attestation, come specificato in :ref:`trust-evaluation:Selection at Issuance`.
-    Il Credential Issuer DEVE validare la catena del certificato di firma della Key Attestation secondo :ref:`trust-evaluation:X509 Certificate Chain Validation Algorithm`.
     Il Credential Issuer DEVE controllare la validità temporale della Key Attestation.
     Il Credential Issuer DEVE controllare lo stato di revoca della Key Attestation.
     Il Credential Issuer DEVE verificare la prova di possesso associata.

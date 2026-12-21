@@ -375,10 +375,10 @@ The JOSE header of the Wallet Instance Attestation JWT contains the following pa
       - REQUIRED. It MUST be set to ``oauth-client-attestation+jwt``
       - `OPENID4VC-HAIP`_.
     * - **trust_chain**
-      - OPTIONAL. Sequence of Entity Statements that composes the Trust Chain related to the Wallet Provider.
+      - REQUIRED on the National path. Sequence of Entity Statements that composes the Trust Chain related to the Wallet Provider.
       - `OID-FED`_ Section 4.3 *Trust Chain Header Parameter*.
     * - **x5c**
-      - REQUIRED. Contains the X.509 public key certificate or certificate chain (:rfc:`5280`) corresponding to the key used to digitally sign the JWT.
+      - REQUIRED on the EUDIW path. Contains the X.509 public key certificate or certificate chain (:rfc:`5280`) corresponding to the key used to digitally sign the JWT.
       - :rfc:`7515` Section 4.1.8, `SD-JWT-VC`_ Section 3.5 and `OPENID4VC-HAIP`_.
 
 The body of the Wallet Instance Attestation JWT contains the following claims:
@@ -438,10 +438,6 @@ Below is a non-normative example of the Wallet Instance Attestation JWT header a
 
 .. note::
     The per-issuer reuse rules for ``client_status.status`` are defined in :ref:`wallet-instance-attestation-issuance:Per-Issuer Status Entry Reuse`.
-
-
-.. note::
-    In accordance with Technical Specification 3 and in derogation from [OPENID4VC-HAIP_], the iss claim is no longer required in the WIA payload. The Wallet Provider identity is inferred from the signing certificate in the ``x5c`` JOSE header parameter.
 
 
 
@@ -678,10 +674,10 @@ The JOSE header of the Key Attestation JWT contains the following parameters:
       - REQUIRED. It MUST be set to ``key-attestation+jwt``
       - `OPENID4VC-HAIP`_.
     * - **trust_chain**
-      - OPTIONAL. Sequence of Entity Statements that composes the Trust Chain related to the Wallet Provider.
+      - REQUIRED on the National path. Sequence of Entity Statements that composes the Trust Chain related to the Wallet Provider.
       - `OID-FED`_ Section 4.3 *Trust Chain Header Parameter*.
     * - **x5c**
-      - REQUIRED. Contains the X.509 public key certificate or certificate chain (:rfc:`5280`) corresponding to the key used to digitally sign the JWT.
+      - REQUIRED on the EUDIW path. Contains the X.509 public key certificate or certificate chain (:rfc:`5280`) corresponding to the key used to digitally sign the JWT.
       - :rfc:`7515` Section 4.1.8.
 
 The body of the Key Attestation JWT contains the following claims:
@@ -795,7 +791,7 @@ The Wallet Provider MUST act as both the Status Issuer and the Status Provider.
 The Wallet Provider MUST publish each SLT by HTTP GET at the URI in the WIA member ``client_status.status.status_list.uri`` or the KA member ``key_storage_status.status.status_list.uri``.
 Media types, the JWT or CWT format, and signature protection are specified in :ref:`credential-revocation:Token Status List (Digital Credentials Profile)`.
 
-Regardless of the format, the Wallet Provider MUST sign the SLT with the Trust Anchor used to validate its Wallet Instance Attestations, as specified in :ref:`infrastructure-trust:Revocation Trust Anchors`.
+Regardless of the format, the Wallet Provider MUST sign the SLT as specified in :ref:`infrastructure-trust:Revocation Trust Anchors`.
 
 Privacy Considerations
 """"""""""""""""""""""

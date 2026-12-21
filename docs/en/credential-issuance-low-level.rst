@@ -238,7 +238,7 @@ The ``OAuth-Client-Attestation`` is signed using the private key bound to the Wa
    3. The Credential Issuer MUST ensure the ``redirect_uri`` matches the value included in the previous Request Object (see Section 3.1.3.1. of [`OIDC`_]).
    4. The Credential Issuer MUST validate the DPoP Proof JWT, according to (:rfc:`9449`) Section 4.3.
    5. The Credential Issuer MUST verify the ``code_verifier`` parameter according to the PKCE mechanism, ensuring it matches the ``code_challenge`` associated with the authorization code as defined in Section 4.6 of :rfc:`7636`. Otherwise, the Credential Issuer MUST reject the request (:ref:`CI_061a <test-plans-credential-issuer:Credential Issuer Test Matrix>`).
-   6. The Credential Issuer MUST repeat the Wallet Provider, Wallet Instance Attestation signature and signing certificate chain, temporal validity, revocation status, and proof-of-possession checks defined for the PAR Endpoint. A previously retrieved trust artifact MAY be reused only while the trust artifact remains valid and fresh under the applicable trust framework.
+   6. The Credential Issuer MUST repeat the Wallet Provider, Wallet Instance Attestation signature, temporal validity, revocation status, and proof-of-possession checks defined for the PAR Endpoint. A previously retrieved trust artifact MAY be reused only while the trust artifact remains valid and fresh under the applicable trust framework.
 
 .. literalinclude:: ../../examples/shared/credential-issuance-low-level-4.http
    :language: http
@@ -310,10 +310,9 @@ Below is a non-normative example of a Nonce Response:
  3. The header parameter ``alg`` MUST indicate a registered asymmetric digital signature algorithm. The header parameter ``alg`` MUST NOT be set to `none`.
  4. The signature on the key proof MUST be verified using the public key specified in the header parameter.
  5. The header parameter MUST NOT contain a private key.
- 6. The signature on the Key Attestation JWT as the value of the ``key_attestation`` header parameter MUST be verified using the Wallet Provider's public key. The ``kid`` header parameter inside the Key Attestation JWT identifies that public key.
+ 6. The Credential Issuer MUST verify the signature on the Key Attestation JWT as specified in :ref:`trust-evaluation:Selection at Issuance`.
  7. If a ``c_nonce`` value was previously provided by the server, the ``nonce`` claim in the proof JWT and the ``nonce`` claim in the Key Attestation JWT MUST match this ``c_nonce`` value. Furthermore, the creation time of the JWT, as indicated by the ``iat`` claim or a server-managed timestamp via the ``nonce`` claim, MUST be within an acceptable window of time as determined by the server.
  8. For each Key Attestation of a Wallet Unit, the Credential Issuer MUST establish trust in the Wallet Provider through the Trust Framework selected for the Wallet Instance Attestation, as specified in :ref:`trust-evaluation:Selection at Issuance`.
-    The Credential Issuer MUST validate the Key Attestation signing certificate chain according to :ref:`trust-evaluation:X509 Certificate Chain Validation Algorithm`.
     The Credential Issuer MUST check the temporal validity of the Key Attestation.
     The Credential Issuer MUST check the revocation status of the Key Attestation.
     The Credential Issuer MUST verify the associated proof of possession.
