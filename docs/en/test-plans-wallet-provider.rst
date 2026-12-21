@@ -658,11 +658,11 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_076
      - Remote-flow, Presentation, Interoperability
      - Obtain Authorization Request URL in Same Device flow
-     - In the Same Device flow, Wallet Instance successfully obtains a URL and extracts the following parameters: ``client_id``, ``request_uri``, ``state``, and ``request_uri_method``.
+     - In the Same Device flow, Wallet Instance successfully obtains a URL and extracts the following parameters: ``client_id``, ``request_uri``, and optional ``request_uri_method``.
    * - WP_077
      - Remote-flow, Presentation, Interoperability
      - Obtain Authorization Request URL in Cross Device flow
-     - In the Cross Device flow, Wallet Instance successfully scans and parses a QR Code to extract the following parameters: ``client_id``, ``request_uri``, ``state``, and ``request_uri_method``.
+     - In the Cross Device flow, Wallet Instance successfully scans and parses a QR Code to extract the following parameters: ``client_id``, ``request_uri``, and optional ``request_uri_method``.
    * - WP_078
      - Remote-flow, Trust, Presentation, Interoperability
      - Relying Party identity discovery
@@ -678,11 +678,11 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_081
      - Remote-flow, Trust, Presentation, Security
      - Validate ``request_uri``
-     - On the national path, ``request_uri`` exactly matches one value of ``request_uris`` in ``openid_credential_verifier`` metadata. On the EUDIW path, ``request_uri`` is bound by the WRPAC and the WRPRC. A mismatch rejects the request. Evidence from the other framework does not authorize the endpoint.
+     - On the national path, ``request_uri`` with the one-time query removed exactly matches one value of ``request_uris`` in ``openid_credential_verifier`` metadata. On the EUDIW path, ``request_uri`` is bound by the WRPAC and the WRPRC. A mismatch rejects the request. Evidence from the other framework does not authorize the endpoint.
    * - WP_082
      - Remote-flow, Presentation, Interoperability
      - GET Request Object
-     - If the ``request_uri_method`` in the initial request is ``get`` or is absent, Wallet Instance sends an HTTP GET request to the Relying Party's ``request_uri`` endpoint, and successfully retrieves a signed Request Object JWT.
+     - If the ``request_uri_method`` in the initial request is ``get`` or is absent, Wallet Instance sends an HTTP GET request to the ``request_uri`` value, and successfully retrieves a signed Request Object JWT.
    * - WP_083
      - Remote-flow, Presentation, Interoperability
      - POST Request Object

@@ -657,11 +657,11 @@ coprendo sia le fasi di presentazione **Flusso Remoto** che **Flusso di Prossimi
    * - WP_076
      - Flusso-remoto, Presentazione, Interoperabilità
      - Ottenere URL dell'Authorization Request nel flusso Same Device
-     - Nel flusso Same Device, Istanza del Wallet ottiene con successo un URL ed estrae i seguenti parametri: ``client_id``, ``request_uri``, ``state``, e ``request_uri_method``.
+     - Nel flusso Same Device, Istanza del Wallet ottiene con successo un URL ed estrae i seguenti parametri: ``client_id``, ``request_uri`` e, se presente, ``request_uri_method``.
    * - WP_077
      - Flusso-remoto, Presentazione, Interoperabilità
      - Ottenere URL dell'Authorization Request nel flusso Cross Device
-     - Nel flusso Cross Device, Istanza del Wallet scansiona e analizza con successo un Codice QR per estrarre i seguenti parametri: ``client_id``, ``request_uri``, ``state``, e ``request_uri_method``.
+     - Nel flusso Cross Device, Istanza del Wallet scansiona e analizza con successo un Codice QR per estrarre i seguenti parametri: ``client_id``, ``request_uri`` e, se presente, ``request_uri_method``.
    * - WP_078
      - Flusso-remoto, Trust, Presentazione, Interoperabilità
      - Scoperta identità Relying Party
@@ -677,11 +677,11 @@ coprendo sia le fasi di presentazione **Flusso Remoto** che **Flusso di Prossimi
    * - WP_081
      - Flusso-remoto, Trust, Presentazione, Sicurezza
      - Validare ``request_uri``
-     - Nel percorso nazionale, ``request_uri`` corrisponde esattamente a un valore di ``request_uris`` nei metadati ``openid_credential_verifier``. Nel percorso EUDIW, ``request_uri`` è vincolato dal WRPAC e dal WRPRC. Una mancata corrispondenza rifiuta la richiesta. L'evidenza dell'altro Trust Framework non autorizza l'endpoint.
+     - Nel percorso nazionale, ``request_uri`` senza la query monouso corrisponde esattamente a un valore di ``request_uris`` nei metadati ``openid_credential_verifier``. Nel percorso EUDIW, ``request_uri`` è vincolato dal WRPAC e dal WRPRC. Una mancata corrispondenza rifiuta la richiesta. L'evidenza dell'altro Trust Framework non autorizza l'endpoint.
    * - WP_082
      - Flusso-remoto, Presentazione, Interoperabilità
      - GET Request Object
-     - Se il ``request_uri_method`` nella richiesta iniziale è ``get`` o è assente, Istanza del Wallet invia una richiesta HTTP GET al ``request_uri`` Endopint della Relying Party, e recupera con successo un JWT Request Object firmato.
+     - Se il ``request_uri_method`` nella richiesta iniziale è ``get`` o è assente, Istanza del Wallet invia una richiesta HTTP GET al valore ``request_uri``, e recupera con successo un JWT Request Object firmato.
    * - WP_083
      - Flusso-remoto, Presentazione, Interoperabilità
      - POST Request Object

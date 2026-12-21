@@ -134,16 +134,10 @@ La Relying Party fornisce allo user-agent una pagina JavaScript che ispeziona lo
 
   - Se è fornito ed è uguale a ``post``, l'Istanza del Wallet DEVE fornire i suoi metadata alla Relying Party con una richiesta HTTP POST e tipo di contenuto ``application/x-www-form-urlencoded``. La Relying Party aggiorna il Request Object in base alle capacità tecniche dell'Istanza del Wallet.
 
-    Di seguito è riportato un esempio non normativo di una richiesta HTTP effettuata dall'Istanza del Wallet alla Relying Party.
+    Di seguito è riportato un esempio non normativo di HTTP POST verso il ``request_uri``. La query monouso associa il recupero alla transazione.
 
-    .. code-block:: http
-
-      POST /request HTTP/1.1
-      Host: client.example.org
-      Content-Type: application/x-www-form-urlencoded
-      Accept: application/oauth-authz-req+jwt
-
-      wallet_metadata=%7B%22vp_formats_supported%22%3A%7B%22dc%2Bsd-jwt%22%3A%7B%22sd-jwt_alg_values%22%3A%5B%22ES256%22%2C%22ES384%22%5D%7D%2C%22mso_mdoc%22%3A%7B%22issuerauth_alg_values%22%3A%5B-9%2C-51%5D%2C%22deviceauth_alg_values%22%3A%5B-9%2C-51%5D%7D%7D%2C%22request_object_signing_alg_values_supported%22%3A%5B%22ES256%22%5D%2C%22client_id_prefixes_supported%22%3A%5B%22openid_federation%22%2C%22x509_hash%22%5D%7D&wallet_nonce=qPmxiNFCR3QTm19POc8u
+    .. literalinclude:: ../../examples/shared/remote-flow-request-uri-post.http
+       :language: http
 
     Dove il corpo della richiesta prima di essere codificato in ``application/x-www-form-urlencoded`` dal Wallet corrisponde a:
 
@@ -168,7 +162,7 @@ La Relying Party fornisce allo user-agent una pagina JavaScript che ispeziona lo
 
   - Se ``request_uri_method`` è uguale a ``get`` o non è presente, l'Istanza del Wallet DEVE richiedere il Request Object firmato con il metodo HTTP GET (:ref:`WP_082 <wallet-credential-presentation-testcases>`).
 
-  Di seguito è riportato un esempio non normativo di HTTP GET verso l'endpoint ``request_uri`` attestato. Il valore ``state`` associa il recupero alla transazione creata nel Passaggio 3.
+  Di seguito è riportato un esempio non normativo di HTTP GET verso il ``request_uri``. La query monouso associa il recupero alla transazione.
 
   .. literalinclude:: ../../examples/shared/remote-flow-request-uri-get.http
      :language: http
@@ -302,15 +296,15 @@ I parametri URL contenuti nella Authorization Request della Relying Party sono d
   * - **client_id**
     - OBBLIGATORIO. Identificatore univoco della Relying Party. Il valore DEVE utilizzare uno dei seguenti prefissi di identificatore del Client (come definito in OpenID4VP_, Sezione 5.9): ``openid_federation`` (identificatore dell’entità della Relying Party in una catena di fiducia) oppure ``x509_hash`` (hash SHA-256 codificato in base64url del certificato X.509 della Relying Party).
   * - **request_uri**
-    - OBBLIGATORIO. URL HTTPS dove la Relying Party fornisce il Request Object firmato all'Istanza del Wallet. Il Request Object DEVE essere recuperato per riferimento.
+    - OBBLIGATORIO. URL HTTPS dove la Relying Party fornisce il Request Object firmato all'Istanza del Wallet. Il Request Object DEVE essere recuperato per riferimento. Il valore DEVE essere l'URL dell'endpoint attestato con una query monouso che identifica la transazione.
   * - **request_uri_method**
     - OPZIONALE solo se ``request_uri`` è presente. Altrimenti NON DEVE essere presente. Il valore DEVE essere ``get`` o ``post`` (:ref:`RPR-07 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`, :ref:`RPR-08 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`, :ref:`RPR-09 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`). Se non è fornito o è uguale a ``get``, l'Istanza del Wallet DEVE recuperare il Request Object con il metodo HTTP ``GET``. Se è uguale a ``post``, l'Istanza del Wallet DEVE fornire i suoi metadata nel corpo della richiesta HTTP POST, codificati in ``application/x-www-form-urlencoded``.
 
 .. note::
-  In questo profilo il parametro ``request_uri`` nell'Authorization Request è l'URL dell'endpoint attestato.
-  La Relying Party non codifica in quel parametro un percorso casuale per richiesta.
-  La Relying Party associa il recupero del Request Object alla transazione con il valore ``state`` creato nel Passaggio 3, oppure con la sessione dello user-agent.
+  In questo profilo il parametro ``request_uri`` nell'Authorization Request è l'URL dell'endpoint attestato con una query monouso.
+  La Relying Party associa il recupero del Request Object alla transazione con quella query monouso.
   Quel riferimento fornisce il recupero non indovinabile di cui tratta :rfc:`9101#section-5.2.1`.
+  L'Istanza del Wallet ottiene ``state`` dal Request Object.
 
 .. _endpoint-mix-up-protection:
 
@@ -321,7 +315,8 @@ Protezione da Endpoint Mix-Up
   Per prevenire attacchi di tipo endpoint mix-up, i valori di ``request_uri``, ``response_uri`` e ``redirect_uri`` DEVONO ciascuno essere attestati da una terza parte fidata.
   Sotto il Trust Framework Nazionale, la Wallet Unit DEVE valutare la fiducia usando l'Autenticazione dell'Entità di Federazione e l'Autorizzazione Nazionale (:ref:`trust-evaluation:Federation Entity Authentication` e :ref:`trust-evaluation:Authorization`).
   La Wallet Unit DEVE ottenere i metadata ``openid_credential_verifier`` attraverso :ref:`trust-evaluation:Metadata Retrieval and Validation`.
-  La Wallet Unit DEVE richiedere che ``request_uri``, ``response_uri`` e ``redirect_uri`` siano ciascuno esattamente uguale a un valore dei corrispondenti parametri ``request_uris``, ``response_uris`` e ``redirect_uris`` in quei metadata.
+  La Wallet Unit DEVE richiedere che ``response_uri`` e ``redirect_uri`` siano ciascuno esattamente uguale a un valore dei corrispondenti parametri ``response_uris`` e ``redirect_uris`` in quei metadata.
+  La Wallet Unit DEVE richiedere che ``request_uri`` senza la query monouso sia esattamente uguale a un valore di ``request_uris`` in quei metadata.
   Sotto il Trust Framework EUDIW DEVONO corrispondere all'identità vincolata al Wallet-Relying Party Access Certificate e al Wallet-Relying Party Registration Certificate, come specificato in :ref:`trust-evaluation:Selection at Presentation`.
 
   Questo requisito si applica a ``request_uri`` come specificato in :ref:`WP_081 <wallet-credential-presentation-testcases>` e :ref:`RPR-85 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`.

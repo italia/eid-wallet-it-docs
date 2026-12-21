@@ -159,7 +159,7 @@ An Entity validates this chain of pivots from the newest version back to the old
 Final validation is achieved by verifying the trustworthiness of the oldest public key, either via a lookup in the OJEU or directly against a cached, previously validated version of the List.
 This ensures that an entity possessing the last known valid version can reliably discover the next version and validate it via an unbroken chain of trust rooted in the OJEU.
 
-While the pivoting mechanism enables continuous updates to LoTE parameters, certain updates may require adding a ``ServiceHistory`` object to the LoTE to preserve the historical keys and configurations needed to validate legacy signatures.
+The pivoting mechanism enables continuous updates to LoTE parameters. Certain updates may require adding a ``ServiceHistory`` object to the LoTE to preserve the historical keys and configurations needed to validate legacy signatures.
 The specific scenarios in which an Entity update triggers a migration of its configuration into ``ServiceHistory`` are detailed in :ref:`infrastructure-trust:Trust Management and Lifecycle`.
 
 Regardless of an Entity's objective when validating the LoTE (whether retrieving a current or historical configuration), the validation mechanism MUST strictly follow Section :ref:`trust-evaluation:List of Trusted Entities Validation`.

@@ -365,7 +365,7 @@ This section provides the set of test cases designed for technical implementers 
   * - RPR-85
     - Endpoint Security
     - Test that ``request_uri`` is attested under the selected trust framework.
-    - On the national path, ``request_uri`` exactly matches one value of ``request_uris`` in ``openid_credential_verifier`` metadata. On the EUDIW path, ``request_uri`` is bound by the WRPAC and the WRPRC. Evidence from the other framework does not authorize the endpoint.
+    - On the national path, ``request_uri`` with the one-time query removed exactly matches one value of ``request_uris`` in ``openid_credential_verifier`` metadata. On the EUDIW path, ``request_uri`` is bound by the WRPAC and the WRPRC. Evidence from the other framework does not authorize the endpoint.
 
   * - RPR-86
     - Privacy Protection

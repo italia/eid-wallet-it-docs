@@ -1,1 +1,1 @@
-eu-eaap://authorize?client_id=x509_hash%3AAbCdEfGhIjKlMnOp&request_uri=https%3A%2F%2Frelying-party.example.org%2Frequest_uri&request_uri_method=post
+eu-eaap://authorize?client_id=x509_hash%3AAbCdEfGhIjKlMnOp&request_uri=https%3A%2F%2Frelying-party.example.org%2Frequest_uri%3Frequest_uri_id%3D3f2a9c1b8e7d4a60b1c2d3e4f5061728&request_uri_method=post
