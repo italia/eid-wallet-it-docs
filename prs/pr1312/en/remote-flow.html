@@ -448,9 +448,9 @@ Below is represented a non-normative example of the QR Code raw payload with Req
 <blockquote>
 <div><ul>
 <li><p>If it is provided and is equal to <code class="docutils literal notranslate"><span class="pre">post</span></code>, the Wallet Instance MUST provide its metadata to the Relying Party with an HTTP POST request and content type <code class="docutils literal notranslate"><span class="pre">application/x-www-form-urlencoded</span></code>. The Relying Party updates the Request Object according to the Wallet Instance technical capabilities.</p>
-<p>The following is a non-normative example of an HTTP request made by the Wallet Instance to the Relying Party.</p>
-<div class="highlight-http notranslate"><div class="highlight"><pre><span></span><span class="nf">POST</span> <span class="nn">/request</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
-<span class="na">Host</span><span class="o">:</span> <span class="l">client.example.org</span>
+<p>The following is a non-normative example of an HTTP POST to the <code class="docutils literal notranslate"><span class="pre">request_uri</span></code>. The one-time query binds the retrieval to the transaction.</p>
+<div class="highlight-http notranslate"><div class="highlight"><pre><span></span><span class="nf">POST</span> <span class="nn">/request_uri?request_uri_id=3f2a9c1b8e7d4a60b1c2d3e4f5061728</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">relying-party.example.org</span>
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/x-www-form-urlencoded</span>
 <span class="na">Accept</span><span class="o">:</span> <span class="l">application/oauth-authz-req+jwt</span>
 

@@ -134,16 +134,10 @@ La Relying Party fornisce allo user-agent una pagina JavaScript che ispeziona lo
 
   - Se è fornito ed è uguale a ``post``, l'Istanza del Wallet DEVE fornire i suoi metadata alla Relying Party con una richiesta HTTP POST e tipo di contenuto ``application/x-www-form-urlencoded``. La Relying Party aggiorna il Request Object in base alle capacità tecniche dell'Istanza del Wallet.
 
-    Di seguito è riportato un esempio non normativo di una richiesta HTTP effettuata dall'Istanza del Wallet alla Relying Party.
+    Di seguito è riportato un esempio non normativo di HTTP POST verso il ``request_uri``. La query monouso associa il recupero alla transazione.
 
-    .. code-block:: http
-
-      POST /request HTTP/1.1
-      Host: client.example.org
-      Content-Type: application/x-www-form-urlencoded
-      Accept: application/oauth-authz-req+jwt
-
-      wallet_metadata=%7B%22vp_formats_supported%22%3A%7B%22dc%2Bsd-jwt%22%3A%7B%22sd-jwt_alg_values%22%3A%5B%22ES256%22%2C%22ES384%22%5D%7D%2C%22mso_mdoc%22%3A%7B%22issuerauth_alg_values%22%3A%5B-9%2C-51%5D%2C%22deviceauth_alg_values%22%3A%5B-9%2C-51%5D%7D%7D%2C%22request_object_signing_alg_values_supported%22%3A%5B%22ES256%22%5D%2C%22client_id_prefixes_supported%22%3A%5B%22openid_federation%22%2C%22x509_hash%22%5D%7D&wallet_nonce=qPmxiNFCR3QTm19POc8u
+    .. literalinclude:: ../../examples/shared/remote-flow-request-uri-post.http
+       :language: http
 
     Dove il corpo della richiesta prima di essere codificato in ``application/x-www-form-urlencoded`` dal Wallet corrisponde a:
 
