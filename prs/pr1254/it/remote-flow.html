@@ -480,6 +480,12 @@ Di seguito è riportato un esempio non normativo del contenuto del Codice QR per
 </li>
 <li><p>Se <code class="docutils literal notranslate"><span class="pre">request_uri_method</span></code> è uguale a <code class="docutils literal notranslate"><span class="pre">get</span></code> o non è presente, l'Istanza del Wallet DEVE richiedere il Request Object firmato con il metodo HTTP GET (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_082</span></a>).</p></li>
 </ul>
+<p>Di seguito è riportato un esempio non normativo di HTTP GET verso l'endpoint <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> attestato. Il valore <code class="docutils literal notranslate"><span class="pre">state</span></code> associa il recupero alla transazione creata nel Passaggio 3.</p>
+<div class="highlight-http notranslate"><div class="highlight"><pre><span></span><span class="nf">GET</span> <span class="nn">/request_uri?state=3f2a9c1b8e7d4a60b1c2d3e4f5061728</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">relying-party.example.org</span>
+<span class="na">Accept</span><span class="o">:</span> <span class="l">application/oauth-authz-req+jwt</span>
+</pre></div>
+</div>
 </div></blockquote>
 <p><strong>Passaggio 12 (URI Request Response)</strong>: La Relying Party emette il Request Object firmandolo con una delle sue chiavi private crittografiche.</p>
 <ul class="simple">
@@ -742,14 +748,22 @@ Nel Flusso Cross Device, il completamento non dipende da quel reindirizzamento.<
 </tr>
 </tbody>
 </table>
-<p>Il valore corrispondente all'endpoint <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> DOVREBBE essere casuale, secondo quanto prescritto da <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9101.html#section-5.2.1"><strong>RFC 9101#section-5.2.1</strong></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>In questo profilo il parametro <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> nell'Authorization Request è l'URL dell'endpoint attestato.
+La Relying Party non codifica in quel parametro un percorso casuale per richiesta.
+La Relying Party associa il recupero del Request Object alla transazione con il valore <code class="docutils literal notranslate"><span class="pre">state</span></code> creato nel Passaggio 3, oppure con la sessione dello user-agent.
+Quel riferimento fornisce il recupero non indovinabile di cui tratta <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9101.html#section-5.2.1"><strong>RFC 9101#section-5.2.1</strong></a>.</p>
+</div>
 </section>
 <section id="protezione-da-endpoint-mix-up">
 <span id="endpoint-mix-up-protection"></span><h2><span class="section-number">11.2.1.2. </span>Protezione da Endpoint Mix-Up<a class="headerlink" href="#protezione-da-endpoint-mix-up" title="Link to this heading">¶</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Avvertimento</p>
 <p>Per prevenire attacchi di tipo endpoint mix-up, i valori di <code class="docutils literal notranslate"><span class="pre">request_uri</span></code>, <code class="docutils literal notranslate"><span class="pre">response_uri</span></code> e <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code> DEVONO ciascuno essere attestati da una terza parte fidata.
-Sotto il Trust Framework Nazionale DEVONO corrispondere ai parametri <code class="docutils literal notranslate"><span class="pre">request_uris</span></code>, <code class="docutils literal notranslate"><span class="pre">response_uris</span></code> e <code class="docutils literal notranslate"><span class="pre">redirect_uris</span></code> nei metadata <code class="docutils literal notranslate"><span class="pre">openid_credential_verifier</span></code> ottenuti dalla Trust Chain.
+Sotto il Trust Framework Nazionale, la Wallet Unit DEVE valutare la fiducia usando l'Autenticazione dell'Entità di Federazione e l'Autorizzazione Nazionale (<a class="reference internal" href="trust-evaluation.html#federation-entity-authentication"><span class="std std-ref">Federation Entity Authentication</span></a> e <a class="reference internal" href="trust-evaluation.html#authorization"><span class="std std-ref">Authorization</span></a>).
+La Wallet Unit DEVE ottenere i metadata <code class="docutils literal notranslate"><span class="pre">openid_credential_verifier</span></code> attraverso <a class="reference internal" href="trust-evaluation.html#metadata-retrieval-and-validation"><span class="std std-ref">Metadata Retrieval and Validation</span></a>.
+La Wallet Unit DEVE richiedere che <code class="docutils literal notranslate"><span class="pre">request_uri</span></code>, <code class="docutils literal notranslate"><span class="pre">response_uri</span></code> e <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code> siano ciascuno esattamente uguale a un valore dei corrispondenti parametri <code class="docutils literal notranslate"><span class="pre">request_uris</span></code>, <code class="docutils literal notranslate"><span class="pre">response_uris</span></code> e <code class="docutils literal notranslate"><span class="pre">redirect_uris</span></code> in quei metadata.
 Sotto il Trust Framework EUDIW DEVONO corrispondere all'identità vincolata al Wallet-Relying Party Access Certificate e al Wallet-Relying Party Registration Certificate, come specificato in <a class="reference internal" href="trust-evaluation.html#selection-at-presentation"><span class="std std-ref">Selection at Presentation</span></a>.</p>
 <p>Questo requisito si applica a <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> come specificato in <a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_081</span></a> e <a class="reference internal" href="test-plans-remote-presentation.html#matrice-di-test-per-il-verificatore-di-credenziali-in-remoto"><span class="std std-ref">RPR-85</span></a>.</p>
 </div>
@@ -1485,7 +1499,7 @@ La risposta DEVE includere i seguenti parametri:</p>
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 15/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 21/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

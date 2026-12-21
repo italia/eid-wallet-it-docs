@@ -374,7 +374,7 @@
 <td><p>String indicating the type of application. It MUST be set to &quot;<em>web</em>&quot; value. See Section 2 of [<a class="reference external" href="https://openid.net/specs/openid-connect-registration-1_0.html">OpenID Connect Registration 1.0</a>].</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>request_uris</strong></p></td>
-<td><p>JSON Array of <em>request_uri</em> values that are pre-registered by the RP. These URLs MUST use the <em>https</em> scheme. See Section 2 of [<a class="reference external" href="https://openid.net/specs/openid-connect-registration-1_0.html">OpenID Connect Registration 1.0</a>].</p></td>
+<td><p>JSON Array of <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> endpoint URLs that are pre-registered by the RP. Each value is the full HTTPS URL that the Authorization Request uses as <code class="docutils literal notranslate"><span class="pre">request_uri</span></code>. These URLs MUST use the <em>https</em> scheme. See Section 2 of [<a class="reference external" href="https://openid.net/specs/openid-connect-registration-1_0.html">OpenID Connect Registration 1.0</a>]. National-path comparison is specified in <a class="reference internal" href="remote-flow.html#endpoint-mix-up-protection"><span class="std std-ref">Endpoint Mix-Up Protection</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>response_uris</strong></p></td>
 <td><p>JSON Array of response URI strings to which the Wallet Instance MUST send the Authorization Response using an HTTP POST request as defined by the Response Mode <code class="docutils literal notranslate"><span class="pre">direct_post</span></code> and <code class="docutils literal notranslate"><span class="pre">direct_post.jwt</span></code> (see <a class="reference external" href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">OpenID4VP</a> Sections 6.2 and 6.3).</p></td>
@@ -450,7 +450,7 @@ The Wallet Instance requests deletion of personal data through the Relying Party
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 15/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 21/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

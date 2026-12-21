@@ -2457,6 +2457,61 @@ Domain, Class, Credenziali specifiche e Purpose di verifica aggiuntivi <strong>P
 </div>
 <p>I bundle di localizzazione DEVONO essere disponibili all'URI composto concatenando il codice locale e <code class="docutils literal notranslate"><span class="pre">.json</span></code> al valore <code class="docutils literal notranslate"><span class="pre">localization.base_uri</span></code> (ad es., <code class="docutils literal notranslate"><span class="pre">https://trust-registry.eid-wallet.example.it/.well-known/l10n/claims/it.json</span></code>).</p>
 </section>
+<section id="regole-per-la-denominazione-dei-claim">
+<h3><span class="section-number">7.4.3. </span>Regole per la denominazione dei claim<a class="headerlink" href="#regole-per-la-denominazione-dei-claim" title="Link to this heading">¶</a></h3>
+<p>Prima di definire un nuovo claim per un’Attestazione Elettronica di Attributi, il Claim Registry <strong>DEVE</strong> essere consultato per verificare se esista già un claim che rappresenti il medesimo concetto semantico. Un claim esistente <strong>DEVE</strong> essere riutilizzato ogniqualvolta abbia il significato richiesto, in assenza di standard esterni.</p>
+<p>Il nome di un nuovo claim <strong>DEVE</strong> rispettare le regole seguenti quando ricorrono entrambe le condizioni. Nel Claim Registry non è disponibile un claim adeguato. Nessuno standard esterno specifico definisce il nome, ad esempio il registro IANA per SD-JWT VC o ISO 18013-5 per mdoc-cbor.</p>
+<ol class="arabic">
+<li><p><strong>Il nome del claim DEVE utilizzare il formato ``snake_case``</strong>. DEVE contenere esclusivamente parole in minuscolo separate da underscore. Non DEVONO essere utilizzati né il CamelCase né i trattini.</p>
+<p>Gli esempi seguenti illustrano nomi di claim conformi (✓) e non conformi (✗).</p>
+<ul class="simple">
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">degree_level</span></code>.</p></li>
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">graduation_date</span></code>.</p></li>
+<li><p>✗ <code class="docutils literal notranslate"><span class="pre">DegreeLevel</span></code> (CamelCase).</p></li>
+<li><p>✗ <code class="docutils literal notranslate"><span class="pre">degree-level</span></code> (trattino).</p></li>
+<li><p>✗ <code class="docutils literal notranslate"><span class="pre">DEGREE_LEVEL</span></code> (maiuscolo).</p></li>
+</ul>
+</li>
+<li><p><strong>Il nome del claim DEVE essere in inglese</strong>. La descrizione semantica e l’etichetta visualizzata nell’interfaccia utente DEVONO essere fornite almeno in italiano.</p>
+<p>Gli esempi seguenti illustrano nomi di claim conformi (✓) e non conformi (✗).</p>
+<ul class="simple">
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">graduation_date</span></code>. Etichetta UI: &quot;Data conseguimento&quot;.</p></li>
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">institution_name</span></code>. Etichetta UI: &quot;Istituto&quot;.</p></li>
+<li><p>✗ <code class="docutils literal notranslate"><span class="pre">data_laurea</span></code> (nome in italiano).</p></li>
+<li><p>✗ <code class="docutils literal notranslate"><span class="pre">denominazione_corso</span></code> (nome in italiano).</p></li>
+</ul>
+</li>
+<li><p><strong>Un claim DEVE rappresentare un solo concetto semantico</strong>. Le informazioni correlate DEVONO essere rappresentate mediante claim distinti oppure, ove appropriato, mediante proprietà di un oggetto strutturato.</p>
+<p>Gli esempi seguenti illustrano nomi e strutture di claim conformi (✓) e non conformi (✗).</p>
+<ul class="simple">
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">given_name</span></code> + <code class="docutils literal notranslate"><span class="pre">family_name</span></code> (claim distinti).</p></li>
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">place_of_birth</span></code>: <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">country,</span> <span class="pre">region,</span> <span class="pre">locality</span> <span class="pre">}</span></code> (oggetto strutturato).</p></li>
+<li><p>✗ <code class="docutils literal notranslate"><span class="pre">full_name</span></code> (aggregazione di due informazioni distinte).</p></li>
+<li><p>✗ <code class="docutils literal notranslate"><span class="pre">birth_info</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;1990-01-01</span> <span class="pre">Roma&quot;</span></code> (stringa composita).</p></li>
+</ul>
+</li>
+<li><p><strong>Quando il claim è specifico di un dominio, DEVE essere aggiunto un prefisso di dominio</strong>. Un prefisso <strong>NON DEVE</strong> essere aggiunto a un claim generico riutilizzabile in più domini.</p>
+<p>Gli esempi seguenti illustrano nomi di claim conformi (✓) e non conformi (✗).</p>
+<ul class="simple">
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">edu_degree_level</span></code> (dominio dell’istruzione).</p></li>
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">badge_type</span></code> (dominio lavorativo/di accesso).</p></li>
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">email_address</span></code> (generico, senza prefisso).</p></li>
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">tax_id_code</span></code> (universale, senza prefisso).</p></li>
+</ul>
+</li>
+<li><p><strong>I nomi dei claim DEVONO essere sempre scritti per esteso</strong>. Fanno eccezione gli acronimi e le sigle definiti dagli standard tecnici applicabili.</p>
+<p>Gli esempi seguenti illustrano nomi di claim conformi (✓) e non conformi (✗).</p>
+<ul class="simple">
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">institution_name</span></code>.</p></li>
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">graduation_date</span></code>.</p></li>
+<li><p>✓ <code class="docutils literal notranslate"><span class="pre">tax_id_code</span></code> (acronimo standard).</p></li>
+<li><p>✗ <code class="docutils literal notranslate"><span class="pre">inst_name</span></code>.</p></li>
+<li><p>✗ <code class="docutils literal notranslate"><span class="pre">grad_dt</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+<p>A un claim già presente nel Claim Registry <strong>PUÒ</strong> essere associato un alias. L’alias <strong>DEVE</strong> risolversi nel claim registrato. L’alias <strong>NON DEVE</strong> modificarne il nome canonico né il significato semantico.</p>
+</section>
 </section>
 <section id="authentic-source-registry">
 <h2><span class="section-number">7.5. </span>Authentic Source Registry<a class="headerlink" href="#authentic-source-registry" title="Link to this heading">¶</a></h2>
@@ -4170,6 +4225,7 @@ Utilizza il <code class="docutils literal notranslate"><span class="pre">verific
 </ul>
 </li>
 <li><a class="reference internal" href="#claims-registry-structure">7.4.2. Claims Registry Structure</a></li>
+<li><a class="reference internal" href="#regole-per-la-denominazione-dei-claim">7.4.3. Regole per la denominazione dei claim</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#authentic-source-registry">7.5. Authentic Source Registry</a><ul>
@@ -4250,7 +4306,7 @@ Utilizza il <code class="docutils literal notranslate"><span class="pre">verific
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 15/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 21/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

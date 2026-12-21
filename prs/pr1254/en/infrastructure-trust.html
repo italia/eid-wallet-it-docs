@@ -762,8 +762,7 @@ For additional details, see Clause 4.4.1 [<a class="reference external" href="ht
     serialNumber: &quot;0x6F3A0B91D2...&quot;,
 
     signature: AlgorithmIdentifier {
-      oid: &quot;1.2.840.113549.1.1.11&quot;,                       // sha256WithRSAEncryption
-      params: NULL
+      oid: &quot;1.2.840.10045.4.3.2&quot;                          // ecdsa-with-SHA256
     },
 
     issuer: DistinguishedName {                           // Issuer attributes for legal person
@@ -787,8 +786,8 @@ For additional details, see Clause 4.4.1 [<a class="reference external" href="ht
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: &quot;1.2.840.113549.1.1.1&quot;,                      // rsaEncryption
-        params: NULL
+        oid: &quot;1.2.840.10045.2.1&quot;,                         // id-ecPublicKey
+        params: &quot;1.2.840.10045.3.1.7&quot;                   // P-256
       },
 
       subjectPublicKey: &quot;BASE64(SPKI_PUBLIC_KEY_BYTES)&quot;
@@ -888,8 +887,7 @@ For additional details, see Clause 4.4.1 [<a class="reference external" href="ht
   },
 
   signatureAlgorithm: AlgorithmIdentifier {
-    oid: &quot;1.2.840.113549.1.1.11&quot;,                         // MUST match/align with tbsCertificate.signature
-    params: NULL
+    oid: &quot;1.2.840.10045.4.3.2&quot;                            // ecdsa-with-SHA256; MUST match/align with tbsCertificate.signature
   },
 
   signatureValue: &quot;BASE64(SIGN(issuerPrivateKey, DER(tbsCertificate)))&quot;
@@ -959,8 +957,7 @@ For additional details, see Clause 4.4.1 [<a class="reference external" href="ht
     serialNumber: &quot;0x8D73F82C13...&quot;,
 
     signature: AlgorithmIdentifier {
-      oid: &quot;1.2.840.113549.1.1.11&quot;,                       // sha256WithRSAEncryption
-      params: NULL
+      oid: &quot;1.2.840.10045.4.3.2&quot;                          // ecdsa-with-SHA256
     },
 
     issuer: DistinguishedName {
@@ -984,8 +981,8 @@ For additional details, see Clause 4.4.1 [<a class="reference external" href="ht
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: &quot;1.2.840.113549.1.1.1&quot;,                      // rsaEncryption
-        params: NULL
+        oid: &quot;1.2.840.10045.2.1&quot;,                         // id-ecPublicKey
+        params: &quot;1.2.840.10045.3.1.7&quot;                   // P-256
       },
 
       subjectPublicKey: &quot;BASE64(SPKI_PUBLIC_KEY_BYTES)&quot;
@@ -1085,8 +1082,7 @@ For additional details, see Clause 4.4.1 [<a class="reference external" href="ht
   },
 
   signatureAlgorithm: AlgorithmIdentifier {
-    oid: &quot;1.2.840.113549.1.1.11&quot;,                         // MUST match/align with tbsCertificate.signature
-    params: NULL
+    oid: &quot;1.2.840.10045.4.3.2&quot;                            // ecdsa-with-SHA256; MUST match/align with tbsCertificate.signature
   },
 
   signatureValue: &quot;BASE64(SIGN(issuerPrivateKey, DER(tbsCertificate)))&quot;
@@ -1157,8 +1153,7 @@ For additional details, see Clause 4.3.2 [<a class="reference external" href="ht
     serialNumber: &quot;0x7364DE67A6...&quot;,
 
     signature: AlgorithmIdentifier {
-      oid: &quot;1.2.840.113549.1.1.11&quot;,                       // sha256WithRSAEncryption
-      params: NULL
+      oid: &quot;1.2.840.10045.4.3.2&quot;                          // ecdsa-with-SHA256
     },
 
     issuer: DistinguishedName {                           // Issuer attributes for legal person
@@ -1182,8 +1177,8 @@ For additional details, see Clause 4.3.2 [<a class="reference external" href="ht
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: &quot;1.2.840.113549.1.1.1&quot;,                      // rsaEncryption
-        params: NULL
+        oid: &quot;1.2.840.10045.2.1&quot;,                         // id-ecPublicKey
+        params: &quot;1.2.840.10045.3.1.7&quot;                   // P-256
       },
 
       subjectPublicKey: &quot;BASE64(SPKI_PUBLIC_KEY_BYTES)&quot;
@@ -1285,8 +1280,7 @@ For additional details, see Clause 4.3.2 [<a class="reference external" href="ht
   },
 
   signatureAlgorithm: AlgorithmIdentifier {
-    oid: &quot;1.2.840.113549.1.1.11&quot;,                         // MUST match/align with tbsCertificate.signature
-    params: NULL
+    oid: &quot;1.2.840.10045.4.3.2&quot;                            // ecdsa-with-SHA256; MUST match/align with tbsCertificate.signature
   },
 
   signatureValue: &quot;BASE64(SIGN(issuerPrivateKey, DER(tbsCertificate)))&quot;
@@ -1361,8 +1355,7 @@ Extensions not listed in the table MUST NOT be present.</p>
     serialNumber: &quot;0x6354A56B5D...&quot;,
 
     signature: AlgorithmIdentifier {
-      oid: &quot;1.2.840.113549.1.1.11&quot;,                       // sha256WithRSAEncryption
-      params: NULL
+      oid: &quot;1.2.840.10045.4.3.2&quot;                          // ecdsa-with-SHA256
     },
 
     issuer: DistinguishedName {                           // Issuer attributes for legal person
@@ -1386,8 +1379,8 @@ Extensions not listed in the table MUST NOT be present.</p>
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: &quot;1.2.840.113549.1.1.1&quot;,                      // rsaEncryption
-        params: NULL
+        oid: &quot;1.2.840.10045.2.1&quot;,                         // id-ecPublicKey
+        params: &quot;1.2.840.10045.3.1.7&quot;                   // P-256
       },
 
       subjectPublicKey: &quot;BASE64(SPKI_PUBLIC_KEY_BYTES)&quot;
@@ -1497,8 +1490,7 @@ Extensions not listed in the table MUST NOT be present.</p>
   },
 
   signatureAlgorithm: AlgorithmIdentifier {
-    oid: &quot;1.2.840.113549.1.1.11&quot;,                         // MUST match/align with tbsCertificate.signature
-    params: NULL
+    oid: &quot;1.2.840.10045.4.3.2&quot;                            // ecdsa-with-SHA256; MUST match/align with tbsCertificate.signature
   },
 
   signatureValue: &quot;BASE64(SIGN(issuerPrivateKey, DER(tbsCertificate)))&quot;
@@ -1611,8 +1603,7 @@ Relying Parties MUST NOT require an additional issuer above a Trust Anchor retri
     serialNumber: &quot;0x9D846F726A8..&quot;,
 
     signature: AlgorithmIdentifier {
-      oid: &quot;1.2.840.113549.1.1.11&quot;,                       // sha256WithRSAEncryption
-      params: NULL
+      oid: &quot;1.2.840.10045.4.3.2&quot;                          // ecdsa-with-SHA256
     },
 
     issuer: DistinguishedName {                           // Issuer attributes
@@ -1636,8 +1627,8 @@ Relying Parties MUST NOT require an additional issuer above a Trust Anchor retri
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: &quot;1.2.840.113549.1.1.1&quot;,                      // rsaEncryption
-        params: NULL
+        oid: &quot;1.2.840.10045.2.1&quot;,                         // id-ecPublicKey
+        params: &quot;1.2.840.10045.3.1.7&quot;                   // P-256
       },
 
       subjectPublicKey: &quot;BASE64(SPKI_PUBLIC_KEY_BYTES)&quot;
@@ -1680,8 +1671,7 @@ Relying Parties MUST NOT require an additional issuer above a Trust Anchor retri
   },
 
   signatureAlgorithm: AlgorithmIdentifier {
-    oid: &quot;1.2.840.113549.1.1.11&quot;,                         // MUST match/align with tbsCertificate.signature
-    params: NULL
+    oid: &quot;1.2.840.10045.4.3.2&quot;                            // ecdsa-with-SHA256; MUST match/align with tbsCertificate.signature
   },
 
   signatureValue: &quot;BASE64(SIGN(issuerPrivateKey, DER(tbsCertificate)))&quot;
@@ -2105,8 +2095,7 @@ The WRPAC profile does not include a Signed Certificate Timestamp, the Provider 
     serialNumber: &quot;0x6F3A0B91D2...&quot;,
 
     signature: AlgorithmIdentifier {
-      oid: &quot;1.2.840.113549.1.1.11&quot;,                       // sha256WithRSAEncryption
-      params: NULL
+      oid: &quot;1.2.840.10045.4.3.2&quot;                          // ecdsa-with-SHA256
     },
 
     issuer: DistinguishedName {                           // Issuer attributes for legal person
@@ -2130,8 +2119,8 @@ The WRPAC profile does not include a Signed Certificate Timestamp, the Provider 
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: &quot;1.2.840.113549.1.1.1&quot;,                      // rsaEncryption
-        params: NULL
+        oid: &quot;1.2.840.10045.2.1&quot;,                         // id-ecPublicKey
+        params: &quot;1.2.840.10045.3.1.7&quot;                   // P-256
       },
 
       subjectPublicKey: &quot;BASE64(SPKI_PUBLIC_KEY_BYTES)&quot;
@@ -2212,8 +2201,7 @@ The WRPAC profile does not include a Signed Certificate Timestamp, the Provider 
   },
 
   signatureAlgorithm: AlgorithmIdentifier {
-    oid: &quot;1.2.840.113549.1.1.11&quot;,                         // MUST match/align with tbsCertificate.signature
-    params: NULL
+    oid: &quot;1.2.840.10045.4.3.2&quot;                            // ecdsa-with-SHA256; MUST match/align with tbsCertificate.signature
   },
 
   signatureValue: &quot;BASE64(SIGN(issuerPrivateKey, DER(tbsCertificate)))&quot;
@@ -2227,8 +2215,7 @@ The WRPAC profile does not include a Signed Certificate Timestamp, the Provider 
     serialNumber: &quot;0x6F3A0B91D2...&quot;,
 
     signature: AlgorithmIdentifier {
-      oid: &quot;1.2.840.113549.1.1.11&quot;,                       // sha256WithRSAEncryption
-      params: NULL
+      oid: &quot;1.2.840.10045.4.3.2&quot;                          // ecdsa-with-SHA256
     },
 
     issuer: DistinguishedName {                           // Issuer attributes for legal person
@@ -2252,11 +2239,11 @@ The WRPAC profile does not include a Signed Certificate Timestamp, the Provider 
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: &quot;1.2.840.10045.2.1&quot;,       // id-ecPublicKey
-        params: &quot;1.2.840.10045.3.1.7&quot;   // secp256r1 / P-256
+        oid: &quot;1.2.840.10045.2.1&quot;,                         // id-ecPublicKey
+        params: &quot;1.2.840.10045.3.1.7&quot;                   // P-256
       },
 
-      subjectPublicKey: &quot;EC_PUBLIC_POINT_BYTES&quot;
+      subjectPublicKey: &quot;BASE64(SPKI_PUBLIC_KEY_BYTES)&quot;
     },
 
     extensions: [
@@ -2334,8 +2321,7 @@ The WRPAC profile does not include a Signed Certificate Timestamp, the Provider 
   },
 
   signatureAlgorithm: AlgorithmIdentifier {
-    oid: &quot;1.2.840.113549.1.1.11&quot;,                         // MUST match/align with tbsCertificate.signature
-    params: NULL
+    oid: &quot;1.2.840.10045.4.3.2&quot;                            // ecdsa-with-SHA256; MUST match/align with tbsCertificate.signature
   },
 
   signatureValue: &quot;BASE64(SIGN(issuerPrivateKey, DER(tbsCertificate)))&quot;
@@ -2392,8 +2378,7 @@ Extensions not listed in the table MUST NOT be present.</p>
     serialNumber: &quot;0x6F3A0B91D2...&quot;,
 
     signature: AlgorithmIdentifier {
-      oid: &quot;1.2.840.113549.1.1.11&quot;,                       // sha256WithRSAEncryption
-      params: NULL
+      oid: &quot;1.2.840.10045.4.3.2&quot;                          // ecdsa-with-SHA256
     },
 
     issuer: DistinguishedName {                           // Issuer attributes for legal person
@@ -2417,8 +2402,8 @@ Extensions not listed in the table MUST NOT be present.</p>
 
     subjectPublicKeyInfo: {
       algorithm: AlgorithmIdentifier {
-        oid: &quot;1.2.840.113549.1.1.1&quot;,                      // rsaEncryption
-        params: NULL
+        oid: &quot;1.2.840.10045.2.1&quot;,                         // id-ecPublicKey
+        params: &quot;1.2.840.10045.3.1.7&quot;                   // P-256
       },
 
       subjectPublicKey: &quot;BASE64(SPKI_PUBLIC_KEY_BYTES)&quot;
@@ -2505,8 +2490,7 @@ Extensions not listed in the table MUST NOT be present.</p>
   },
 
   signatureAlgorithm: AlgorithmIdentifier {
-    oid: &quot;1.2.840.113549.1.1.11&quot;,                         // Must match/align with tbsCertificate.signature
-    params: NULL
+    oid: &quot;1.2.840.10045.4.3.2&quot;                            // ecdsa-with-SHA256; Must match/align with tbsCertificate.signature
   },
 
   signatureValue: &quot;BASE64(SIGN(issuerPrivateKey, DER(tbsCertificate)))&quot;
@@ -4975,8 +4959,7 @@ Contains the <code class="docutils literal notranslate"><span class="pre">Revoke
                 ]
             },
             signatureAlgorithm: AlgorithmIdentifier {
-                oid: &quot;1.2.840.113549.1.1.11&quot;,            // sha256WithRSAEncryption
-                params: NULL
+                oid: &quot;1.2.840.10045.4.3.2&quot;               // ecdsa-with-SHA256
             },
             signatureValue: &quot;BASE64(SIGN(responderPrivateKey, DER(tbsResponseData)))&quot;,
             certs: [
@@ -5203,7 +5186,7 @@ For a CWT SLT, it MUST be carried in the <code class="docutils literal notransla
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 15/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 21/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

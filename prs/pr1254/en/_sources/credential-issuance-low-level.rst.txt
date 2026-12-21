@@ -471,7 +471,7 @@ Figure below shows how to obtain a new DPoP Access Token at the Token Endpoint.
 ..     Refresh Token Flow
 
 .. note::
-  The refresh of a Token may be triggered by different actions (e.g., User deletion of a Digital Credential). In each case, Wallet Instances are supposed to be running and the corresponding cryptographic material unlocked.
+  The refresh of a Token may be triggered by different actions (e.g., Deferred Issuance or re-issuance of a Digital Credential). In each case, Wallet Instances are supposed to be running and the corresponding cryptographic material unlocked.
 
 **Step 1**: The Wallet Instance MUST create a fresh DPoP Proof JWT and a fresh Wallet Instance Attestation proof of possession for the token request of the Credential Issuer (:ref:`WP_068a <wallet-credential-issuance-testcases>`).
 

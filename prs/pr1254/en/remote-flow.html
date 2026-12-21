@@ -479,6 +479,12 @@ Below is represented a non-normative example of the QR Code raw payload with Req
 </li>
 <li><p>If <code class="docutils literal notranslate"><span class="pre">request_uri_method</span></code> is equal to <code class="docutils literal notranslate"><span class="pre">get</span></code> or is not present, the Wallet Instance MUST request the signed Request Object using HTTP GET (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_082</span></a>).</p></li>
 </ul>
+<p>Below is a non-normative example of an HTTP GET to the attested <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> endpoint. The <code class="docutils literal notranslate"><span class="pre">state</span></code> value binds the retrieval to the transaction created in Step 3.</p>
+<div class="highlight-http notranslate"><div class="highlight"><pre><span></span><span class="nf">GET</span> <span class="nn">/request_uri?state=3f2a9c1b8e7d4a60b1c2d3e4f5061728</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">relying-party.example.org</span>
+<span class="na">Accept</span><span class="o">:</span> <span class="l">application/oauth-authz-req+jwt</span>
+</pre></div>
+</div>
 </div></blockquote>
 <p><strong>Step 12 (Request URI Response)</strong>: The Relying Party issues the Request Object by signing it with one of its cryptographic private keys.</p>
 <ul class="simple">
@@ -743,7 +749,10 @@ In the Cross Device Flow, completion does not depend on that redirect.</p>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The value corresponding to the <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> endpoint SHOULD be randomized, according to <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9101.html#section-5.2.1"><strong>RFC 9101#section-5.2.1</strong></a>.</p>
+<p>Under this profile the <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> parameter in the Authorization Request is the attested endpoint URL.
+The Relying Party does not encode a per-request random path in that parameter.
+The Relying Party binds the Request Object retrieval to the transaction with the <code class="docutils literal notranslate"><span class="pre">state</span></code> value created in Step 3, or with the user-agent session.
+That handle provides the unguessable retrieval that <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9101.html#section-5.2.1"><strong>RFC 9101#section-5.2.1</strong></a> addresses.</p>
 </div>
 </section>
 <section id="endpoint-mix-up-protection">
@@ -751,7 +760,9 @@ In the Cross Device Flow, completion does not depend on that redirect.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>For redirect flows, to prevent endpoint mix-up attacks, the values of <code class="docutils literal notranslate"><span class="pre">request_uri</span></code>, <code class="docutils literal notranslate"><span class="pre">response_uri</span></code> and <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code> MUST each be attested by a trusted third party.
-Under the National Trust Framework, the Wallet Unit MUST evaluate trust using the Federation Entity Authentication and National Authorization (<a class="reference internal" href="trust-evaluation.html#federation-entity-authentication"><span class="std std-ref">Federation Entity Authentication</span></a> and <a class="reference internal" href="trust-evaluation.html#authorization"><span class="std std-ref">Authorization</span></a>), and the values MUST match the corresponding <code class="docutils literal notranslate"><span class="pre">request_uris</span></code>, <code class="docutils literal notranslate"><span class="pre">response_uris</span></code> and <code class="docutils literal notranslate"><span class="pre">redirect_uris</span></code> parameters in the <code class="docutils literal notranslate"><span class="pre">openid_credential_verifier</span></code> metadata obtained through <a class="reference internal" href="trust-evaluation.html#metadata-retrieval-and-validation"><span class="std std-ref">Metadata Retrieval and Validation</span></a>.
+Under the National Trust Framework, the Wallet Unit MUST evaluate trust using the Federation Entity Authentication and National Authorization (<a class="reference internal" href="trust-evaluation.html#federation-entity-authentication"><span class="std std-ref">Federation Entity Authentication</span></a> and <a class="reference internal" href="trust-evaluation.html#authorization"><span class="std std-ref">Authorization</span></a>).
+The Wallet Unit MUST obtain the <code class="docutils literal notranslate"><span class="pre">openid_credential_verifier</span></code> metadata through <a class="reference internal" href="trust-evaluation.html#metadata-retrieval-and-validation"><span class="std std-ref">Metadata Retrieval and Validation</span></a>.
+The Wallet Unit MUST require that <code class="docutils literal notranslate"><span class="pre">request_uri</span></code>, <code class="docutils literal notranslate"><span class="pre">response_uri</span></code> and <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code> each exactly equal one value of the corresponding <code class="docutils literal notranslate"><span class="pre">request_uris</span></code>, <code class="docutils literal notranslate"><span class="pre">response_uris</span></code> and <code class="docutils literal notranslate"><span class="pre">redirect_uris</span></code> parameters in that metadata.
 Under the EUDIW Trust Framework they MUST satisfy the WRPAC/WRPRC identity and endpoint binding, as specified in <a class="reference internal" href="trust-evaluation.html#eudiw-authentication"><span class="std std-ref">EUDIW Authentication</span></a> and <a class="reference internal" href="trust-evaluation.html#eudiw-authorization"><span class="std std-ref">EUDIW Authorization</span></a>. Evidence from the unselected framework MUST NOT authorize an endpoint.</p>
 <p>This requirement applies to <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> as specified in <a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_081</span></a> and <a class="reference internal" href="test-plans-remote-presentation.html#remote-credential-verifier-test-matrix"><span class="std std-ref">RPR-85</span></a>.</p>
 </div>
@@ -1487,7 +1498,7 @@ The response MUST include the following parameters:</p>
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 15/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.5.0</span><span class="it-docs-footer-detail">Last updated 21/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

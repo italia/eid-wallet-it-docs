@@ -115,9 +115,9 @@ Ciascuna degli Attestati Elettronici emessi in batch, entra immediatamente nel p
 Gestione del Ciclo di Vita degli Attestati Elettronici
 ------------------------------------------------------
 
-Mentre la :numref:`fig_DigitalCredential_States` mostra i diversi stati che un Attestato Elettronico può acquisire durante il suo ciclo di vita,
-la :numref:`fig_DigitalCredential_Lifecycle` mostra il punto di vista delle Istanze del Wallet e dei Fornitori di Attestati Elettronici nella gestione del ciclo di vita degli Attestati Elettronici
-e l'effetto sul loro storage locale.
+La :numref:`fig_DigitalCredential_States` mostra i diversi stati che un Attestato Elettronico può acquisire durante il suo ciclo di vita.
+La :numref:`fig_DigitalCredential_Lifecycle` mostra il punto di vista delle Istanze del Wallet e dei Fornitori di Attestati Elettronici nella gestione del ciclo di vita degli Attestati Elettronici.
+Quella figura mostra anche l'effetto sul loro storage locale.
 
 .. _fig_DigitalCredential_Lifecycle:
 .. plantuml:: plantuml/credential-lifecycle.puml
