@@ -112,12 +112,12 @@
       "it": {
         "title": "I dati presentati non sono validi",
         "guidance": "La verifica non è andata a buon fine perché i dati presentati non sembrano essere validi. Controlla che i documenti non siano scaduti, in caso aggiornali e riprova.",
-        "action": "Riprova"
+        "action": "Chiudi"
       },
       "en": {
         "title": "The submitted data is invalid",
         "guidance": "Verification was unsuccessful because the submitted data appears to be invalid. Check that your documents have not expired. If they have, update them and try again.",
-        "action": "Try again"
+        "action": "Close"
       }
     },
     "presentation-unsupported-format": {
@@ -154,7 +154,7 @@
       },
       "en": {
         "title": "Your session has expired",
-        "guidance": "The time allowed to complete the operation has expired. Return to the service and sign in again.",
+        "guidance": "The time available to complete the operation has expired. Return to the service and sign in again.",
         "action": "Try again"
       }
     },
@@ -176,7 +176,7 @@
       },
       "en": {
         "title": "Your session has expired",
-        "guidance": "The time allowed to complete the operation has expired. Return to the service and sign in again.",
+        "guidance": "The time available to complete the operation has expired. Return to the service and sign in again.",
         "action": "Try again"
       }
     },

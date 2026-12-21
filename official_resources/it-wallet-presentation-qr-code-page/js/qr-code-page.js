@@ -210,6 +210,14 @@ function walletPlainText(t, key) {
   });
 }
 
+function walletNowrapHtml(t, key) {
+  const walletName = getWalletBrandName();
+  const escapedName = escapeHtml(walletName);
+  const escapedText = escapeHtml(walletPlainText(t, key));
+  if (!escapedName) return escapedText;
+  return escapedText.split(escapedName).join(`<span class="it-wallet-nowrap">${escapedName}</span>`);
+}
+
 function adjustQrIconLayout() {
   const qrCode = document.querySelector('qr-code');
   const wrapper = qrCode?.shadowRoot?.querySelector('#icon-wrapper');
@@ -475,7 +483,7 @@ function updateTexts(t) {
   const support = document.getElementById('content-text');
 
   if (isSameDeviceFlow()) {
-    if (title) title.textContent = walletPlainText(t, 'appTitle');
+    if (title) title.innerHTML = walletNowrapHtml(t, 'appTitle');
     if (support) support.textContent = walletPlainText(t, 'appText');
     syncSameDeviceTitleRowHeight();
     return;
