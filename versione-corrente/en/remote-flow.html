@@ -441,7 +441,7 @@ Below is a non-normative example with Request Object by reference:</p>
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/x-www-form-urlencoded</span>
 <span class="na">Accept</span><span class="o">:</span> <span class="l">application/oauth-authz-req+jwt</span>
 
-<span class="nt">wallet_metadata</span><span class="o">=</span><span class="s">%7B%22authorization_endpoint%22%3A%20%22https%3A%2F%2Fwallet-solution.digital-strategy.europa.eu%2Fauthorization%22%2C%20%22response_types_supported%22%3A%20%5B%22vp_token%22%5D%2C%20%22vp_formats_supported%22%3A%20%7B%22dc%2Bsd-jwt%22%3A%20%7B%22sd-jwt_alg_values%22%3A%20%5B%22ES256%22%2C%20%22ES384%22%5D%7D%2C%22mso_mdoc%22%3A%7B%22issuerauth_alg_values%22%3A%5B-9%2C-51%5D%2C%22deviceauth_alg_values%22%3A%5B-9%2C-51%5D%7D%7D%2C%22request_object_signing_alg_values_supported%22%3A%20%5B%22ES256%22%5D%2C%22client_id_prefixes_supported%22%3A%5B%22openid_federation%22%2C%22x509_hash%22%5D%7D%26wallet_nonce%3DqPmxiNFCR3QTm19POc8u</span>
+<span class="nt">wallet_metadata</span><span class="o">=</span><span class="s">%7B%22authorization_endpoint%22%3A%20%22https%3A%2F%2Fwallet-solution.digital-strategy.europa.eu%2Fauthorization%22%2C%20%22response_types_supported%22%3A%20%5B%22vp_token%22%5D%2C%20%22vp_formats_supported%22%3A%20%7B%22dc%2Bsd-jwt%22%3A%20%7B%22sd-jwt_alg_values%22%3A%20%5B%22ES256%22%2C%20%22ES384%22%5D%7D%2C%22mso_mdoc%22%3A%7B%22issuerauth_alg_values%22%3A%5B-9%2C-51%5D%2C%22deviceauth_alg_values%22%3A%5B-9%2C-51%5D%7D%7D%2C%22request_object_signing_alg_values_supported%22%3A%20%5B%22ES256%22%5D%2C%22client_id_prefixes_supported%22%3A%5B%22openid_federation%22%2C%22x509_hash%22%5D%7D</span><span class="p">&amp;</span><span class="nt">wallet_nonce</span><span class="o">=</span><span class="s">qPmxiNFCR3QTm19POc8u</span>
 </pre></div>
 </div>
 <p>Where the body of the request prior to being encoded in <cite>application/x-www-form-urlencoded</cite> by the Wallet corresponds to:</p>
@@ -891,39 +891,37 @@ Furthermore, universal links offer fallback mechanisms, allowing the flow to con
 </tr>
 <tr class="row-even"><td><p><strong>transaction_data</strong></p></td>
 <td><dl class="simple">
-<dt>OPTIONAL. Non-empty array of JSON objects, each describing a transaction that the Relying Party requests the User to authorize. Each transaction object includes:</dt><dd><ul class="simple">
-<li><p><strong>type</strong>.  String that identifies the transaction data type.</p></li>
+<dt>OPTIONAL. Non-empty array of strings. Each string is a base64url-encoded JSON object describing a transaction that the Relying Party requests the User to authorize, as defined in Section 5.1 of <a class="reference external" href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">OpenID4VP</a>. The decoded object includes:</dt><dd><ul class="simple">
+<li><p><strong>type</strong>. String that identifies the transaction data type.</p></li>
 <li><p><strong>credential_ids</strong>. Array referencing one or more Credentials from the <code class="docutils literal notranslate"><span class="pre">dcql_query</span></code> that can authorize the transaction.</p></li>
+<li><p><strong>transaction_data_hashes_alg</strong>. OPTIONAL, and only for <code class="docutils literal notranslate"><span class="pre">dc+sd-jwt</span></code>. Array of strings, each a hash algorithm identifier listed in the <a class="reference external" href="https://www.iana.org/assignments/named-information/named-information.xhtml#hash-alg">IANA</a> Named Information Hash Algorithm Registry. One of these algorithms MUST be used to calculate the hashes in the <code class="docutils literal notranslate"><span class="pre">transaction_data_hashes</span></code> parameter of the Key Binding JWT. If omitted, the hash algorithm MUST be <code class="docutils literal notranslate"><span class="pre">sha-256</span></code>. See <a class="reference external" href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">OpenID4VP</a>, Appendix B.3.3.</p></li>
 </ul>
 </dd>
 </dl>
 </td>
 </tr>
-<tr class="row-odd"><td><p><strong>transaction_data_hashes_alg</strong></p></td>
-<td><p>OPTIONAL. Array of strings, each representing a hash algorithm identifier, corresponding to a hash algorithm name listed in the <a class="reference external" href="https://www.iana.org/assignments/named-information/named-information.xhtml#hash-alg">IANA</a>.  One of these algorithms MUST be used to calculate the hashes in the <code class="docutils literal notranslate"><span class="pre">transaction_data_hashes</span></code> response parameter.  If omitted, the default hash algorithm is <code class="docutils literal notranslate"><span class="pre">sha-256</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>response_type</strong></p></td>
+<tr class="row-odd"><td><p><strong>response_type</strong></p></td>
 <td><p>REQUIRED. It MUST be set to <code class="docutils literal notranslate"><span class="pre">vp_token</span></code> (<a class="reference internal" href="test-plans-remote-presentation.html#remote-credential-verifier-test-matrix"><span class="std std-ref">RPR-91</span></a>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>wallet_nonce</strong></p></td>
+<tr class="row-even"><td><p><strong>wallet_nonce</strong></p></td>
 <td><p>REQUIRED if previously provided by Wallet Instance (<a class="reference internal" href="test-plans-remote-presentation.html#remote-credential-verifier-test-matrix"><span class="std std-ref">RPR-81</span></a>). String value used to mitigate replay attacks of the response, as defined in Section 5.10 (Request URI Method) of <a class="reference external" href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">OpenID4VP</a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>response_uri</strong></p></td>
+<tr class="row-odd"><td><p><strong>response_uri</strong></p></td>
 <td><p>REQUIRED. The Response URI to which the Wallet Instance MUST send the Authorization Response using an HTTP request using the method POST (<a class="reference internal" href="test-plans-remote-presentation.html#remote-credential-verifier-test-matrix"><span class="std std-ref">RPR-92</span></a>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>nonce</strong></p></td>
+<tr class="row-even"><td><p><strong>nonce</strong></p></td>
 <td><p>REQUIRED. Fresh cryptographically random number with sufficient entropy, which length MUST be at least 32 digits (<a class="reference internal" href="test-plans-remote-presentation.html#remote-credential-verifier-test-matrix"><span class="std std-ref">RPR-93</span></a>).</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>state</strong></p></td>
+<tr class="row-odd"><td><p><strong>state</strong></p></td>
 <td><p>RECOMMENDED. Unique identifier of the Authorization Request, its value SHOULD be opaque to the Wallet Instance.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>iss</strong></p></td>
+<tr class="row-even"><td><p><strong>iss</strong></p></td>
 <td><p>REQUIRED. The entity that has issued the JWT. It will be populated with the Relying Party client id.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>iat</strong></p></td>
+<tr class="row-odd"><td><p><strong>iat</strong></p></td>
 <td><p>REQUIRED. Unix Timestamp, representing the time at which the JWT was issued.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>exp</strong></p></td>
+<tr class="row-even"><td><p><strong>exp</strong></p></td>
 <td><p>REQUIRED. Unix Timestamp, representing the expiration time on or after which the JWT MUST NOT be valid anymore (<a class="reference internal" href="test-plans-remote-presentation.html#remote-credential-verifier-test-matrix"><span class="std std-ref">RPR-94</span></a>).</p></td>
 </tr>
 </tbody>
@@ -1029,7 +1027,7 @@ Furthermore, universal links offer fallback mechanisms, allowing the flow to con
 <td><p>REQUIRED. The value of this claim MUST be the time at which the Key Binding JWT was issued, using the syntax defined in [RFC7519].</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>aud</strong></p></td>
-<td><p>REQUIRED. The intended receiver of the Key Binding JWT. The value of this parameter MUST match the Relying Party unique entity identifier.</p></td>
+<td><p>REQUIRED. The intended receiver of the Key Binding JWT. The value MUST be the Client Identifier (<code class="docutils literal notranslate"><span class="pre">client_id</span></code>) of the Relying Party, including its Client Identifier Prefix (<code class="docutils literal notranslate"><span class="pre">openid_federation</span></code> or <code class="docutils literal notranslate"><span class="pre">x509_hash</span></code>). For example, <code class="docutils literal notranslate"><span class="pre">openid_federation:https://relying-party.example.org</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>nonce</strong></p></td>
 <td><p>REQUIRED. Ensures the freshness of the signature. The value type of this claim MUST be a string. The value MUST match with the one provided in the request object.</p></td>
@@ -1041,7 +1039,7 @@ Furthermore, universal links offer fallback mechanisms, allowing the flow to con
 <td><p>CONDITIONAL. REQUIRED when the request includes <code class="docutils literal notranslate"><span class="pre">transaction_data</span></code>. Non-empty array of base64url-encoded hashes. Each hash is computed over the exact string value of the corresponding <code class="docutils literal notranslate"><span class="pre">transaction_data</span></code> item.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>transaction_data_hashes_alg</strong></p></td>
-<td><p>CONDITIONAL. REQUIRED only if the request included <code class="docutils literal notranslate"><span class="pre">transaction_data_hashes_alg</span></code>. String naming the hash algorithm actually used to compute <code class="docutils literal notranslate"><span class="pre">transaction_data_hashes</span></code>; if that parameter was not provided, the hash function MUST be <code class="docutils literal notranslate"><span class="pre">sha-256</span></code>.</p></td>
+<td><p>CONDITIONAL. REQUIRED only when the corresponding <code class="docutils literal notranslate"><span class="pre">transaction_data</span></code> object includes <code class="docutils literal notranslate"><span class="pre">transaction_data_hashes_alg</span></code>. String naming the hash algorithm actually used to compute <code class="docutils literal notranslate"><span class="pre">transaction_data_hashes</span></code>. If that parameter was not provided, the hash function MUST be <code class="docutils literal notranslate"><span class="pre">sha-256</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
