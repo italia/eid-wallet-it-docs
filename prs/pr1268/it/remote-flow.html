@@ -474,6 +474,12 @@ Di seguito è riportato un esempio non normativo per un Request Object by refere
 </li>
 <li><p>Quando la Relying Party non supporta <code class="docutils literal notranslate"><span class="pre">request_uri_method</span></code> con valore <code class="docutils literal notranslate"><span class="pre">post</span></code>, l'Istanza del Wallet richiede il Request Object firmato utilizzando il metodo HTTP GET (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_082</span></a>).</p></li>
 </ul>
+<p>Di seguito è riportato un esempio non normativo di HTTP GET verso l'endpoint <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> attestato. Il valore <code class="docutils literal notranslate"><span class="pre">state</span></code> associa il recupero alla transazione creata nel Passaggio 3.</p>
+<div class="highlight-http notranslate"><div class="highlight"><pre><span></span><span class="nf">GET</span> <span class="nn">/request_uri?state=3f2a9c1b8e7d4a60b1c2d3e4f5061728</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">relying-party.example.org</span>
+<span class="na">Accept</span><span class="o">:</span> <span class="l">application/oauth-authz-req+jwt</span>
+</pre></div>
+</div>
 </div></blockquote>
 <p><strong>Passaggio 12 (URI Request Response)</strong>: La Relying Party emette il Request Object firmandolo utilizzando una delle sue chiavi crittografiche private, le cui corrispondenti chiavi pubbliche sono state pubblicate all'interno della sua Entity Configuration (<cite>metadata.openid_credential_verifier.jwks</cite>) come estratto dall'Istanza del Wallet per <a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_084</span></a>. L'Istanza del Wallet ottiene il Request Object firmato.</p>
 <blockquote>
@@ -677,14 +683,25 @@ Di seguito è riportato un esempio non normativo della risposta con il redirect_
 <p class="admonition-title">Nota</p>
 <p>Le specifiche IT Wallet raccomandano l'uso di <code class="docutils literal notranslate"><span class="pre">request_uri</span></code>, ovvero Request Object by reference.</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>In questo profilo il parametro <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> nell'Authorization Request è l'URL dell'endpoint attestato.
+La Relying Party non codifica in quel parametro un percorso casuale per richiesta.
+La Relying Party associa il recupero del Request Object alla transazione con il valore <code class="docutils literal notranslate"><span class="pre">state</span></code> creato nel Passaggio 3, oppure con la sessione dello user-agent.
+Quel riferimento fornisce il recupero non indovinabile di cui tratta <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9101.html#section-5.2.1"><strong>RFC 9101#section-5.2.1</strong></a>.</p>
+</div>
+</section>
+<section id="protezione-da-endpoint-mix-up">
+<span id="endpoint-mix-up-protection"></span><h2><span class="section-number">12.2.1.2. </span>Protezione da Endpoint Mix-Up<a class="headerlink" href="#protezione-da-endpoint-mix-up" title="Link to this heading">¶</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Avvertimento</p>
-<p>Per motivi di sicurezza e per prevenire attacchi di tipo endpoint mix-up, il valore contenuto nel parametro <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> DEVE essere uno di quelli attestati da una terza parte fidata, come quelli forniti nei metadata <code class="docutils literal notranslate"><span class="pre">openid_credential_verifier</span></code> all'interno del parametro <code class="docutils literal notranslate"><span class="pre">request_uris</span></code>, ottenuti dalla Trust Chain relativa alla Relying Party (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_081</span></a> and <a class="reference internal" href="test-plans-remote-presentation.html#matrice-di-test-per-il-verificatore-di-credenziali-in-remoto"><span class="std std-ref">RPR-85</span></a>).</p>
+<p>Per motivi di sicurezza e per prevenire attacchi di tipo endpoint mix-up, il valore contenuto nel parametro <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> DEVE essere attestato da una terza parte fidata.
+L'Istanza del Wallet DEVE ottenere i metadata <code class="docutils literal notranslate"><span class="pre">openid_credential_verifier</span></code> dalla Trust Chain relativa alla Relying Party.
+L'Istanza del Wallet DEVE richiedere che <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> sia esattamente uguale a un valore del parametro <code class="docutils literal notranslate"><span class="pre">request_uris</span></code> in quei metadata (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_081</span></a> e <a class="reference internal" href="test-plans-remote-presentation.html#matrice-di-test-per-il-verificatore-di-credenziali-in-remoto"><span class="std std-ref">RPR-85</span></a>).</p>
 </div>
-<p>Il valore corrispondente all'endpoint <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> DOVREBBE essere casuale, secondo quanto prescritto da <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc9101.html#section-5.2.1">RFC 9101, The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request (JAR)</a> Sezione 5.2.1.</p>
 </section>
 <section id="richiesta-all-endpoint-uri-request">
-<h2><span class="section-number">12.2.1.2. </span>Richiesta all'Endpoint URI Request<a class="headerlink" href="#richiesta-all-endpoint-uri-request" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">12.2.1.3. </span>Richiesta all'Endpoint URI Request<a class="headerlink" href="#richiesta-all-endpoint-uri-request" title="Link to this heading">¶</a></h2>
 <p>La Relying Party DOVREBBE abilitare il metodo POST nel suo Endpoint <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> consentendo all'Istanza del Wallet di informare la Relying Party sulle sue capacità tecniche.</p>
 <p>Questa funzionalità può essere utile quando, ad esempio, l'Istanza del Wallet supporta un insieme ristretto di funzionalità, algoritmi o un URL specifico per il suo <code class="docutils literal notranslate"><span class="pre">authorization_endpoint</span></code>, e qualsiasi altra informazione che ritiene necessario fornire alla Relying Party per l'interoperabilità.</p>
 <div class="admonition warning">
@@ -744,7 +761,7 @@ La richiesta e i suoi parametri sono definiti nella Sezione 5 (Authorization Req
 </table>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
-<p>Nell’IT Wallet, le Relying Party legacy che utilizzano un URI <code class="docutils literal notranslate"><span class="pre">https</span></code> come <code class="docutils literal notranslate"><span class="pre">client_id</span></code> seguono implicitamente il prefisso dell’identificatore del client previsto da OpenID Federation (<code class="docutils literal notranslate"><span class="pre">openid_federation</span></code>).  La loro fiducia è stabilita e validata tramite la risoluzione della catena di fiducia, che è considerata equivalente a quella dei client fidati staticamente (<code class="docutils literal notranslate"><span class="pre">pre-registered</span></code>), come definito in [<span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html"><strong>RFC 6749</strong></a>], per garantire la compatibilità con le versioni precedenti.</p>
+<p>Nell’IT Wallet, le Relying Party legacy che utilizzano un URI <code class="docutils literal notranslate"><span class="pre">https</span></code> come <code class="docutils literal notranslate"><span class="pre">client_id</span></code> seguono implicitamente il prefisso dell’identificatore del client previsto da OpenID Federation (<code class="docutils literal notranslate"><span class="pre">openid_federation</span></code>).  La loro fiducia è stabilita e validata tramite la risoluzione della catena di fiducia, che è considerata equivalente a quella dei client fidati staticamente (<code class="docutils literal notranslate"><span class="pre">pre-registered</span></code>), come definito in [<span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html"><strong>RFC 6749</strong></a>], per garantire la compatibilità con le versioni precedenti.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
@@ -758,10 +775,10 @@ Inoltre, gli <em>univarsal link</em> offrono meccanismi di fallback, consentendo
 </div>
 </section>
 <section id="risposta-dell-endpoint-uri-request">
-<h2><span class="section-number">12.2.1.3. </span>Risposta dell'Endpoint URI Request<a class="headerlink" href="#risposta-dell-endpoint-uri-request" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">12.2.1.4. </span>Risposta dell'Endpoint URI Request<a class="headerlink" href="#risposta-dell-endpoint-uri-request" title="Link to this heading">¶</a></h2>
 <p>La Relying Party emette il Request Object firmato utilizzando il tipo di contenuto impostato su <code class="docutils literal notranslate"><span class="pre">application/oauth-authz-req+jwt</span></code>. Per il contenuto dell'oggetto Request, vedere la Sezione <a class="reference internal" href="#request-object"><span class="std std-ref">Request Object</span></a>.</p>
 <section id="errori-dell-endpoint-uri-request">
-<h3><span class="section-number">12.2.1.3.1. </span>Errori dell'Endpoint URI Request<a class="headerlink" href="#errori-dell-endpoint-uri-request" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">12.2.1.4.1. </span>Errori dell'Endpoint URI Request<a class="headerlink" href="#errori-dell-endpoint-uri-request" title="Link to this heading">¶</a></h3>
 <p>Quando la Relying Party incontra errori durante l'emissione del Request Object dall'endpoint <code class="docutils literal notranslate"><span class="pre">request_uri</span></code>, DEVE restituire una <em>Error Response</em> con <code class="docutils literal notranslate"><span class="pre">application/json</span></code> come tipo di contenuto e DEVE includere i seguenti parametri:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">error</span></code>: Il codice di errore.</p></li>
@@ -783,15 +800,15 @@ Inoltre, gli <em>univarsal link</em> offrono meccanismi di fallback, consentendo
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">invalid_request</span></code></p></td>
-<td><p>L'Oggetto di Richiesta non può essere recuperato a causa di una richiesta non valida o malformata all’endpoint <code class="docutils literal notranslate"><span class="pre">request_uri</span></code>. (<span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>)</p></td>
+<td><p>L'Oggetto di Richiesta non può essere recuperato a causa di una richiesta non valida o malformata all’endpoint <code class="docutils literal notranslate"><span class="pre">request_uri</span></code>. (<span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">Internal</span> <span class="pre">Server</span> <span class="pre">Error</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">server_error</span></code></p></td>
-<td><p>La richiesta non può essere soddisfatta perché l'Endpoint URI Request ha incontrato un problema interno. (<span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>).</p></td>
+<td><p>La richiesta non può essere soddisfatta perché l'Endpoint URI Request ha incontrato un problema interno. (<span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">503</span> <span class="pre">Service</span> <span class="pre">Unavailable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">temporarily_unavailable</span></code></p></td>
-<td><p>La richiesta non può essere soddisfatta perché l'Endpoint URI Request è temporaneamente non disponibile (ad esempio, a causa di manutenzione o sovraccarico). (<span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>).</p></td>
+<td><p>La richiesta non può essere soddisfatta perché l'Endpoint URI Request è temporaneamente non disponibile (ad esempio, a causa di manutenzione o sovraccarico). (<span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>).</p></td>
 </tr>
 </tbody>
 </table>
@@ -809,7 +826,7 @@ Inoltre, gli <em>univarsal link</em> offrono meccanismi di fallback, consentendo
 </section>
 </section>
 <section id="request-object">
-<h2><span class="section-number">12.2.1.4. </span>Request Object<a class="headerlink" href="#request-object" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">12.2.1.5. </span>Request Object<a class="headerlink" href="#request-object" title="Link to this heading">¶</a></h2>
 <p>I parametri dell'header JWT sono descritti di seguito:</p>
 <table class="longtable docutils align-default">
 <colgroup>
@@ -823,19 +840,19 @@ Inoltre, gli <em>univarsal link</em> offrono meccanismi di fallback, consentendo
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>alg</strong></p></td>
-<td><p>OBBLIGATORIO. Algoritmo utilizzato per firmare il JWT, secondo [<span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7516.html#section-4.1.1"><strong>RFC 7516#section-4.1.1</strong></a>]. DEVE essere uno degli algoritmi supportati nella Sezione <a class="reference internal" href="algorithms.html#algoritmi-crittografici"><span class="std std-ref">Algoritmi Crittografici</span></a> e NON DEVE essere impostato su <code class="docutils literal notranslate"><span class="pre">none</span></code> o su un identificatore di algoritmo simmetrico (MAC) (<a class="reference internal" href="test-plans-remote-presentation.html#matrice-di-test-per-il-verificatore-di-credenziali-in-remoto"><span class="std std-ref">RPR-88</span></a>).</p></td>
+<td><p>OBBLIGATORIO. Algoritmo utilizzato per firmare il JWT, secondo [<span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7516.html#section-4.1.1"><strong>RFC 7516#section-4.1.1</strong></a>]. DEVE essere uno degli algoritmi supportati nella Sezione <a class="reference internal" href="algorithms.html#algoritmi-crittografici"><span class="std std-ref">Algoritmi Crittografici</span></a> e NON DEVE essere impostato su <code class="docutils literal notranslate"><span class="pre">none</span></code> o su un identificatore di algoritmo simmetrico (MAC) (<a class="reference internal" href="test-plans-remote-presentation.html#matrice-di-test-per-il-verificatore-di-credenziali-in-remoto"><span class="std std-ref">RPR-88</span></a>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>typ</strong></p></td>
-<td><p>OBBLIGATORIO. Media Type del JWT, come definito in [<span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7519.html"><strong>RFC 7519</strong></a>] e [<span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9101.html"><strong>RFC 9101</strong></a>]. DOVREBBE essere impostato sul valore <code class="docutils literal notranslate"><span class="pre">oauth-authz-req+jwt</span></code> (<a class="reference internal" href="test-plans-remote-presentation.html#matrice-di-test-per-il-verificatore-di-credenziali-in-remoto"><span class="std std-ref">RPR-89</span></a>).</p></td>
+<td><p>OBBLIGATORIO. Media Type del JWT, come definito in [<span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7519.html"><strong>RFC 7519</strong></a>] e [<span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9101.html"><strong>RFC 9101</strong></a>]. DOVREBBE essere impostato sul valore <code class="docutils literal notranslate"><span class="pre">oauth-authz-req+jwt</span></code> (<a class="reference internal" href="test-plans-remote-presentation.html#matrice-di-test-per-il-verificatore-di-credenziali-in-remoto"><span class="std std-ref">RPR-89</span></a>).</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>kid</strong></p></td>
-<td><p>OBBLIGATORIO. ID della chiave della chiave pubblica necessaria per verificare la firma JWT, come definito in [<span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7517.html"><strong>RFC 7517</strong></a>].</p></td>
+<td><p>OBBLIGATORIO. ID della chiave della chiave pubblica necessaria per verificare la firma JWT, come definito in [<span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7517.html"><strong>RFC 7517</strong></a>].</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>trust_chain</strong></p></td>
 <td><p>OPZIONALE. È una sequenza di Entity Statement che compongono la Trust Chain relativa alla Relying Party, come definito in <a class="reference external" href="https://openid.net/specs/openid-federation-1_0.html">OID-FED</a> Sezione 4.3 <em>Trust Chain Header Parameter</em>.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>x5c</strong></p></td>
-<td><p>OBBLIGATORIO quando <code class="docutils literal notranslate"><span class="pre">client_id</span></code> utilizza uno schema con prefisso <code class="docutils literal notranslate"><span class="pre">x509_hash</span></code>. OPZIONALE quando <code class="docutils literal notranslate"><span class="pre">client_id</span></code> utilizza lo schema <code class="docutils literal notranslate"><span class="pre">openid_federation</span></code>. Contiene il certificato X.509 foglia della Relying Party (e opzionalmente i certificati intermedi), utilizzato per verificare la firma JWT con la chiave pubblica nel certificato della Relying Party come definito in <span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7515.html"><strong>RFC 7515</strong></a>. Il certificato della Relying Party in <code class="docutils literal notranslate"><span class="pre">x5c</span></code> DEVE attestare informazioni di identità della Relying Party sufficienti per vincolare gli endpoint di rete referenziati dal flusso di presentazione. In particolare, gli endpoint utilizzati nella Authorization Request e Authorization Response (ad esempio, <code class="docutils literal notranslate"><span class="pre">response_uri</span></code>, <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code>) DEVONO corrispondere alle informazioni di identità contenute nel certificato della Relying Party (ad esempio, un SAN di tipo URI per il matching completo dell'URI o un DNS Name SAN per il matching del nome host).</p></td>
+<td><p>OBBLIGATORIO quando <code class="docutils literal notranslate"><span class="pre">client_id</span></code> utilizza uno schema con prefisso <code class="docutils literal notranslate"><span class="pre">x509_hash</span></code>. OPZIONALE quando <code class="docutils literal notranslate"><span class="pre">client_id</span></code> utilizza lo schema <code class="docutils literal notranslate"><span class="pre">openid_federation</span></code>. Contiene il certificato X.509 foglia della Relying Party (e opzionalmente i certificati intermedi), utilizzato per verificare la firma JWT con la chiave pubblica nel certificato della Relying Party come definito in <span class="target" id="index-9"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7515.html"><strong>RFC 7515</strong></a>. Il certificato della Relying Party in <code class="docutils literal notranslate"><span class="pre">x5c</span></code> DEVE attestare informazioni di identità della Relying Party sufficienti per vincolare gli endpoint di rete referenziati dal flusso di presentazione. In particolare, gli endpoint utilizzati nella Authorization Request e Authorization Response (ad esempio, <code class="docutils literal notranslate"><span class="pre">response_uri</span></code>, <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code>) DEVONO corrispondere alle informazioni di identità contenute nel certificato della Relying Party (ad esempio, un SAN di tipo URI per il matching completo dell'URI o un DNS Name SAN per il matching del nome host).</p></td>
 </tr>
 </tbody>
 </table>
@@ -938,7 +955,7 @@ Inoltre, gli <em>univarsal link</em> offrono meccanismi di fallback, consentendo
 </div>
 </section>
 <section id="authorization-response">
-<h2><span class="section-number">12.2.1.5. </span>Authorization Response<a class="headerlink" href="#authorization-response" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">12.2.1.6. </span>Authorization Response<a class="headerlink" href="#authorization-response" title="Link to this heading">¶</a></h2>
 <p>Dopo aver ottenuto l'autorizzazione e il consenso dell'Utente per la presentazione degli Attestati Elettronici, l'Istanza del Wallet invia la Authorization Response all'endpoint <code class="docutils literal notranslate"><span class="pre">response_uri</span></code> della Relying Party utilizzando una richiesta HTTP con il metodo POST (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_091</span></a>). Il contenuto della risposta DEVE essere cifrato secondo il profilo ad alta affidabilità definito in <cite>OPENID4VC-HAIP`*, utilizzando la modalità di risposta `direct_post.jwt</cite> come previsto dalla Sezione 8.3 di <cite>OpenID4VP</cite>. Tale cifratura richiede l'uso dell'accordo di chiave ECDH-ES sulla curva P-256 e della cifratura del contenuto AES-GCM (<cite>A128GCM</cite> oppure <cite>A256GCM</cite>, preferendo <cite>A256GCM</cite> quando entrambi sono disponibili), utilizzando la chiave pubblica specifica della richiesta della Relying Party selezionata da <cite>client_metadata.jwks</cite> e identificata dal relativo <cite>kid</cite> (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_092</span></a>). La chiave pubblica usata per criptare l'Authorization Response viene recuperata dal Wallet dal JWKs presente nel <code class="docutils literal notranslate"><span class="pre">client_metadata</span></code>. In accordo alla sezione 14.5 di <a class="reference external" href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">OpenID4VP</a> è RACCOMANDATO l'utilizzo di chiavi effimere.</p>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
@@ -993,7 +1010,7 @@ Inoltre, gli <em>univarsal link</em> offrono meccanismi di fallback, consentendo
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>typ</strong></p></td>
-<td><p>OBBLIGATORIO. DEVE essere <code class="docutils literal notranslate"><span class="pre">kb+jwt</span></code>, che caratterizza esplicitamente il Key Binding JWT come raccomandato nella Sezione 3.11 di <span class="target" id="index-9"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc8725.html"><strong>RFC 8725</strong></a>.</p></td>
+<td><p>OBBLIGATORIO. DEVE essere <code class="docutils literal notranslate"><span class="pre">kb+jwt</span></code>, che caratterizza esplicitamente il Key Binding JWT come raccomandato nella Sezione 3.11 di <span class="target" id="index-10"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc8725.html"><strong>RFC 8725</strong></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>alg</strong></p></td>
 <td><p>OBBLIGATORIO. Algoritmo di Firma utilizzando uno di quelli specificati nella Sezione <a class="reference internal" href="algorithms.html#algoritmi-crittografici"><span class="std std-ref">Algoritmi Crittografici</span></a>.</p></td>
@@ -1013,7 +1030,7 @@ Inoltre, gli <em>univarsal link</em> offrono meccanismi di fallback, consentendo
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>iat</strong></p></td>
-<td><p>OBBLIGATORIO. Il valore di questa <em>claim</em> DEVE essere l'ora in cui è stato emesso il Key Binding JWT, utilizzando la sintassi definita in <span class="target" id="index-10"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7519.html"><strong>RFC 7519</strong></a>.</p></td>
+<td><p>OBBLIGATORIO. Il valore di questa <em>claim</em> DEVE essere l'ora in cui è stato emesso il Key Binding JWT, utilizzando la sintassi definita in <span class="target" id="index-11"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7519.html"><strong>RFC 7519</strong></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>aud</strong></p></td>
 <td><p>OBBLIGATORIO. Il ricevitore previsto del Key Binding JWT. Il valore di questo parametro DEVE corrispondere all'identificatore di entità (<code class="docutils literal notranslate"><span class="pre">client_id</span></code>) univoco della Relying Party.</p></td>
@@ -1033,7 +1050,7 @@ Inoltre, gli <em>univarsal link</em> offrono meccanismi di fallback, consentendo
 </tbody>
 </table>
 <section id="errori-della-authorization-response">
-<h3><span class="section-number">12.2.1.5.1. </span>Errori della Authorization Response<a class="headerlink" href="#errori-della-authorization-response" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">12.2.1.6.1. </span>Errori della Authorization Response<a class="headerlink" href="#errori-della-authorization-response" title="Link to this heading">¶</a></h3>
 <p>Ci sono casi in cui l'Istanza del Wallet non può convalidare il Request Object o il Request Object risulta non valido. Questo errore si verifica se il Request Object viene recuperato con successo dall'url fornito nel parametro <code class="docutils literal notranslate"><span class="pre">request_uri</span></code> ma non supera i controlli di convalida. Ciò potrebbe essere dovuto a firme errate, claim non conformim o altri errori di convalida, come la revoca della trust per la specifica Relying Party che lo ha emesso.</p>
 <p>Se l'Istanza del Wallet incontra tali errori durante la valutazione della Authorization Request, DEVE notificare alla Relying Party inviando una <em>Error Response</em> nella <em>Authorization Response</em> (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_090</span></a>).
 L'Istanza del Wallet invia la <em>Error Response</em> nella <em>Authorization Response</em> all'endpoint <code class="docutils literal notranslate"><span class="pre">response_uri</span></code> della Relying Party utilizzando una richiesta HTTP POST (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_090</span></a>).
@@ -1065,7 +1082,7 @@ Questa <em>Error Response</em> DEVE essere codificata nel corpo della richiesta 
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">invalid_request_uri</span></code></p></td>
-<td><p>Il <cite>request_uri</cite> nella Authorization Request restituisce un errore, contiene dati non validi o è altrimenti malformato. <span class="target" id="index-11"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9101.html"><strong>RFC 9101</strong></a></p></td>
+<td><p>Il <cite>request_uri</cite> nella Authorization Request restituisce un errore, contiene dati non validi o è altrimenti malformato. <span class="target" id="index-12"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9101.html"><strong>RFC 9101</strong></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vp_formats_not_supported</span></code></p></td>
 <td><p>L'Istanza del Wallet non supporta nessuno dei formati vp richiesti dalla Relying Party. <a class="reference external" href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">OpenID4VP</a></p></td>
@@ -1093,7 +1110,7 @@ Questa <em>Error Response</em> DEVE essere codificata nel corpo della richiesta 
 </section>
 </section>
 <section id="risposta-della-relying-party">
-<h2><span class="section-number">12.2.1.6. </span>Risposta della Relying Party<a class="headerlink" href="#risposta-della-relying-party" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">12.2.1.7. </span>Risposta della Relying Party<a class="headerlink" href="#risposta-della-relying-party" title="Link to this heading">¶</a></h2>
 <p>Come definito nella Sezione 8.2. (<em>Response mode</em> &quot;direct_post&quot;) della specifica <a class="reference external" href="https://openid.net/specs/openid-4-verifiable-presentations-1_0.html">OpenID4VP</a>, se l'Endpoint di Risposta della Relaying Party ha elaborato con successo la <em>Authorization Response</em> o la <em>Error Response</em> fornita dall'Istanza del Wallet, DEVE rispondere con un codice di stato HTTP 200 con <code class="docutils literal notranslate"><span class="pre">Content-Type</span></code> di <code class="docutils literal notranslate"><span class="pre">application/json</span></code> e un JSON Object nel corpo della risposta.</p>
 <p>Nel <strong>Flusso Same Device</strong>, la Relying Party DEVE aggiungere il parametro <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code> all'JSON Object nel corpo della risposta. Dopo aver ricevuto il <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code>, l'Istanza del Wallet DEVE eseguire un reindirizzamento all'URL specificato dal <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code>.
 Questo reindirizzamento consente alla Relying Party di riprendere senza problemi l'interazione con l'Utente sul dispositivo che ha avviato il flusso, dopo che l'Istanza del Wallet ha trasmesso la Authorization Response al <code class="docutils literal notranslate"><span class="pre">response_uri</span></code> designato.</p>
@@ -1104,7 +1121,7 @@ Anche se un avversario riesce a rubare il valore casuale utilizzato nella richie
 <p>Per motivi di sicurezza e per prevenire attacchi di tipo endpoint mix-up, il valore contenuto nel parametro <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code> DEVE essere uno di quelli attestati da una terza parte fidata, come quelli forniti nei metadata <code class="docutils literal notranslate"><span class="pre">openid_credential_verifier</span></code> all'interno del parametro <code class="docutils literal notranslate"><span class="pre">redirect_uris</span></code>, ottenuti dalla Trust Chain relativa alla Relying Party (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-credential-presentation-testcases"><span class="std std-ref">WP_094a</span></a>).</p>
 </div>
 <section id="errori-della-risposta-della-relying-party">
-<h3><span class="section-number">12.2.1.6.1. </span>Errori della Risposta della Relying Party<a class="headerlink" href="#errori-della-risposta-della-relying-party" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">12.2.1.7.1. </span>Errori della Risposta della Relying Party<a class="headerlink" href="#errori-della-risposta-della-relying-party" title="Link to this heading">¶</a></h3>
 <p>Se qualsiasi controllo di convalida, eseguito dalla Relying Party sulla Authorization Response dall'Istanza del Wallet, fallisce; l'endpoint URI di Risposta DEVE restituire una <em>Error Response</em>. La struttura di questa <em>Error Response</em> dovrebbe essere determinata dalla natura specifica dell'errore incontrato. La risposta DEVE utilizzare <code class="docutils literal notranslate"><span class="pre">application/json</span></code> come tipo di contenuto e DEVE includere i seguenti parametri:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">error</span></code>: Il codice di errore.</p></li>
@@ -1184,7 +1201,7 @@ Anche se un avversario riesce a rubare il valore casuale utilizzato nella richie
 </section>
 </section>
 <section id="status-endpoint">
-<h2><span class="section-number">12.2.1.7. </span>Status Endpoint<a class="headerlink" href="#status-endpoint" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">12.2.1.8. </span>Status Endpoint<a class="headerlink" href="#status-endpoint" title="Link to this heading">¶</a></h2>
 <p>Questa specifica introduce lo Status Endpoint della Relying Party per le implementazioni che scelgono di utilizzarlo. Questo Endpoint è una funzionalità di sicurezza interna dell'implementazione e non è richiesto per l'interoperabilità.</p>
 <p>Sia he il flusso sia Same Device o Cross Device, l'user-agent deve controllare lo stato della sessione all'endpoint reso disponibile dalla Relying Party (endpoint di stato). Questo controllo
 PUÒ essere implementato sotto forma di codice JavaScript, all'interno della pagina che mostra il Codice QR o il tramite pulsante href che punta all'URL di richiesta.
@@ -1198,7 +1215,7 @@ della richiesta DOVREBBE includere un parametro con un valore casuale. La rispos
 <li><p><strong>200 OK</strong>; quando l'Istanza del Wallet ha fornito la presentazione all'endpoint <code class="docutils literal notranslate"><span class="pre">response_uri</span></code> della Relying Party e l'autenticazione dell'Utente ha avuto successo. La Relying Party aggiorna il cookie di sessione consentendo allo user-agent di accedere alla risorsa protetta. Viene fornito un <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code> che trasporta lo user-agent alla pagina in cui l'Utente deve navigare.</p></li>
 </ul>
 <section id="errori-dello-status-endpoint">
-<h3><span class="section-number">12.2.1.7.1. </span>Errori dello Status Endpoint<a class="headerlink" href="#errori-dello-status-endpoint" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">12.2.1.8.1. </span>Errori dello Status Endpoint<a class="headerlink" href="#errori-dello-status-endpoint" title="Link to this heading">¶</a></h3>
 <p>Se invece qualsiasi controllo di convalida eseguito dalla Relying Party fallisce, la pagina del Codice QR DOVREBBE essere aggiornata con un messaggio di errore. Inoltre, lo Status Endpoint DEVE restituire una <em>Error Response</em>, la cui struttura dipende dalla natura dell'errore. La risposta DEVE utilizzare <code class="docutils literal notranslate"><span class="pre">application/json</span></code> come tipo di contenuto e DEVE includere i seguenti parametri:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">error</span></code>: Il codice di errore.</p></li>
@@ -1231,10 +1248,10 @@ della richiesta DOVREBBE includere un parametro con un valore casuale. La rispos
 </section>
 </section>
 <section id="uri-di-reindirizzamento">
-<h2><span class="section-number">12.2.1.8. </span>URI di Reindirizzamento<a class="headerlink" href="#uri-di-reindirizzamento" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">12.2.1.9. </span>URI di Reindirizzamento<a class="headerlink" href="#uri-di-reindirizzamento" title="Link to this heading">¶</a></h2>
 <p>Il valore <code class="docutils literal notranslate"><span class="pre">redirect_uri</span></code> DEVE essere utilizzato con un metodo HTTP GET dall'user-agent per reindirizzare l'Utente a un endpoint specifico della Relying Party al fine di completare il processo.</p>
 <section id="errori-dell-uri-di-reindirizzamento">
-<h3><span class="section-number">12.2.1.8.1. </span>Errori dell'URI di Reindirizzamento<a class="headerlink" href="#errori-dell-uri-di-reindirizzamento" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">12.2.1.9.1. </span>Errori dell'URI di Reindirizzamento<a class="headerlink" href="#errori-dell-uri-di-reindirizzamento" title="Link to this heading">¶</a></h3>
 <p>Quando l'user-agent viene reindirizzato all'URI di Reindirizzamento fornito dalla Relying Party, possono verificarsi diversi errori che impediscono il completamento con successo del processo. Questi errori sono critici in quanto influenzano direttamente l'esperienza dell'Utente ostacolando il flusso fluido di informazioni tra l'Istanza del Wallet e la Relying Party. La gestione di questi errori richiede una comunicazione chiara all'Utente all'interno della pagina web di navigazione restituita. La Relying Party DEVE implementare i meccanismi di gestione degli errori e di convalida per gli URI di Reindirizzamento definiti in questa specifica. Di seguito sono riportati potenziali errori relativi all'URI di Reindirizzamento, la <em>Error Response</em> DEVE utilizzare <code class="docutils literal notranslate"><span class="pre">application/json</span></code> come tipo di contenuto e DEVE includere i seguenti parametri:</p>
 <blockquote>
 <div><ul class="simple">
@@ -1258,7 +1275,7 @@ della richiesta DOVREBBE includere un parametro con un valore casuale. La rispos
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">403</span> <span class="pre">Forbidden</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">invalid_request</span></code></p></td>
-<td><p>L'URI di Reindirizzamento fornito dalla Relying Party non corrisponde a nessuno degli URI collegati alla sessione dell'Utente. (<span class="target" id="index-12"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>)</p></td>
+<td><p>L'URI di Reindirizzamento fornito dalla Relying Party non corrisponde a nessuno degli URI collegati alla sessione dell'Utente. (<span class="target" id="index-13"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">403</span> <span class="pre">Forbidden</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">invalid_request</span></code></p></td>
@@ -1266,11 +1283,11 @@ della richiesta DOVREBBE includere un parametro con un valore casuale. La rispos
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">Internal</span> <span class="pre">Server</span> <span class="pre">Error</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">server_error</span></code></p></td>
-<td><p>La richiesta non può essere soddisfatta a causa di un errore interno del server. (<span class="target" id="index-13"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>).</p></td>
+<td><p>La richiesta non può essere soddisfatta a causa di un errore interno del server. (<span class="target" id="index-14"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">503</span> <span class="pre">Service</span> <span class="pre">Unavailable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">temporarily_unavailable</span></code></p></td>
-<td><p>La richiesta non può essere soddisfatta perché il servizio è temporaneamente non disponibile (ad esempio, a causa di manutenzione o sovraccarico). (<span class="target" id="index-14"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>).</p></td>
+<td><p>La richiesta non può essere soddisfatta perché il servizio è temporaneamente non disponibile (ad esempio, a causa di manutenzione o sovraccarico). (<span class="target" id="index-15"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6749.html#section-4.1.2.1"><strong>RFC 6749#section-4.1.2.1</strong></a>).</p></td>
 </tr>
 </tbody>
 </table>
@@ -1353,26 +1370,27 @@ della richiesta DOVREBBE includere un parametro con un valore casuale. La rispos
           <ul>
 <li><a class="reference internal" href="#">12.2.1. Flusso Remoto</a><ul>
 <li><a class="reference internal" href="#authorization-request">12.2.1.1. Authorization Request</a></li>
-<li><a class="reference internal" href="#richiesta-all-endpoint-uri-request">12.2.1.2. Richiesta all'Endpoint URI Request</a></li>
-<li><a class="reference internal" href="#risposta-dell-endpoint-uri-request">12.2.1.3. Risposta dell'Endpoint URI Request</a><ul>
-<li><a class="reference internal" href="#errori-dell-endpoint-uri-request">12.2.1.3.1. Errori dell'Endpoint URI Request</a></li>
+<li><a class="reference internal" href="#protezione-da-endpoint-mix-up">12.2.1.2. Protezione da Endpoint Mix-Up</a></li>
+<li><a class="reference internal" href="#richiesta-all-endpoint-uri-request">12.2.1.3. Richiesta all'Endpoint URI Request</a></li>
+<li><a class="reference internal" href="#risposta-dell-endpoint-uri-request">12.2.1.4. Risposta dell'Endpoint URI Request</a><ul>
+<li><a class="reference internal" href="#errori-dell-endpoint-uri-request">12.2.1.4.1. Errori dell'Endpoint URI Request</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#request-object">12.2.1.4. Request Object</a></li>
-<li><a class="reference internal" href="#authorization-response">12.2.1.5. Authorization Response</a><ul>
-<li><a class="reference internal" href="#errori-della-authorization-response">12.2.1.5.1. Errori della Authorization Response</a></li>
+<li><a class="reference internal" href="#request-object">12.2.1.5. Request Object</a></li>
+<li><a class="reference internal" href="#authorization-response">12.2.1.6. Authorization Response</a><ul>
+<li><a class="reference internal" href="#errori-della-authorization-response">12.2.1.6.1. Errori della Authorization Response</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#risposta-della-relying-party">12.2.1.6. Risposta della Relying Party</a><ul>
-<li><a class="reference internal" href="#errori-della-risposta-della-relying-party">12.2.1.6.1. Errori della Risposta della Relying Party</a></li>
+<li><a class="reference internal" href="#risposta-della-relying-party">12.2.1.7. Risposta della Relying Party</a><ul>
+<li><a class="reference internal" href="#errori-della-risposta-della-relying-party">12.2.1.7.1. Errori della Risposta della Relying Party</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#status-endpoint">12.2.1.7. Status Endpoint</a><ul>
-<li><a class="reference internal" href="#errori-dello-status-endpoint">12.2.1.7.1. Errori dello Status Endpoint</a></li>
+<li><a class="reference internal" href="#status-endpoint">12.2.1.8. Status Endpoint</a><ul>
+<li><a class="reference internal" href="#errori-dello-status-endpoint">12.2.1.8.1. Errori dello Status Endpoint</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#uri-di-reindirizzamento">12.2.1.8. URI di Reindirizzamento</a><ul>
-<li><a class="reference internal" href="#errori-dell-uri-di-reindirizzamento">12.2.1.8.1. Errori dell'URI di Reindirizzamento</a></li>
+<li><a class="reference internal" href="#uri-di-reindirizzamento">12.2.1.9. URI di Reindirizzamento</a><ul>
+<li><a class="reference internal" href="#errori-dell-uri-di-reindirizzamento">12.2.1.9.1. Errori dell'URI di Reindirizzamento</a></li>
 </ul>
 </li>
 </ul>
