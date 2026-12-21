@@ -159,7 +159,11 @@ Il Provider of WRPRC emette un solo WRPRC per l'entità, automaticamente, come d
 Il vincolo di tale certificato a un identificatore di Relying Party Service, e l'emissione di più di un WRPRC per entità, sono rinviati come specificato in :ref:`infrastructure-trust:Register of WRPs`.
 
 L'oggetto ``intermediary`` è la clausola 5.2.4 di `ETSI TS 119 475`_ e [`EIDAS-ARF`_] RPRC_04.
+``intermediary.sub`` è l'identificatore dell'Intermediary.
+``intermediary.sname`` è il nome dell'Intermediary.
+Quando ``srv_description`` è presente, ``srv_description`` è un array di oggetti che contengono ciascuno ``lang`` e ``value``.
 La Wallet Unit valuta la presentazione intermediata come specificato in :ref:`trust-evaluation:EUDIW Authorization`.
+La Wallet Unit interpreta ``srv_description`` come specificato in :ref:`trust-evaluation:Wallet-Relying Party Registration Certificate Validation`.
 
 Di seguito un esempio non normativo di header e payload WRPRC per una Relying Party.
 

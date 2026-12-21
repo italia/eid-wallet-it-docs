@@ -600,6 +600,9 @@ When a Wallet-Relying Party Registration Certificate is available, the Wallet Un
 
 8. **Consistency check**: verify that the subject and the fields of the Wallet-Relying Party Registration Certificate are consistent with the interaction.
 
+When the Wallet-Relying Party Registration Certificate contains ``srv_description``, the Wallet Unit MUST accept the encoding of that member defined in :ref:`infrastructure-trust:Wallet-Relying Party Registration Certificate (WRPRC) Profile`.
+When ``srv_description`` is an array of arrays of objects that each contain ``lang`` and ``value``, the Wallet Unit MUST accept that encoding.
+
 .. note::
 
    In Step 5 (**Path validation**), the Trust Anchor Certificate needed to validate the WRPRC MUST NOT be included in the certificate chain and MUST always be retrieved from the appropriate LoTE.
@@ -651,7 +654,8 @@ Authorization Validation: Process
     - **Credential Presentation**.
       The Wallet Unit MUST first assume the **direct** scenario and match the Relying Party identifier in the Wallet-Relying Party Access Certificate (``organizationIdentifier`` or ``serialNumber``) with the ``sub`` of the Wallet-Relying Party Registration Certificate, and with the ``data.identifier`` of the ``verifier_info`` element whose ``format`` is ``registrar_dataset`` in the Request Object in the Remote Flow or an applicable registered identifier in the ``docRequests[].itemsRequest[].requestInfo.euWrpRegistrarInfo.identifier`` array in the Proximity Flow.
       If the match fails, the Wallet Unit MUST attempt the **intermediated** scenario ([`EIDAS-ARF`_] RPRC_17a):
-      the WRPAC subject is the Intermediary, the WRPRC identifies a different Relying Party, and the WRPRC ``intermediary`` object identifies this Intermediary ([`EIDAS-ARF`_] RPRC_04).
+      the WRPAC subject is the Intermediary, the WRPRC identifies a different Relying Party, and ``intermediary.sub`` identifies this Intermediary ([`EIDAS-ARF`_] RPRC_04).
+      The Wallet Unit MUST match the identifier in the Wallet-Relying Party Access Certificate with ``intermediary.sub``.
       Association of a distinct WRPAC to that Relying Party and Service is deferred as specified in :ref:`infrastructure-trust:Register of WRPs`.
 
     If the Binding verification fails, the Wallet Unit MUST stop the Authorization Validation and set ``authz_val_state`` to ``BINDING_FAILED``.

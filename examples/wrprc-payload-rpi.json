@@ -12,10 +12,8 @@
     }
   ],
   "intermediary": {
-    "sub": {
-      "id": "LEIXG-529900INTERMEDIARY01",
-      "sname": "Verification Service"
-    }
+    "sub": "LEIXG-529900INTERMEDIARY01",
+    "sname": "Verification Service"
   },
   "policy_id": ["0.4.0.19475.3.1"],
   "iat": 1704067200,
