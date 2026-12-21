@@ -627,22 +627,24 @@ Presentazione da remoto
 
 La presentazione da remoto consente all'Utente di esibire i propri dati di identificazione personale e/o un set di Attributi contenuti in uno o più Attestati Elettronici, facendo interagire la propria Istanza del Wallet con il Touchpoint di un Verificatore di Attestati Elettronici, tramite l'apposito :ref:`functionalities:Engagement Button`.
 
-Tale presentazione può avvenire in due diverse modalità, sulla base del tipo di dispositivo utilizzato per accedere al servizio di interesse:
+Tale presentazione può avvenire in tre modalità. Il criterio discriminante è se l'Istanza del Wallet può ripristinare la stessa sessione user-agent iniziale (vedere :ref:`remote-flow:Flusso Remoto`):
 
-- **Same-device**: nel caso in cui l'Utente voglia accedere a un servizio digitale online integrato con un apposito sistema di verifica (:ref:`relying-party-instance:App di Verifica Web`) utilizzando lo stesso dispositivo su cui ha installato l'Istanza del Wallet;
-- **Cross-device**: nel caso in cui l'Utente voglia accedere a un servizio digitale integrato con un apposito sistema di verifica (:ref:`relying-party-instance:App di Verifica Web`) utilizzando un dispositivo differente rispetto a quello su cui ha installato l'Istanza del Wallet.
+- **Same-device**: l'Utente accede a un servizio digitale online integrato con un apposito sistema di verifica (:ref:`relying-party-instance:App di Verifica Web`) sullo stesso dispositivo dell'Istanza del Wallet, e l'Istanza del Wallet può ripristinare la sessione user-agent iniziale;
+- **Same-Device Cross User-Agent**: l'Utente accede al servizio sullo stesso dispositivo fisico dell'Istanza del Wallet, ma lo user-agent iniziale e l'Istanza del Wallet non condividono quella sessione (ad esempio un browser mobile e un'app Wallet nativa). L'invocazione usa un pulsante href al posto di un Codice QR. Il completamento prosegue sullo user-agent iniziale sotto il controllo della Relying Party. Vedere :ref:`remote-flow:Flusso Remoto`;
+- **Cross-device**: l'Utente accede al servizio da un dispositivo differente rispetto a quello su cui è installata l'Istanza del Wallet. L'invocazione usa un Codice QR. Il completamento prosegue sullo user-agent iniziale sotto il controllo della Relying Party.
 
-Di seguito i requisiti dell'Esperienza Utente relativi a entrambe le modalità che il Fornitore di Wallet DEVE garantire attraverso la propria Soluzione Wallet.
+Di seguito i requisiti dell'Esperienza Utente relativi a queste modalità che il Fornitore di Wallet DEVE garantire attraverso la propria Soluzione Wallet.
 
 **Same-device**
 
 - L'Utente clicca l':ref:`functionalities:Engagement Button` reso disponibile nel Touchpoint del Verificatore di Attestati Elettronici;
 - L’Utente seleziona la Soluzione Wallet con la quale procedere, attraverso un’interfaccia che DEVE seguire le indicazioni e le funzionalità previste per la Selection Page descritta nella sezione :ref:`functionalities:Autenticazione`;
+- L'Utente apre l'Istanza del Wallet attivando l'href sulla pagina HTML fornita dal Verificatore di Attestati Elettronici;
 - L'Utente accede all'Istanza del Wallet utilizzando la modalità di sblocco precedentemente impostata;
 - L'Utente prende visione dei propri dati di identificazione personale e/o degli Attributi richiesti per la presentazione, del nome del Verificatore di Attestati Elettronici che li richiede e delle relative eventuali informative. L'Utente sceglie se presentare o meno eventuali dati non obbligatori ai fini della presentazione (Divulgazione Selettiva). L'Utente dà il proprio consenso per poter proseguire oppure annulla l'operazione;
 - L'Utente autorizza l'operazione utilizzando la modalità di sblocco precedentemente impostata;
 - L'Utente visualizza nell'Istanza del Wallet l'esito positivo della presentazione avvenuta;
-- L'Utente torna al flusso nel Touchpoint del Verificatore di Attestati Elettronici su cui visualizza l'esito della presentazione completata.
+- L'Utente torna al Touchpoint del Verificatore di Attestati Elettronici nella stessa sessione user-agent iniziale e visualizza l'esito della presentazione completata. Il completamento di protocollo per questa modalità è specificato in :ref:`remote-flow:Risposta della Relying Party`.
 
 In caso di errori nell'utilizzo dell'Istanza del Wallet, il Fornitore di Wallet DEVE garantire all'Utente la visualizzazione di messaggi coerenti che lo informino e guidino alla loro risoluzione. Per approfondimenti si rimanda alla sezione :ref:`functionalities:Gestione degli errori`.
 
@@ -674,6 +676,19 @@ Il flusso è rappresentato di seguito con wireframe esemplificativi.
     :align: center
 
     Esempio di Esperienza Utente nella presentazione da remoto, same-device - 02
+
+**Same-Device Cross User-Agent**
+
+- L'Utente clicca l':ref:`functionalities:Engagement Button` reso disponibile nel Touchpoint del Verificatore di Attestati Elettronici sullo stesso dispositivo fisico su cui è installata l'Istanza del Wallet;
+- L’Utente seleziona la Soluzione Wallet con la quale procedere, attraverso un’interfaccia che DEVE seguire le indicazioni e le funzionalità previste per la Selection Page descritta nella sezione :ref:`functionalities:Autenticazione`;
+- L'Utente apre l'Istanza del Wallet attivando il pulsante href sulla pagina HTML fornita dal Verificatore di Attestati Elettronici, al posto della scansione di un Codice QR;
+- L'Utente accede all'Istanza del Wallet utilizzando la modalità di sblocco precedentemente impostata;
+- L'Utente prende visione dei propri dati di identificazione personale e/o degli Attributi richiesti per la presentazione, del nome del Verificatore di Attestati Elettronici che li richiede e delle relative eventuali informative. L'Utente sceglie se presentare o meno eventuali dati non obbligatori ai fini della presentazione (Divulgazione Selettiva). L'Utente dà il proprio consenso per poter proseguire oppure annulla l'operazione;
+- L'Utente autorizza l'operazione utilizzando la modalità di sblocco precedentemente impostata;
+- L'Utente visualizza nell'Istanza del Wallet l'esito positivo della presentazione avvenuta;
+- Lo user-agent iniziale prosegue sotto il controllo della Relying Party, ad esempio tramite un aggiornamento di pagina. Il completamento di protocollo per questa modalità è specificato in :ref:`remote-flow:Risposta della Relying Party`.
+
+In caso di errori nell'utilizzo dell'Istanza del Wallet, il Fornitore di Wallet DEVE garantire all'Utente la visualizzazione di messaggi coerenti che lo informino e guidino alla loro risoluzione. Per approfondimenti si rimanda alla sezione :ref:`functionalities:Gestione degli errori`.
 
 **Cross-device**
 
@@ -760,7 +775,7 @@ Autenticazione
 
 L'Autenticazione è un caso d'uso specifico della presentazione remota e consente all'Utente di accedere in modo sicuro ai servizi resi disponibili da Verificatori di Attestati Elettronici pubblici e privati, presentando i propri dati di identificazione personale ed eventualmente un set di Attributi contenuti negli Attestati Elettronici di Attributi ottenuti. Questo garantisce all'Utente il pieno controllo sui propri dati e la possibilità di condividere anche i soli dati strettamente necessari alla verifica da parte del Verificatore di Attestati Elettronici.
 
-Il processo di Autenticazione può avvenire in entrambe le modalità same-device e cross-device descritte sopra. Per quanto riguarda i requisiti funzionali a supporto dell'Esperienza Utente, si DEVONO rispettare gli stessi requisiti previsti per la :ref:`presentazione in remoto <functionalities:Presentazione da remoto>` nelle due modalità (same-device e cross-device).
+Il processo di Autenticazione può avvenire nelle modalità same-device, Same-Device Cross User-Agent e cross-device descritte sopra. Per quanto riguarda i requisiti funzionali a supporto dell'Esperienza Utente, si DEVONO rispettare gli stessi requisiti previsti per la :ref:`presentazione in remoto <functionalities:Presentazione da remoto>` in tali modalità.
 
 Infatti, a livello di Esperienza Utente, il processo di Autenticazione si distingue da un generico flusso di presentazione principalmente per le modalità di avvio del processo, in questo caso reso possibile a partire da uno specifico pulsante, l':ref:`functionalities:Authentication Button`.
 

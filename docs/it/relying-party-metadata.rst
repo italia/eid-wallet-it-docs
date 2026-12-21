@@ -25,6 +25,8 @@ I metadata *openid_credential_verifier* DEVONO contenere il *client_metadata*, c
     - JSON Array di URL di endpoint ``request_uri`` pre-registrati dalla RP. Ciascun valore è l'URL HTTPS completo che l'Authorization Request usa come ``request_uri``. Questi URL DEVONO utilizzare lo schema *https*. Vedi `OpenID Connect Dynamic Client Registration 1.0 <https://openid.net/specs/openid-connect-registration-1_0.html>`_ Sezione 2. Il confronto è specificato in :ref:`endpoint-mix-up-protection`.
   * - **response_uris**
     - JSON Array di stringhe URI di risposta a cui l'Istanza del Wallet DEVE inviare la Risposta di Autorizzazione utilizzando una richiesta HTTP POST come definito dalle Modalità di Risposta ``direct_post`` e ``direct_post.jwt`` (vedi `OpenID4VP`_ Draft 20 Sezioni 6.2 e 6.3).
+  * - **redirect_uris**
+    - JSON Array di stringhe URI di redirect attestate per il completamento Same Device. L'Istanza del Wallet DEVE convalidare un ``redirect_uri`` restituito dopo ``direct_post.jwt`` rispetto a questo valore sul percorso Nazionale ``openid_federation``. Same-Device Cross User-Agent e Cross Device NON DEVONO restituire ``redirect_uri`` all'Istanza del Wallet.
   * - **encrypted_response_enc_values_supported**
     - Array JSON degli algoritmi di cifratura dei contenuti che il Verifier supporta per cifrare la risposta di autorizzazione quando si utilizza la modalità di risposta ``direct_post.jwt``. Vedi `OpenID4VP`_ §5.1 e §8.3.1.
   * - **vp_formats_supported**
@@ -36,6 +38,6 @@ I metadata *openid_credential_verifier* DEVONO contenere il *client_metadata*, c
 
 
 .. note::
-  I parametri ``response_uris`` e ``erasure_endpoint`` sono introdotti in questa specifica.
+  I parametri ``response_uris``, ``redirect_uris`` e ``erasure_endpoint`` sono introdotti in questa specifica.
 
 
