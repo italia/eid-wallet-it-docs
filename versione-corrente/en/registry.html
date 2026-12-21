@@ -911,6 +911,71 @@ Content-Type: application/json
 </div>
 <p>Localization bundles MUST be available at the URI composed by appending the locale code and <code class="docutils literal notranslate"><span class="pre">.json</span></code> to the <code class="docutils literal notranslate"><span class="pre">localization.base_uri</span></code> value (e.g., <code class="docutils literal notranslate"><span class="pre">https://trust-registry.eid-wallet.example.it/.well-known/l10n/claims/it.json</span></code>).</p>
 </section>
+<section id="claim-naming-rules">
+<h3><span class="section-number">7.3.3. </span>Claim naming rules<a class="headerlink" href="#claim-naming-rules" title="Link to this heading">¶</a></h3>
+<p>Before defining a new claim for an Electronic Attestation of Attributes, the Claim Registry MUST be consulted to determine whether a claim representing the same semantic concept already exists. An existing claim MUST be reused whenever it has the required meaning if there are no external standards.</p>
+<p>When a suitable claim is not available in the Claim Registry and there are no specific external standard (e.g IANA registry for SD-JWT VC, ISO 18013-5 for mdoc-cbor), a new claim name MUST comply with the following rules:</p>
+<ol class="arabic">
+<li><p><strong>The claim name MUST use ``snake_case``</strong>: it MUST contain only lowercase words separated by underscores. Camel case and hyphens MUST NOT be used.</p>
+<blockquote>
+<div><p>The following examples illustrate compliant (✓) and non-compliant (✗) claim names:</p>
+<ul class="simple">
+<li><p>✓ degree_level</p></li>
+<li><p>✓ graduation_date</p></li>
+<li><p>✗ DegreeLevel (CamelCase)</p></li>
+<li><p>✗ degree-level (hyphen)</p></li>
+<li><p>✗ DEGREE_LEVEL (uppercase)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>The claim name MUST be in English</strong>. The semantic description and the label displayed in the user interface MUST be provided at least in Italian.</p>
+<blockquote>
+<div><p>The following examples illustrate compliant (✓) and non-compliant (✗) claim names:</p>
+<ul class="simple">
+<li><p>✓ graduation_date → Label UI: 'Data conseguimento'</p></li>
+<li><p>✓ institution_name → Label UI: 'Istituto'</p></li>
+<li><p>✗ data_laurea (Italian name)</p></li>
+<li><p>✗ denominazione_corso (Italian name)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>A claim MUST represent one semantic concept only</strong>. Correlated information MUST be represented by separate claims or by properties of a structured object, as appropriate.</p>
+<blockquote>
+<div><p>The following examples illustrate compliant (✓) and non-compliant (✗) claim names:</p>
+<ul class="simple">
+<li><p>✓ given_name + family_name (separate claims)</p></li>
+<li><p>✓ place_of_birth: { country, region, locality } (structured object)</p></li>
+<li><p>✗ full_name (aggregation of two distinct pieces of information)</p></li>
+<li><p>✗ birth_info: '1990-01-01 Roma' (composite string)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>A domain prefix MUST be added when the claim is specific to a vertical domain. A prefix MUST NOT be added to a generic claim that can be reused across domains</strong>.</p>
+<blockquote>
+<div><p>The following examples illustrate compliant (✓) and non-compliant (✗) claim names:</p>
+<ul class="simple">
+<li><p>✓ edu_degree_level (education domain)</p></li>
+<li><p>✓ badge_type (work/access domain)</p></li>
+<li><p>✓ email_address (generic, no prefix)</p></li>
+<li><p>✓ tax_id_code (universal, no prefix)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Claims MUST always be written in their entirety, except for acronyms and initialisms established by applicable technical standards</strong>.</p>
+<blockquote>
+<div><p>The following examples illustrate compliant (✓) and non-compliant (✗) claim names:</p>
+<ul class="simple">
+<li><p>✓ institution_name</p></li>
+<li><p>✓ graduation_date</p></li>
+<li><p>✓ tax_id_code (standard acronym)</p></li>
+<li><p>✗ inst_name</p></li>
+<li><p>✗ grad_dt</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ol>
+<p>An alias MAY be associated with a claim already present in the Claim Registry. The alias MUST resolve to the registered claim and MUST NOT alter its canonical name or semantic meaning.</p>
+</section>
 </section>
 <section id="authentic-source-registry">
 <h2><span class="section-number">7.4. </span>Authentic Source Registry<a class="headerlink" href="#authentic-source-registry" title="Link to this heading">¶</a></h2>
@@ -2231,7 +2296,7 @@ Additional Domains, Classes, specific Credentials, and verification Purposes <st
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>typ</strong></p></td>
-<td><p>REQUIRED. It MUST be set to <code class="docutils literal notranslate"><span class="pre">JOSE</span></code>.</p></td>
+<td><p>REQUIRED. It MUST be set to <code class="docutils literal notranslate"><span class="pre">it-wallet-credential-catalog+jwt</span></code>.</p></td>
 <td><p>[<span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7515.html"><strong>RFC 7515</strong></a> Section 4.1.9].</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>alg</strong></p></td>
@@ -2245,10 +2310,6 @@ Additional Domains, Classes, specific Credentials, and verification Purposes <st
 <tr class="row-odd"><td><p><strong>x5c</strong></p></td>
 <td><p>OPTIONAL. Contains the X.509 public key Certificate or Certificate chain [<span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5280.html"><strong>RFC 5280</strong></a>] corresponding to the key used to digitally sign the JWS. When the header parameter <cite>kid</cite> value is present, it MUST refer to the same leaf's cryptographic public key used with the X.509 Certificate.</p></td>
 <td><p>[<span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7515.html"><strong>RFC 7515</strong></a> Section 4.1.6.].</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>cty</strong></p></td>
-<td><p>REQUIRED. It MUST be set to <code class="docutils literal notranslate"><span class="pre">application/json</span></code>.</p></td>
-<td><p>[<span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7515.html"><strong>RFC 7515</strong></a> Section 4.1.6.].</p></td>
 </tr>
 </tbody>
 </table>
@@ -2266,7 +2327,7 @@ Additional Domains, Classes, specific Credentials, and verification Purposes <st
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>id</strong></p></td>
-<td><p>REQUIRED. Unique identifier of the Digital Credentials Catalog (e.g., <code class="docutils literal notranslate"><span class="pre">urn:credential-catalog:it-wallet</span></code>).</p></td>
+<td><p>REQUIRED. Unique identifier of the Digital Credentials Catalog (e.g., <code class="docutils literal notranslate"><span class="pre">urn:credential-catalog:it-wallet</span></code>). It is retained for backward compatibility with previous implementations.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>version</strong></p></td>
 <td><p>REQUIRED. Version of the Digital Credential Catalog format.</p></td>
@@ -2418,10 +2479,9 @@ Additional Domains, Classes, specific Credentials, and verification Purposes <st
 </div>
 <p>The corresponding example of Digital Credentials Catalog as decoded in JSON for both header and payload is the following:</p>
 <div class="highlight-JSON notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;typ&quot;</span><span class="p">:</span><span class="s2">&quot;JOSE&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;alg&quot;</span><span class="p">:</span><span class="s2">&quot;ES256&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;kid&quot;</span><span class="p">:</span><span class="s2">&quot;e9bc097a-ce51-4036-9562-d2ade882db0d&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;cty&quot;</span><span class="p">:</span><span class="s2">&quot;application/json&quot;</span>
+<span class="w">    </span><span class="nt">&quot;typ&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;it-wallet-credential-catalog+jwt&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;alg&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ES256&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;kid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;e9bc097a-ce51-4036-9562-d2ade882db0d&quot;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -3601,6 +3661,7 @@ The main Journeys below illustrate the interactions with the Registry Infrastruc
 <li><a class="reference internal" href="#claims-registry">7.3. Claims Registry</a><ul>
 <li><a class="reference internal" href="#claims-registry-usage">7.3.1. Claims Registry Usage</a></li>
 <li><a class="reference internal" href="#claims-registry-structure">7.3.2. Claims Registry Structure</a></li>
+<li><a class="reference internal" href="#claim-naming-rules">7.3.3. Claim naming rules</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#authentic-source-registry">7.4. Authentic Source Registry</a><ul>
@@ -3670,7 +3731,7 @@ The main Journeys below illustrate the interactions with the Registry Infrastruc
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 18/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 21/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

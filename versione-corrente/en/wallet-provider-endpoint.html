@@ -376,7 +376,7 @@ When retrieving all Wallet Instances, the response MUST return an array containi
 <p>To revoke an active Wallet Instance, a revocation request MUST be sent using the HTTP PATCH method with Content-Type set to <code class="docutils literal notranslate"><span class="pre">application/json</span></code>. The request body MUST contain a <code class="docutils literal notranslate"><span class="pre">status</span></code> parameter set to <code class="docutils literal notranslate"><span class="pre">REVOKED</span></code> (<a class="reference internal" href="test-plans-wallet-provider.html#wallet-instance-optional-testcases"><span class="std std-ref">WP_147</span></a>).</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>While PATCH is the recommended method, the revocation request MAY also be sent using the POST method, depending on implementation preferences.</p>
+<p>While PATCH is the recommended method, the revocation request MAY also be sent using the PUT method, depending on implementation preferences.</p>
 </div>
 </section>
 <section id="wallet-instance-revocation-response">
@@ -554,7 +554,7 @@ When retrieving all Wallet Instances, the response MUST return an array containi
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>iss</strong></p></td>
-<td><p>String containing the unique identifier of the Wallet Instance.</p></td>
+<td><p>Opaque string containing the unique identifier of the Wallet Instance.</p></td>
 <td><p>[<span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9126.html"><strong>RFC 9126</strong></a>], [<span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7519.html"><strong>RFC 7519</strong></a>].</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>exp</strong></p></td>
@@ -713,7 +713,7 @@ When retrieving all Wallet Instances, the response MUST return an array containi
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">403</span> <span class="pre">Forbidden</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">invalid_request</span></code></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">iss</span></code> parameter does not match the Wallet Provider's expected URL identifier.</p></td>
+<td><p>The opaque identifier in the <code class="docutils literal notranslate"><span class="pre">iss</span></code> parameter does not identify the Wallet Instance.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">not_found</span></code></p></td>
@@ -920,7 +920,7 @@ When retrieving all Wallet Instances, the response MUST return an array containi
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>iss</strong></p></td>
-<td><p>String containing the unique identifier of the Wallet Instance.</p></td>
+<td><p>Opaque string containing the unique identifier of the Wallet Instance.</p></td>
 <td><p>[<span class="target" id="index-26"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc9126.html"><strong>RFC 9126</strong></a>], [<span class="target" id="index-27"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7519.html"><strong>RFC 7519</strong></a>].</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>exp</strong></p></td>
@@ -1379,7 +1379,7 @@ Calls to the e-Service PDND Wallet Provider Catalogue, including Notify User Dea
     </li>
   </ul>
 </nav><div class="it-docs-footer-meta">
-        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 18/12/2026</span><span class="it-docs-footer-detail">
+        <p class="it-docs-footer-details"><span class="it-docs-footer-detail">Version 1.4.7</span><span class="it-docs-footer-detail">Last updated 21/12/2026</span><span class="it-docs-footer-detail">
             Sphinx 7.4.5
           </span></p>
       </div>

@@ -1,4 +1,4 @@
-/* global i18next, initHeaderLangDropdown, getPreferredLang */
+/* global i18next, initHeaderLangDropdown */
 
 const DEFAULT_WALLET_BRAND = 'IT-Wallet';
 
@@ -32,11 +32,6 @@ function isDebugMode() {
   return new URLSearchParams(window.location.search).get('debug') === 'true';
 }
 
-// ?flow=same-device: same-device cross user-agent, QR replaced by the open-wallet button.
-function isSameDeviceFlow() {
-  return new URLSearchParams(window.location.search).get('flow') === 'same-device';
-}
-
 function escapeHtml(text) {
   return String(text)
     .replace(/&/g, '&amp;')
@@ -50,17 +45,6 @@ function resolveAsset(path) {
   if (!path) return path;
   if (/^(https?:|\/)/.test(path)) return path;
   return new URL(path, window.location.href).href;
-}
-
-function fitHeaderLogoToText() {
-  const svg = document.getElementById('header-logo');
-  const text = document.getElementById('header-logo-text');
-  if (!(svg instanceof SVGSVGElement) || !text || typeof text.getBBox !== 'function') return;
-  const box = text.getBBox();
-  const x = Math.min(0, box.x);
-  const width = Math.max(1, box.x + box.width - x);
-  svg.setAttribute('viewBox', `${x} 0 ${width} 40`);
-  svg.style.width = '';
 }
 
 function getSelectionPageUrl() {
@@ -203,13 +187,6 @@ function walletTranslation(t, key, extra = {}) {
   );
 }
 
-function walletPlainText(t, key) {
-  return t(key, {
-    walletName: getWalletBrandName(),
-    interpolation: { escapeValue: false },
-  });
-}
-
 function adjustQrIconLayout() {
   const qrCode = document.querySelector('qr-code');
   const wrapper = qrCode?.shadowRoot?.querySelector('#icon-wrapper');
@@ -217,11 +194,9 @@ function adjustQrIconLayout() {
 
   wrapper.style.width = '23.1%';
   wrapper.style.aspectRatio = '1';
-  wrapper.style.height = 'auto';
   wrapper.style.display = 'flex';
   wrapper.style.alignItems = 'center';
   wrapper.style.justifyContent = 'center';
-  wrapper.style.overflow = 'visible';
 }
 
 function applyQrCodeLink(payloadUrl) {
@@ -262,49 +237,6 @@ function applyDebugPanel(t) {
   }
 }
 
-function applySameDeviceButton(payloadUrl) {
-  const openBtn = document.getElementById('same-device-open-btn');
-  if (!openBtn) return;
-  if (payloadUrl) {
-    openBtn.href = payloadUrl;
-  } else {
-    openBtn.removeAttribute('href');
-  }
-}
-
-function syncSameDeviceTitleRowHeight() {
-  const row = document.querySelector('.it-wallet-title-row');
-  const heading = document.getElementById('content-title');
-  if (!row || !heading) return;
-
-  if (!isSameDeviceFlow()) {
-    row.style.minHeight = '';
-    return;
-  }
-
-  const headingHeight = Math.ceil(heading.getBoundingClientRect().height);
-  row.style.minHeight = headingHeight > 0 ? `${headingHeight}px` : '';
-}
-
-function applyFlowMode() {
-  const sameDevice = isSameDeviceFlow();
-  const qrBlock = document.getElementById('content-qrcode');
-  const qrInfo = document.getElementById('content-qrcode-info-text');
-  const sameDeviceBlock = document.getElementById('content-same-device');
-  const main = document.getElementById('main-content');
-
-  if (qrBlock) qrBlock.hidden = sameDevice;
-  if (qrInfo) qrInfo.hidden = sameDevice;
-  if (sameDeviceBlock) sameDeviceBlock.hidden = !sameDevice;
-  if (main) main.classList.toggle('is-same-device', sameDevice);
-
-  if (sameDevice) {
-    applySameDeviceButton(currentQrPayloadUrl);
-  }
-
-  syncSameDeviceTitleRowHeight();
-}
-
 function applyQrVisualConfig(config) {
   const root = document.documentElement;
   root.style.setProperty('--qr-size', `${config.qrcode_size}px`);
@@ -335,8 +267,6 @@ function applyQrVisualConfig(config) {
     applyQrCodeLink(payloadUrl);
   }
 
-  applySameDeviceButton(payloadUrl);
-  applyFlowMode();
   applyDebugPanel();
 
   requestAnimationFrame(adjustQrIconLayout);
@@ -408,12 +338,8 @@ function updateShellTexts(t) {
 
   const headerLogoText = document.getElementById('header-logo-text');
   if (headerLogoText) headerLogoText.textContent = logoAlt;
-  fitHeaderLogoToText();
-  if (document.fonts?.ready) {
-    document.fonts.ready.then(() => fitHeaderLogoToText());
-  }
 
-  document.querySelectorAll('.header-title-section .it-wallet-navbar-logo').forEach((img) => {
+  document.querySelectorAll('.qr-header-logo-wallet').forEach((img) => {
     img.setAttribute('alt', getWalletBrandName());
   });
 
@@ -432,11 +358,7 @@ function updateShellTexts(t) {
   if (footerNav) footerNav.setAttribute('aria-label', t('footer.nav_label'));
 
   const noscriptMsg = document.getElementById('noscript-message');
-  if (noscriptMsg) {
-    noscriptMsg.textContent = isSameDeviceFlow()
-      ? walletPlainText(t, 'noscript.sameDeviceMessage')
-      : t('noscript.message');
-  }
+  if (noscriptMsg) noscriptMsg.textContent = t('noscript.message');
 
   const pageTitle = t('page_title');
   const tabTitle = document.getElementById('tab-title');
@@ -444,23 +366,13 @@ function updateShellTexts(t) {
   document.title = pageTitle;
 
   const metaDesc = document.getElementById('meta-description');
-  if (metaDesc) {
-    metaDesc.setAttribute(
-      'content',
-      walletTranslation(t, isSameDeviceFlow() ? 'meta.descriptionSameDevice' : 'meta.description'),
-    );
-  }
+  if (metaDesc) metaDesc.setAttribute('content', walletTranslation(t, 'meta.description'));
 
   const reloadLabel = document.getElementById('qr-reload-label');
   if (reloadLabel) reloadLabel.textContent = t('qrCodeReloadLabel');
 
   const cancelLink = document.getElementById('qr-cancel-link');
   if (cancelLink) cancelLink.textContent = t('cancelLabel');
-
-  const openBtn = document.getElementById('same-device-open-btn');
-  if (openBtn) {
-    openBtn.textContent = walletPlainText(t, 'openWalletLabel');
-  }
 
   applyDebugPanel(t);
 
@@ -469,31 +381,19 @@ function updateShellTexts(t) {
 
 function updateTexts(t) {
   updateShellTexts(t);
-  applyFlowMode();
 
   const title = document.getElementById('content-title');
-  const support = document.getElementById('content-text');
-
-  if (isSameDeviceFlow()) {
-    if (title) title.textContent = walletPlainText(t, 'appTitle');
-    if (support) support.textContent = walletPlainText(t, 'appText');
-    syncSameDeviceTitleRowHeight();
-    return;
-  }
-
   if (title) title.textContent = t('contentTitle');
 
   const info = document.getElementById('content-qrcode-info-text');
-  const expired = document.getElementById('content-qrcode-payload')?.classList.contains('is-expired');
   if (info) {
-    info.innerHTML = expired
-      ? renderExpiredInfo(t)
-      : t('qrCodeValidInfo', {
-        seconds: String(Math.max(expirationTime, 0)),
-        interpolation: { escapeValue: true },
-      });
+    info.innerHTML = t('qrCodeValidInfo', {
+      seconds: String(Math.max(expirationTime, 0)),
+      interpolation: { escapeValue: true },
+    });
   }
 
+  const support = document.getElementById('content-text');
   if (support) support.innerHTML = walletTranslation(t, 'supportText');
 }
 
@@ -504,15 +404,15 @@ function stopCountdown() {
   }
 }
 
-function startCountdown() {
+function startCountdown(t) {
   if (countdownStarted) return;
   countdownStarted = true;
   countdown = setInterval(() => {
     expirationTime -= 1;
     updateTimerDisplay();
-    if (expirationTime <= 0) {
+    if (expirationTime < 0) {
       stopCountdown();
-      showExpiredState(i18next.t.bind(i18next));
+      showExpiredState(t);
     }
   }, 1000);
 }
@@ -530,15 +430,8 @@ function renderExpiredInfo(t) {
 }
 
 function showExpiredState(t) {
-  const wrap = document.getElementById('content-qrcode-payload');
-  if (wrap) wrap.classList.add('is-expired');
-
   const qrLink = document.getElementById('qr-code-link');
-  if (qrLink) {
-    qrLink.classList.remove('qr-faded');
-    qrLink.setAttribute('aria-hidden', 'true');
-    qrLink.setAttribute('tabindex', '-1');
-  }
+  if (qrLink) qrLink.classList.add('qr-faded');
 
   const info = document.getElementById('content-qrcode-info-text');
   if (info) info.innerHTML = renderExpiredInfo(t);
@@ -557,7 +450,7 @@ function showExpiredState(t) {
 
 async function fetchDemoConfig() {
   try {
-    const response = await fetch(`${getBasePath()}data/qr-demo-config.json?v=wallet-ui-qr-20261117c`);
+    const response = await fetch(`${getBasePath()}data/qr-demo-config.json`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     demoConfig = { ...QR_CONFIG_FALLBACK, ...data };
@@ -578,8 +471,7 @@ function applyDemoConfig() {
 }
 
 function initI18n() {
-  const initialLang =
-    typeof getPreferredLang === 'function' ? getPreferredLang() : (localStorage.getItem('lang') || 'it');
+  const initialLang = localStorage.getItem('lang') || 'it';
 
   i18next
     .use(i18nextHttpBackend)
@@ -587,20 +479,21 @@ function initI18n() {
       lng: initialLang,
       fallbackLng: 'it',
       backend: {
-        loadPath: `${getBasePath()}locales/qr-{{lng}}.json?v=wallet-ui-qr-20261218b`,
+        loadPath: `${getBasePath()}locales/qr-{{lng}}.json?v=wallet-ui-qr-20260625`,
       },
     })
     .then((t) => {
       if (typeof initHeaderLangDropdown === 'function') {
         initHeaderLangDropdown(i18next, {
-          afterLanguageChange() {
-            // Language is persisted by header-lang-dropdown.js
+          afterLanguageChange(lng) {
+            const code = (lng || 'it').split('-')[0];
+            localStorage.setItem('lang', code === 'en' ? 'en' : 'it');
             updateTexts(i18next.t);
           },
         });
       }
       updateTexts(t);
-      if (!isSameDeviceFlow()) startCountdown();
+      startCountdown(t);
     })
     .catch((err) => {
       console.error('qr-code-page: i18next init failed', err);
@@ -612,10 +505,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadTrustedWallets();
   resolveSelectedWalletFromUrl();
   applyDemoConfig();
-  applyFlowMode();
   setupBackLink();
   setupCancelLink();
   document.querySelector('qr-code')?.addEventListener('codeRendered', adjustQrIconLayout);
-  window.addEventListener('resize', syncSameDeviceTitleRowHeight);
   initI18n();
 });

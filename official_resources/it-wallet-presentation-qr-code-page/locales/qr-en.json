@@ -1,18 +1,16 @@
 {
   "header": {
-    "region_name": "Owning entity",
+    "region_name": "Organization Name",
     "logo_alt": "Your logo",
     "wallet_brand_alt": "IT-Wallet",
     "lang_active_hint": "active language:",
     "lang_trigger": "Language selection, {{name}} selected"
   },
   "meta": {
-    "description": "Sign in with {{walletName}} using a QR code.",
-    "descriptionSameDevice": "Sign in with {{walletName}} on the same device."
+    "description": "Sign in with {{walletName}} using a QR code."
   },
   "noscript": {
-    "message": "JavaScript must be enabled to use the QR code page.",
-    "sameDeviceMessage": "JavaScript must be enabled to open the {{walletName}} app."
+    "message": "JavaScript must be enabled to use the QR code page."
   },
   "skip_links": {
     "nav_label": "Skip links",
@@ -23,7 +21,7 @@
   "login_logo": "Log in with your digital wallet",
   "contentTitle": "Scan the QR code",
   "qrCodeValidInfo": "The QR code is valid for <b id=\"timer\">{{seconds}}</b> seconds",
-  "supportText": "Use the <b>{{walletName}}</b> feature<br>or your smartphone <b>camera</b>",
+  "supportText": "Use <b>{{walletName}}</b> or your smartphone <b>camera</b>",
   "qrCodeLinkAriaLabel": "QR code for signing in with {{walletName}}",
   "backLabel": "Go back",
   "cancelLabel": "Cancel",
@@ -31,9 +29,8 @@
   "qrCodeReloadLabel": "Generate a new code",
   "appTitle": "Continue on the {{walletName}} app",
   "appText": "To continue, follow the instructions on the app and authorize access",
-  "openWalletLabel": "Continue on the {{walletName}} app",
   "connectedTitle": "Authentication completed!",
-  "connectedText": "Continue on the {{siteName}} site",
+  "connectedText": "Continue on the website",
   "clickAccessLabel": "Continue",
   "failureTitle": "We were unable to retrieve your data",
   "failureText": "Remember that to log in with {{walletName}}, you must consent to the reading of your information. If the problem persist, please contact the support service.",
@@ -44,7 +41,7 @@
     "nav_label": "Legal links",
     "legal_notice": "Legal notes",
     "legal_url": "#",
-    "privacy_policy": "Privacy policy",
+    "privacy_policy": "Privacy Policy",
     "privacy_url": "#",
     "accessibility_statement": "Accessibility statement",
     "accessibility_url": "#",
