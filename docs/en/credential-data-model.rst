@@ -275,12 +275,8 @@ Below a non-normative example is given.
     HTTP/1.1 200 OK
     Content-Type: application/json
 
-    {
-      "vct": "urn:eudi:pid:it:1",
-      "name": "Person Identification Data",
-      "description": "Digital version of Person Identification Data",
-      ...
-    }
+.. literalinclude:: ../../examples/pid-type-metadata.json
+   :language: JSON
 
 mdoc-CBOR Credential Format
 ---------------------------

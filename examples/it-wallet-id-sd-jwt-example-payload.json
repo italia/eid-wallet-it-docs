@@ -1,0 +1,39 @@
+{
+  "_sd": [
+    "Jkbj8aLr-z2_c-HVxCbiw6YXFNHiyLSv1xGjN8lRogI",
+    "MWJufQz_DFWc9cR4yxq8XqmTZfglkg2D2Sxa3UFN4Qk",
+    "uIapUlDTKsB5wN7BF6xuBNTtl74gl5iCu_aQ5nj3YL8",
+    "_C7hoKFt0kV190v2GXIwLUIiDbc_7LcyofQmgDfute8",
+    "tI5s2A_Ez6oZv6plZzUPjYAL-SJGiAUFyRbhzLsluGU",
+    "GHYjuGUthjtB4q4Oz_ZSGPmCokLOpv2kpFNzz1LfFUY"
+  ],
+  "exp": 1883000000,
+  "iss": "https://eidprovider.example.org",
+  "sub": "NzbLsXh8uDCcd7noWXFZAfHkxZsRGC9Xs",
+  "iat": 1683000000,
+  "nbf": 1683000000,
+  "issuing_authority": "IT-Wallet ID Provider Organization",
+  "issuing_country": "IT",
+  "date_of_expiry": "2033-03-19",
+  "status": {
+    "status_list": {
+      "idx": 1234,
+      "uri": "https://eidprovider.example.org/status"
+    }
+  },
+  "vct": "urn:it-wallet:eid:1",
+  "vct#integrity": "sha256-Hj3Mtn7i1bt/wYF//uNHWpXXvkSyzM7PlksalxkJXok=",
+  "verification": {
+    "trust_framework": "it_cie",
+    "assurance_level": "https://trust-anchor.example.it/loa/high"
+  },
+  "_sd_alg": "sha-256",
+  "cnf": {
+    "jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "TCAER19Zvu3OHF4j4W4vfSVoHIP1ILilDls7vCeGemc",
+      "y": "ZxjiWWbZMQGHVWKVQ4hbSIirsVfuecCE6t4jT9F2HZQ"
+    }
+  }
+}

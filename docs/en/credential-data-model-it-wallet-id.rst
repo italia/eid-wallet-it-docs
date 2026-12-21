@@ -90,15 +90,15 @@ SD-JWT-VC IT-Wallet ID Non-Normative Example
 
 In the following, the non-normative example of the payload of a IT-Wallet ID represented in JSON format.
 
-.. literalinclude:: ../../examples/pid-json-example-payload.json
+.. literalinclude:: ../../examples/it-wallet-id-json-example-payload.json
    :language: JSON
 
 The corresponding SD-JWT version for IT-Wallet ID is given by
 
-.. literalinclude:: ../../examples/pid-sd-jwt-example-header.json
+.. literalinclude:: ../../examples/it-wallet-id-sd-jwt-example-header.json
    :language: JSON
 
-.. literalinclude:: ../../examples/pid-sd-jwt-example-payload.json
+.. literalinclude:: ../../examples/it-wallet-id-sd-jwt-example-payload.json
    :language: JSON
 
 The disclosure list is presented below.
@@ -166,7 +166,7 @@ The disclosure list is presented below.
 
 The combined format for the IT-Wallet ID issuance is given by:
 
-.. literalinclude:: ../../examples/pid-sd-jwt-example-combined.txt
+.. literalinclude:: ../../examples/it-wallet-id-sd-jwt-example-combined.txt
    :language: text
 
 
