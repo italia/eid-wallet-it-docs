@@ -180,7 +180,7 @@ Questa sezione fornisce l'insieme dei test progettati per implementatori tecnici
   * - CI_032
     - Emissione, Sicurezza
     - Controllo della scadenza della Wallet Instance Attestation (WIA)
-    - Il Credential Issuer verifica che la Wallet Instance Attestation (WIA) non sia scaduta al momento della verifica confrontando i timestamp dichiarati con l’orario corrente.
+    - Il Credential Issuer verifica che la Wallet Instance Attestation (WIA) non sia scaduta al momento della verifica confrontando ``exp`` con l'orario corrente. Se ``nbf`` è presente, il Credential Issuer verifica anche che ``nbf`` non sia successivo all'orario corrente.
   * - CI_033
     - Emissione, Sicurezza
     - Accettazione delle chiavi crittografiche attestate nella Wallet Instance Attestation (WIA)

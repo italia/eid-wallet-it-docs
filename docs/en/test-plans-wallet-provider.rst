@@ -266,7 +266,7 @@ This section lists the test cases from Sections:
    * - WP_028
      - Wallet Instance Attestation (WIA) Issuance, Lifecycle, Security
      - Time-limited Wallet Instance Attestation (WIA)
-     - The issued WIA meets :ref:`the Wallet Instance Attestation lifetime <wia-time-to-live>`. A formulation limited to «short-lived» is not sufficient.
+     - The Wallet Provider issues a Wallet Instance Attestation whose ``exp`` is less than 24 hours after the Wallet Provider verified the integrity of the Wallet Instance, as specified in :ref:`the Wallet Instance Attestation lifetime <wia-time-to-live>`. A formulation limited to «short-lived» is not sufficient.
    * - WP_029
      - Wallet Instance Attestation (WIA) Issuance, Data Model and Lifecycle, Interoperability
      - HTTP 200 / JSON response envelope
@@ -1287,7 +1287,7 @@ These test cases are optional and have been designed for the IT Wallet implement
    * - WP_144
      - Wallet Instance Attestation (WIA) Issuance, Lifecycle, Security
      - Attestation Issuance
-     - After successful validation of the Wallet Instance Attestation (WIA) Request, the Wallet Provider issues a Wallet Instance Attestation (WIA) that meets :ref:`the Wallet Instance Attestation lifetime <wia-time-to-live>`.
+     - After successful validation of the Wallet Instance Attestation (WIA) Request, the Wallet Provider issues a Wallet Instance Attestation (WIA) whose ``exp`` is less than 24 hours after the Wallet Provider verified the integrity of the Wallet Instance, as specified in :ref:`the Wallet Instance Attestation lifetime <wia-time-to-live>`.
    * - WP_145
      - Wallet Revocation, Lifecycle, Interoperability
      - Wallet Instance status retrieval
