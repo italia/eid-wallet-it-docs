@@ -542,4 +542,14 @@ Questa sezione fornisce l’insieme dei casi di test progettati per implementato
     - Test di ``verifier_info`` quando ``client_id`` utilizza il prefisso ``x509_hash``.
     - ``verifier_info`` contiene ``registrar_dataset`` e ``registration_cert`` (il WRPRC). Questi oggetti non sono richiesti per ``openid_federation``.
 
+  * - RPR-121
+    - Binding dei Transaction Data
+    - Test del Key Binding JWT di una presentazione ``dc+sd-jwt`` quando la richiesta include ``transaction_data``.
+    - La Relying Party accetta la presentazione solo se ``transaction_data_hashes`` è presente e ogni hash corrisponde alla stringa esatta del relativo elemento di ``transaction_data``. Un hash mancante o diverso rifiuta la presentazione.
+
+  * - RPR-122
+    - Errore dei Transaction Data
+    - Test della gestione di una Authorization Error Response con ``invalid_transaction_data``.
+    - La Relying Party considera la transazione non autorizzata e termina la richiesta.
+
 

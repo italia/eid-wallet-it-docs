@@ -714,10 +714,26 @@ coprendo sia le fasi di presentazione **Flusso Remoto** che **Flusso di Prossimi
      - Flusso-remoto, Presentazione, Sicurezza
      - Controllare idoneità Relying Party
      - Nel percorso nazionale, l'Istanza del Wallet controlla l'ambito del Trust Mark di registrazione. Nel percorso EUDIW, controlla l'entitlement di service provider e l'ambito DCQL esatto. Una valutazione fallita non viene ripetuta nell'altro Trust Framework.
+   * - WP_087a
+     - Flusso-remoto, Presentazione, Sicurezza
+     - Rifiutare ``transaction_data`` non supportato
+     - Un'Istanza del Wallet che non supporta il parametro ``transaction_data`` rifiuta una richiesta che lo contiene. Il consenso dell'Utente non viene richiesto.
+   * - WP_087b
+     - Flusso-remoto, Presentazione, Sicurezza
+     - Rifiutare un tipo di transaction data sconosciuto
+     - Una richiesta con un elemento di ``transaction_data`` il cui ``type`` non è riconosciuto o supportato dall'Istanza del Wallet viene rifiutata con ``invalid_transaction_data``. Il consenso dell'Utente non viene richiesto.
+   * - WP_087c
+     - Flusso-remoto, Presentazione, Sicurezza
+     - Rifiutare un elemento di transaction data non conforme
+     - Una richiesta con un elemento di ``transaction_data`` non conforme alla definizione del suo ``type`` viene rifiutata con ``invalid_transaction_data``. Il consenso dell'Utente non viene richiesto.
    * - WP_088
      - Flusso-remoto, Presentazione, Privacy
      - Consenso utente per divulgazione
      - Istanza del Wallet richiede il consenso dell'Utente presentando una schermata UI che mostra chiaramente l'identità verificata della Relying Party e un elenco di tutti gli Attributi richiesti.
+   * - WP_088a
+     - Flusso-remoto, Presentazione, Privacy
+     - Mostrare i transaction data al consenso
+     - Quando la richiesta include ``transaction_data``, la schermata di consenso mostra ogni elemento di ``transaction_data`` decodificato prima del consenso dell'Utente.
    * - WP_089
      - Flusso-remoto, Presentazione, UX
      - Gestire errori endpoint ``request_uri``

@@ -212,7 +212,7 @@ L'Istanza del Wallet NON DEVE ripetere la verifica con evidenze dell'altro perco
 
 Una valutazione fallita termina l'elaborazione. L'Istanza del Wallet NON DEVE innescare un nuovo tentativo nell'ambito dell'altro framework (:ref:`WP_087 <wallet-credential-presentation-testcases>`).
 
-**Passaggi 16-17 (Consenso dell'Utente)**: Prima della divulgazione, l'Istanza del Wallet DEVE mostrare la Relying Party verificata. L'Istanza del Wallet DEVE mostrare il Service verificato. L'Istanza del Wallet DEVE mostrare l'uso previsto o lo scopo. L'Istanza del Wallet DEVE mostrare le Credenziali richieste tratte dall'artifact di autorizzazione autorevole. L'Istanza del Wallet DEVE mostrare gli attributi richiesti tratti dall'artifact di autorizzazione autorevole. Nel percorso nazionale, l'Istanza del Wallet DEVE mostrare anche il Federation Intermediate, ove applicabile. In un flusso EUDIW intermediato, l'Istanza del Wallet DEVE mostrare la Relying Party intermediata. L'Istanza del Wallet NON DEVE mostrare le denominazioni commerciali dell'Intermediario. L'Utente autorizza e acconsente alla presentazione selezionando i dati da rilasciare (:ref:`WP_088 <wallet-credential-presentation-testcases>`).
+**Passaggi 16-17 (Consenso dell'Utente)**: Prima della divulgazione, l'Istanza del Wallet DEVE mostrare la Relying Party verificata. L'Istanza del Wallet DEVE mostrare il Service verificato. L'Istanza del Wallet DEVE mostrare l'uso previsto o lo scopo. L'Istanza del Wallet DEVE mostrare le Credenziali richieste tratte dall'artifact di autorizzazione autorevole. L'Istanza del Wallet DEVE mostrare gli attributi richiesti tratti dall'artifact di autorizzazione autorevole. Nel percorso nazionale, l'Istanza del Wallet DEVE mostrare anche il Federation Intermediate, ove applicabile. In un flusso EUDIW intermediato, l'Istanza del Wallet DEVE mostrare la Relying Party intermediata. L'Istanza del Wallet NON DEVE mostrare le denominazioni commerciali dell'Intermediario. Quando la richiesta include ``transaction_data``, l'Istanza del Wallet DEVE mostrare ogni elemento di ``transaction_data`` decodificato prima del consenso dell'Utente (:ref:`WP_088a <wallet-credential-presentation-testcases>`). L'Utente autorizza e acconsente alla presentazione selezionando i dati da rilasciare (:ref:`WP_088 <wallet-credential-presentation-testcases>`).
 
 **Passaggio 18 (Authorization Response)**: L'Istanza del Wallet fornisce la Authorization Response alla Relying Party utilizzando una richiesta HTTP con il metodo POST utilizzando modalità di risposta ``direct_post.jwt``.
 
@@ -511,6 +511,12 @@ I parametri del payload JWT sono descritti qui:
   - **dc+sd-jwt**: l'Istanza del Wallet DEVE restituire ``transaction_data_hashes`` e, quando applicabile, ``transaction_data_hashes_alg`` all'interno del Key Binding JWT (KB-JWT). Vedere `OpenID4VP`_ Appendice B.3.3.
   - **mso_mdoc**: l'Istanza del Wallet DEVE vincolare i dati tramite l'autenticazione del dispositivo mdoc, come definito in `OpenID4VP`_ Appendice B.2.1. Se il ``type`` non è supportato dal tipo di documento o non è autorizzato dall'emittente (KeyAuthorizations), l'Istanza del Wallet DEVE rifiutare la richiesta.
 
+  Qualunque sia il formato della Credenziale, l'Istanza del Wallet elabora ``transaction_data`` come definito nella Sezione 5.1 di `OpenID4VP`_.
+
+  - Se l'Istanza del Wallet non supporta il parametro ``transaction_data``, DEVE rifiutare una richiesta che lo contiene (:ref:`WP_087a <wallet-credential-presentation-testcases>`).
+  - Se il ``type`` di un elemento di ``transaction_data`` non è riconosciuto o non è supportato dall'Istanza del Wallet, l'Istanza del Wallet DEVE rifiutare la richiesta con l'errore ``invalid_transaction_data`` (:ref:`WP_087b <wallet-credential-presentation-testcases>`).
+  - Se un elemento di ``transaction_data`` non è conforme alla definizione del suo ``type``, l'Istanza del Wallet DEVE rifiutare la richiesta con l'errore ``invalid_transaction_data`` (:ref:`WP_087c <wallet-credential-presentation-testcases>`).
+
 .. note::
   Il parametro ``state`` lega la Authorization Request alla risposta e consente alla Relying Party di riconoscere la sessione. Serve a prevenire attacchi Cross-Site Request Forgery (CSRF) includendo un valore unico e imprevedibile.
 
@@ -601,7 +607,7 @@ Quando viene presentato un SD-JWT, la firma KB-JWT DEVE essere verificata dalla 
   * - **sd_hash**
     - OBBLIGATORIO. Il digest codificato in base64url del JWT firmato dal Fornitore di Attestati Elettronici (SD-JWT) e le *selective disclosures* selezionate dall'Utente.
   * - **transaction_data_hashes**  
-    - OBBLIGATORIO quando la richiesta include ``transaction_data``. Array non vuoto di hash codificati in base64url. Ogni hash è calcolato sul valore esatto della stringa corrispondente all’elemento ``transaction_data``.
+    - OBBLIGATORIO quando la richiesta include ``transaction_data``. Array non vuoto di hash codificati in base64url. Ogni hash è calcolato sul valore esatto della stringa corrispondente all’elemento ``transaction_data`` (:ref:`RPR-121 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
   * - **transaction_data_hashes_alg**
     - OBBLIGATORIO solo quando l’oggetto ``transaction_data`` corrispondente include ``transaction_data_hashes_alg``. Stringa che indica l’algoritmo di hash effettivamente utilizzato per calcolare ``transaction_data_hashes``. Se tale parametro non è stato fornito, la funzione di hash DEVE essere ``sha-256``.
 
@@ -649,7 +655,7 @@ Nella seguente tabella sono elencati gli *Error codes* e le descrizioni che sono
    * - ``invalid_client``
      - - I metadata della Relying Party sono stati risolti basandosi sull'Identificatore del Client (utilizzando il prefisso ``openid_federation`` o ``x509_hash``), ma la Relying Party non può essere autorizzata a causa di errori nella verifica della trust oppure dal fatto che non è stata riconosciuta come entità valida della federazione. `OID-FED`_ e `OpenID4VP`_
    * - ``invalid_transaction_data``  
-     - Uno o più oggetti nella struttura ``transaction_data`` non sono validi. Ad esempio, tali oggetti contengono tipi sconosciuti o non supportati, campi malformati (ad esempio è un oggetto di tipo noto ma contiene campi sconosciuti o campi di tipo errato per il tipo di transaction data) o mancanti, valori non validi (ad esempio il campo ``credential_ids`` non corrisponde) oppure riferimenti a Credenziali non disponibili. `OpenID4VP`_
+     - Uno o più oggetti nella struttura ``transaction_data`` non sono validi. Ad esempio, tali oggetti contengono tipi sconosciuti o non supportati, campi malformati (ad esempio è un oggetto di tipo noto ma contiene campi sconosciuti o campi di tipo errato per il tipo di transaction data) o mancanti, valori non validi (ad esempio il campo ``credential_ids`` non corrisponde) oppure riferimenti a Credenziali non disponibili. `OpenID4VP`_ (:ref:`RPR-122 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`)
 
 Risposta della Relying Party
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
