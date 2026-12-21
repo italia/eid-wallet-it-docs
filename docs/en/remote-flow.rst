@@ -119,7 +119,7 @@ The details of each step shown in the previous picture are described below.
 
   .. code-block:: text
 
-    https://wallet-solution.example.org/authorization?client_id=openid_federation%3Ahttps%3A%2F%2Frelying-party.example.org&request_uri=https%3A%2F%2Frelying-party.example.org&request_uri_method=post
+    https://wallet-solution.example.org/authorization?client_id=openid_federation%3Ahttps%3A%2F%2Frelying-party.example.org&request_uri=https%3A%2F%2Frelying-party.example.org%2Frequest_uri%3Frequest_uri_id%3D3f2a9c1b8e7d4a60b1c2d3e4f5061728&request_uri_method=post
 
   An official, self-contained HTML template for this **Cross Device** QR code page—including header, footer, accessibility, multilingual copy, and a configurable demonstrative payload—is provided in the :ref:`official-resources:HTML Components` section (**IT-Wallet Presentation QR Code Page**). It is linked from the wallet cards on the **IT-Wallet Selection Page** in the same section.
 
@@ -129,7 +129,7 @@ The details of each step shown in the previous picture are described below.
   .. code-block:: http
 
     HTTP/1.1 302 Found
-    Location: https://wallet-solution.digital-strategy.europa.eu?client_id=openid_federation%3Ahttps%3A%2F%2Frelying-party.example.org%2Fcb&request_uri=https%3A%2F%2Frelying-party.example.org%2Frequest_uri&request_uri_method=post
+    Location: https://wallet-solution.digital-strategy.europa.eu?client_id=openid_federation%3Ahttps%3A%2F%2Frelying-party.example.org%2Fcb&request_uri=https%3A%2F%2Frelying-party.example.org%2Frequest_uri%3Frequest_uri_id%3D3f2a9c1b8e7d4a60b1c2d3e4f5061728&request_uri_method=post
 
 
 **Step 8**: The Wallet Instance evaluates the trust with the Relying Party (:ref:`WP_078–080 <wallet-credential-presentation-testcases>`).
@@ -176,7 +176,7 @@ The details of each step shown in the previous picture are described below.
 
   - When the Wallet Instance capabilities discovery is not supported by Relying Party, the Wallet Instance requests the signed Request Object using the HTTP method GET (:ref:`WP_082 <wallet-credential-presentation-testcases>`).
 
-  Below is a non-normative example of an HTTP GET to the attested ``request_uri`` endpoint. The ``state`` value binds the retrieval to the transaction created in Step 3.
+  Below is a non-normative example of an HTTP GET to the ``request_uri``. The one-time query binds the retrieval to the transaction.
 
   .. literalinclude:: ../../examples/shared/remote-flow-request-uri-get.http
      :language: http
@@ -386,7 +386,7 @@ The URL parameters contained in the Relying Party Authorization Request are desc
   * - **request**
     - CONDITIONAL. REQUIRED unless ``request_uri`` is specified. It contains the base64url-encoded and signed Request Object. For the content of the Request Object see Section :ref:`remote-flow:Request Object`.
   * - **request_uri**
-    - CONDITIONAL. REQUIRED unless ``request`` is specified. The HTTP URL where the Relying Party provides the signed Request Object to the Wallet Instance.
+    - CONDITIONAL. REQUIRED unless ``request`` is specified. The HTTP URL where the Relying Party provides the signed Request Object to the Wallet Instance. When ``request_uri`` is present, the value MUST be the attested endpoint URL with a one-time query that identifies the transaction.
   * - **request_uri_method**
     - OPTIONAL only if ``request_uri`` is specified, otherwise MUST NOT be present. The HTTP method MUST be set with ``get`` or ``post`` (:ref:`RPR-07 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`, :ref:`RPR-08 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`, :ref:`RPR-09 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`). The Wallet Instance should use this method to obtain the signed Request Object from the ``request_uri``. If not provided or equal to ``get``, the Wallet Instance SHOULD use the HTTP method ``get``. Otherwise, the Wallet Instance SHOULD provide its metadata within the HTTP POST body encoded in ``application/x-www-form-urlencoded``.
 
@@ -394,10 +394,10 @@ The URL parameters contained in the Relying Party Authorization Request are desc
   IT Wallet specification recommends the use of ``request_uri``, i.e. Request Object by reference.
 
 .. note::
-  Under this profile the ``request_uri`` parameter in the Authorization Request is the attested endpoint URL.
-  The Relying Party does not encode a per-request random path in that parameter.
-  The Relying Party binds the Request Object retrieval to the transaction with the ``state`` value created in Step 3, or with the user-agent session.
+  Under this profile the ``request_uri`` parameter in the Authorization Request is the attested endpoint URL with a one-time query.
+  The Relying Party binds the Request Object retrieval to the transaction with that one-time query.
   That handle provides the unguessable retrieval that :rfc:`9101#section-5.2.1` addresses.
+  The Wallet Instance obtains ``state`` from the Request Object.
 
 .. _endpoint-mix-up-protection:
 
@@ -408,7 +408,7 @@ Endpoint Mix-Up Protection
 
   For security reasons and to prevent endpoint mix-up attacks, the value contained in the ``request_uri`` parameter MUST be attested by a trusted third party.
   The Wallet Instance MUST obtain the ``openid_credential_verifier`` metadata from the Trust Chain about the Relying Party.
-  The Wallet Instance MUST require that ``request_uri`` exactly equal one value of the ``request_uris`` parameter in that metadata (:ref:`WP_081 <wallet-credential-presentation-testcases>` and :ref:`RPR-85 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`).
+  The Wallet Instance MUST require that ``request_uri`` with the one-time query removed exactly equal one value of the ``request_uris`` parameter in that metadata (:ref:`WP_081 <wallet-credential-presentation-testcases>` and :ref:`RPR-85 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`).
 
 
 Request URI Request

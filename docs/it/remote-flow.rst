@@ -119,7 +119,7 @@ I dettagli di ogni passaggio mostrato nell'immagine precedente sono descritti di
 
   .. code-block:: text
 
-    https://wallet-solution.example.org/authorization?client_id=openid_federation%3A%2F%2Frelying-party.example.org&request_uri=https%3A%2F%2Frelying-party.example.org&request_uri_method=post
+    https://wallet-solution.example.org/authorization?client_id=openid_federation%3A%2F%2Frelying-party.example.org&request_uri=https%3A%2F%2Frelying-party.example.org%2Frequest_uri%3Frequest_uri_id%3D3f2a9c1b8e7d4a60b1c2d3e4f5061728&request_uri_method=post
 
   Un template HTML ufficiale e autoconsistente per questa pagina QR **Cross Device**—con header, footer, accessibilità, testi multilingua e payload dimostrativo configurabile—è disponibile nella sezione :ref:`official-resources:Componenti HTML` (**IT-Wallet Presentation QR Code Page**). È raggiungibile dalle card della **IT-Wallet Selection Page** nella stessa sezione.
 
@@ -129,7 +129,7 @@ I dettagli di ogni passaggio mostrato nell'immagine precedente sono descritti di
   .. code-block:: http
 
     HTTP/1.1 302 Found
-    Location: https://wallet-solution.digital-strategy.europa.eu?client_id=openid_federation%3A%2F%2Frelying-party.example.org%2Fcb&request_uri=https%3A%2F%2Frelying-party.example.org%2Frequest_uri&request_uri_method=post
+    Location: https://wallet-solution.digital-strategy.europa.eu?client_id=openid_federation%3A%2F%2Frelying-party.example.org%2Fcb&request_uri=https%3A%2F%2Frelying-party.example.org%2Frequest_uri%3Frequest_uri_id%3D3f2a9c1b8e7d4a60b1c2d3e4f5061728&request_uri_method=post
 
 
 **Passaggio 8**: L'Istanza del Wallet valuta la trust con la Relying Party (:ref:`WP_078–080 <wallet-credential-presentation-testcases>`).
@@ -176,7 +176,7 @@ I dettagli di ogni passaggio mostrato nell'immagine precedente sono descritti di
 
   - Quando la Relying Party non supporta ``request_uri_method`` con valore ``post``, l'Istanza del Wallet richiede il Request Object firmato utilizzando il metodo HTTP GET (:ref:`WP_082 <wallet-credential-presentation-testcases>`).
 
-  Di seguito è riportato un esempio non normativo di HTTP GET verso l'endpoint ``request_uri`` attestato. Il valore ``state`` associa il recupero alla transazione creata nel Passaggio 3.
+  Di seguito è riportato un esempio non normativo di HTTP GET verso il ``request_uri``. La query monouso associa il recupero alla transazione.
 
   .. literalinclude:: ../../examples/shared/remote-flow-request-uri-get.http
      :language: http
@@ -386,7 +386,7 @@ I parametri URL contenuti nella Authorization Request della Relying Party sono d
   * - **request**
     - CONDIZIONALE. OBBLIGATORIO a meno che ``request_uri`` non sia presente. Contiene il Request Object firmato e codificato in base64url. Per il contenuto dell'oggetto Request, vedere la Sezione :ref:`remote-flow:Request Object`.
   * - **request_uri**
-    - CONDIZIONALE. OBBLIGATORIO a meno che ``request`` non sia presente. L'URL HTTP dove la Relying Party fornisce il Request Object firmato all'Istanza del Wallet.
+    - CONDIZIONALE. OBBLIGATORIO a meno che ``request`` non sia presente. L'URL HTTP dove la Relying Party fornisce il Request Object firmato all'Istanza del Wallet. Quando ``request_uri`` è presente, il valore DEVE essere l'URL dell'endpoint attestato con una query monouso che identifica la transazione.
   * - **request_uri_method**
     - OPZIONALE solo se ``request_uri`` è presente, altrimenti NON DEVE essere presente. Il metodo HTTP DEVE essere impostato con ``get`` o ``post`` (:ref:`RPR-07 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`, :ref:`RPR-08 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`, :ref:`RPR-09 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`). L'Istanza del Wallet dovrebbe utilizzare questo metodo per ottenere il Request Object firmato all'indirizzo fornito dal ``request_uri``. Se non fornito o uguale a ``get``, l'Istanza del Wallet DEVE utilizzare il metodo HTTP ``get``. Altrimenti, l'Istanza del Wallet DOVREBBE fornire i suoi metadata all'interno del body della richiesta HTTP POST codificati in ``application/x-www-form-urlencoded``.
 
@@ -394,10 +394,10 @@ I parametri URL contenuti nella Authorization Request della Relying Party sono d
   Le specifiche IT Wallet raccomandano l'uso di ``request_uri``, ovvero Request Object by reference.
 
 .. note::
-  In questo profilo il parametro ``request_uri`` nell'Authorization Request è l'URL dell'endpoint attestato.
-  La Relying Party non codifica in quel parametro un percorso casuale per richiesta.
-  La Relying Party associa il recupero del Request Object alla transazione con il valore ``state`` creato nel Passaggio 3, oppure con la sessione dello user-agent.
+  In questo profilo il parametro ``request_uri`` nell'Authorization Request è l'URL dell'endpoint attestato con una query monouso.
+  La Relying Party associa il recupero del Request Object alla transazione con quella query monouso.
   Quel riferimento fornisce il recupero non indovinabile di cui tratta :rfc:`9101#section-5.2.1`.
+  L'Istanza del Wallet ottiene ``state`` dal Request Object.
 
 .. _endpoint-mix-up-protection:
 
@@ -408,7 +408,7 @@ Protezione da Endpoint Mix-Up
 
   Per motivi di sicurezza e per prevenire attacchi di tipo endpoint mix-up, il valore contenuto nel parametro ``request_uri`` DEVE essere attestato da una terza parte fidata.
   L'Istanza del Wallet DEVE ottenere i metadata ``openid_credential_verifier`` dalla Trust Chain relativa alla Relying Party.
-  L'Istanza del Wallet DEVE richiedere che ``request_uri`` sia esattamente uguale a un valore del parametro ``request_uris`` in quei metadata (:ref:`WP_081 <wallet-credential-presentation-testcases>` e :ref:`RPR-85 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
+  L'Istanza del Wallet DEVE richiedere che ``request_uri`` senza la query monouso sia esattamente uguale a un valore del parametro ``request_uris`` in quei metadata (:ref:`WP_081 <wallet-credential-presentation-testcases>` e :ref:`RPR-85 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
 
 
 Richiesta all'Endpoint URI Request
