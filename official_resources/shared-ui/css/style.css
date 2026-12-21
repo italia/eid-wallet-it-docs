@@ -1130,6 +1130,34 @@ footer .d-flex.flex-wrap a {
   margin-left: calc(50% - 50vw);
 }
 
+/* Disco: la fascia metodi alternativi deve aderire al footer.
+   main { flex: 1 } altrimenti lascia spazio bianco sotto la sezione grigia. */
+html.disco-html #main-content {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+html.disco-html #auth-methods {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+html.disco-html #eid-alternative-section {
+  flex: 1 0 auto;
+  margin-top: 0;
+  margin-right: 0;
+  margin-bottom: 0;
+}
+
+html.disco-html #page-footer {
+  margin-top: 0;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
 /* Pagina IT-Wallet: il layout globale html,body{height:100%} blocca l’altezza al viewport:
    il footer resta “nella prima schermata”. Qui altezza = contenuto, scroll sul documento. */
 html.it-wallet-html {
