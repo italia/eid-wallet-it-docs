@@ -102,6 +102,18 @@ Gli header degli artifact firmati del Credential Issuer DEVONO essere coerenti c
 Un header ``x5c`` reca il certificato di accesso nel percorso EUDIW.
 Un header ``kid``, con l'header ``trust_chain`` opzionale, reca la chiave di federazione nel percorso Nazionale.
 
+Il Credential Issuer valida la Wallet Instance Attestation e la Key Attestation secondo il Trust Framework selezionato.
+Nel percorso EUDIW, vedere :ref:`trust-evaluation:EUDIW Attestation Signature Validation` e :ref:`trust-evaluation:X509 Certificate Chain Validation Algorithm`.
+Nel percorso Nazionale, vedere :ref:`trust-evaluation:Wallet Unit Authentication` e :ref:`trust-evaluation:Wallet Trust Anchor Validation`.
+
+.. _fig_wia_ka_issuance_validation:
+
+.. plantuml:: plantuml/wia-ka-issuance-validation.puml
+    :width: 99%
+    :align: center
+    :alt: Diagramma di flusso della validazione della Wallet Instance Attestation e della Key Attestation in emissione.
+    :caption: Diagramma di flusso della validazione della Wallet Instance Attestation e della Key Attestation in emissione.
+
 Selection at Presentation
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 

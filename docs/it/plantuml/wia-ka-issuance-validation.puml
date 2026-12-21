@@ -1,0 +1,76 @@
+@startuml
+skinparam style strictuml
+skinparam ActivityBackgroundColor #F9F9F9
+skinparam ActivityBorderColor #333333
+skinparam PartitionBackgroundColor #EBF5FB
+skinparam PartitionBorderColor #2980B9
+skinparam NoteBackgroundColor #FEF9E7
+
+title Validazione di WIA e KA in emissione
+
+start
+
+:La Wallet Instance presenta WIA o KA;
+:Il Credential Issuer riceve l'artefatto;
+:Seleziona il Trust Framework;
+
+if (Trust Framework selezionato?) then (EUDIW)
+  partition "Percorso EUDIW" {
+    if (x5c presente?) then (sì)
+      :Ottiene il Trust Anchor\ndalla Wallet Providers LoTE;
+      :Valida la catena di certificati;
+      if (Catena valida?) then (sì)
+        :Verifica la firma con il\ncertificato end-entity;
+        if (Firma valida?) then (sì)
+        else (no)
+          :Rifiuta l'attestazione;
+          stop
+        endif
+      else (no)
+        :Rifiuta l'attestazione;
+        stop
+      endif
+    else (no)
+      :Rifiuta l'attestazione;
+      stop
+    endif
+  }
+else (Nazionale)
+  partition "Percorso nazionale" {
+    if (trust_chain presente?) then (sì)
+      if (kid presente?) then (sì)
+        :Valida la Trust Chain;
+        if (Trust Chain valida?) then (sì)
+          :Wallet Provider uguale\nal subject del leaf;
+          :Seleziona la chiave con kid\nnei metadata finali;
+          :Verifica la firma;
+          if (Firma valida?) then (sì)
+          else (no)
+            :Rifiuta l'attestazione;
+            stop
+          endif
+        else (no)
+          :Rifiuta l'attestazione;
+          stop
+        endif
+      else (no)
+        :Rifiuta l'attestazione;
+        stop
+      endif
+    else (no)
+      :Rifiuta l'attestazione;
+      stop
+    endif
+  }
+endif
+
+:Verifica PoP, cnf e stato temporale;
+if (PoP e stato validi?) then (sì)
+  :Wallet Provider fidato;
+  stop
+else (no)
+  :Rifiuta l'attestazione;
+  stop
+endif
+
+@enduml

@@ -168,15 +168,15 @@ Questa sezione fornisce l'insieme dei test progettati per implementatori tecnici
   * - CI_029
     - Emissione, Fiducia
     - Verifica dell’affidabilità dell’istanza del Wallet
-    - Il Credential Issuer verifica con successo l’affidabilità e l’appartenenza indiretta alla Federazione dell’istanza del Wallet attraverso una validazione completa della Wallet Instance Attestation (WIA).
+    - Il Credential Issuer valida con successo la Wallet Instance Attestation secondo il Trust Framework selezionato, come specificato in :ref:`trust-evaluation:Selection at Issuance`.
   * - CI_030
     - Emissione, Fiducia
-    - Validazione dell’appartenenza alla Federazione del Wallet Provider
-    - Il Credential Issuer conferma che il Wallet Provider (emittente della Wallet Instance Attestation (WIA)) è un membro della Federazione riconosciuto e affidabile controllando i registri e le liste di fiducia della Federazione.
+    - Validazione della fiducia nel Wallet Provider
+    - Il Credential Issuer identifica il Wallet Provider secondo il Trust Framework selezionato, come specificato in :ref:`trust-evaluation:Selection at Issuance`.
   * - CI_031
     - Emissione, Sicurezza
     - Validazione della firma crittografica della Wallet Instance Attestation (WIA)
-    - Il Credential Issuer valida con successo la firma crittografica della Wallet Instance Attestation (WIA) utilizzando la chiave pubblica del Wallet Provider, garantendo integrità e autenticità della firma.
+    - Il Credential Issuer verifica la firma della Wallet Instance Attestation secondo il Trust Framework selezionato, come specificato in :ref:`trust-evaluation:Selection at Issuance`.
   * - CI_032
     - Emissione, Sicurezza
     - Controllo della scadenza della Wallet Instance Attestation (WIA)
@@ -192,15 +192,15 @@ Questa sezione fornisce l'insieme dei test progettati per implementatori tecnici
   * - CI_035
     - Emissione, Fiducia
     - Valutazione della catena di fiducia del Wallet Provider
-    - Il Credential Issuer valuta con successo l’intera catena di fiducia dell’emittente della Wallet Instance Attestation (WIA) (Wallet Provider).
+    - Il Credential Issuer valida l'evidenza di fiducia del Wallet Provider della Wallet Instance Attestation secondo il Trust Framework selezionato, come specificato in :ref:`trust-evaluation:Selection at Issuance`.
   * - CI_036
     - Emissione, Fiducia, Interoperabilità
-    - Recupero dei metadati della Federazione
-    - Il Credential Issuer utilizza con successo gli endpoint API della Federazione (.well-known/openid-federation, /fetch) per recuperare i metadati e le configurazioni aggiornate dei partecipanti alla Federazione, inclusi i Wallet Provider.
+    - Metadata del Wallet Provider dalla Trust Chain nazionale
+    - Nel percorso Nazionale, il Credential Issuer ottiene i metadata del Wallet Provider come specificato in :ref:`trust-evaluation:Wallet Trust Anchor Validation`.
   * - CI_037
     - Emissione, Fiducia, Interoperabilità
     - Stabilimento della fiducia nel Wallet Provider
-    - Il Credential Issuer stabilisce la fiducia nel Wallet Provider come entità autorizzata della Federazione interrogando gli endpoint API della Federazione (ad es. .well-known/openid-federation, /fetch) e validando lo stato federativo del provider tramite canali ufficiali e processi di verifica della fiducia.
+    - Nel percorso Nazionale, il Credential Issuer stabilisce la fiducia nel Wallet Provider come specificato in :ref:`trust-evaluation:Wallet Unit Authentication`.
   * - CI_038
     - Annullato
     - Annullato

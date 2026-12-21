@@ -169,15 +169,15 @@ This section provides the set of test cases designed for technical implementers 
   * - CI_029
     - Issuance, Trust
     - Wallet Instance Trustworthiness Verification
-    - Credential Issuer successfully verifies the trustworthiness and indirect Federation membership of the Wallet Instance through comprehensive Wallet Instance Attestation (WIA) validation
+    - Credential Issuer successfully validates the Wallet Instance Attestation according to the selected Trust Framework, as specified in :ref:`trust-evaluation:Selection at Issuance`.
   * - CI_030
     - Issuance, Trust
-    - Wallet Provider Federation Membership Validation
-    - Credential Issuer confirms the Wallet Provider (issuer of the Wallet Instance Attestation (WIA)) is a recognized and trusted Federation member by checking Federation registries and trust lists;
+    - Wallet Provider Trust Validation
+    - Credential Issuer identifies the Wallet Provider according to the selected Trust Framework, as specified in :ref:`trust-evaluation:Selection at Issuance`.
   * - CI_031
     - Issuance, Security
     - Wallet Instance Attestation (WIA) Cryptographic Signature Validation
-    - Credential Issuer successfully validates the cryptographic signature of the Wallet Instance Attestation (WIA) using the Wallet Provider's public key, ensuring signature integrity and authenticity;
+    - Credential Issuer verifies the Wallet Instance Attestation signature according to the selected Trust Framework, as specified in :ref:`trust-evaluation:Selection at Issuance`.
   * - CI_032
     - Issuance, Security
     - Wallet Instance Attestation (WIA) Expiration Check
@@ -193,15 +193,15 @@ This section provides the set of test cases designed for technical implementers 
   * - CI_035
     - Issuance, Trust
     - Wallet Provider Trust Chain Evaluation
-    - Credential Issuer successfully evaluates the complete Trust Chain of the Wallet Instance Attestation (WIA)'s issuer (Wallet Provider)
+    - Credential Issuer validates the Wallet Provider trust evidence of the Wallet Instance Attestation according to the selected Trust Framework, as specified in :ref:`trust-evaluation:Selection at Issuance`.
   * - CI_036
     - Issuance, Trust, Interoperability
-    - Federation Metadata Retrieval
-    - Credential Issuer successfully uses Federation API endpoints (.well-known/openid-federation, /fetch) to retrieve current metadata and configurations of Federation participants, including Wallet Providers
+    - Wallet Provider Metadata from the National Trust Chain
+    - On the National path, the Credential Issuer obtains the Wallet Provider metadata as specified in :ref:`trust-evaluation:Wallet Trust Anchor Validation`.
   * - CI_037
     - Issuance, Trust, Interoperability
     - Wallet Provider Trust Establishment
-    - Credential Issuer establishes trust in the Wallet Provider as an authorized Federation entity by querying Federation API endpoints (e.g., .well-known/openid-federation, /fetch) and validating the provider's federation status through official channels and trust verification processes.
+    - On the National path, the Credential Issuer establishes trust in the Wallet Provider as specified in :ref:`trust-evaluation:Wallet Unit Authentication`.
   * - CI_038
     - Voided
     - Voided

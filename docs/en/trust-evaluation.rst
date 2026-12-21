@@ -102,6 +102,18 @@ The headers of the signed artifacts of the Credential Issuer MUST be consistent 
 An ``x5c`` header carries the access certificate on the EUDIW path.
 A ``kid`` header, with the optional ``trust_chain`` header, carries the federation key on the National path.
 
+The Credential Issuer validates the Wallet Instance Attestation and the Key Attestation under the selected Trust Framework.
+On the EUDIW path, see :ref:`trust-evaluation:EUDIW Attestation Signature Validation` and :ref:`trust-evaluation:X509 Certificate Chain Validation Algorithm`.
+On the National path, see :ref:`trust-evaluation:Wallet Unit Authentication` and :ref:`trust-evaluation:Wallet Trust Anchor Validation`.
+
+.. _fig_wia_ka_issuance_validation:
+
+.. plantuml:: plantuml/wia-ka-issuance-validation.puml
+    :width: 99%
+    :align: center
+    :alt: Flowchart of Wallet Instance Attestation and Key Attestation validation at issuance.
+    :caption: Flowchart of Wallet Instance Attestation and Key Attestation validation at issuance.
+
 Selection at Presentation
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 

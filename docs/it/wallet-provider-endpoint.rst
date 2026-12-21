@@ -375,10 +375,10 @@ L'header JOSE del JWT della Wallet Instance Attestation contiene i seguenti para
       - OBBLIGATORIO. DEVE essere impostato su ``oauth-client-attestation+jwt``
       - `OPENID4VC-HAIP`_.
     * - **trust_chain**
-      - OPZIONALE. Sequenza di Entity Statement che compone la Catena di Fiducia relativa al Fornitore di Wallet.
+      - OBBLIGATORIO nel percorso Nazionale. Sequenza di Entity Statement che compone la Catena di Fiducia relativa al Fornitore di Wallet.
       - `OID-FED`_ Sezione 4.3 *Trust Chain Header Parameter*.
     * - **x5c**
-      - OBBLIGATORIO. Contiene il certificato di chiave pubblica X.509 o la catena di certificati (:rfc:`5280`) corrispondente alla chiave utilizzata per firmare digitalmente il JWT.
+      - OBBLIGATORIO nel percorso EUDIW. Contiene il certificato di chiave pubblica X.509 o la catena di certificati (:rfc:`5280`) corrispondente alla chiave utilizzata per firmare digitalmente il JWT.
       - :rfc:`7515` Sezione 4.1.8, `SD-JWT-VC`_ Sezione 3.5 e  `OPENID4VC-HAIP`_.
 
 Il corpo del JWT della Wallet Instance Attestation contiene i seguenti claim:
@@ -437,10 +437,6 @@ Di seguito è riportato un esempio non normativo dell'header e del payload della
 
 .. note::
     Le regole di riutilizzo per emittente di ``client_status.status`` sono definite in :ref:`wallet-instance-attestation-issuance:Riutilizzo della Voce di Stato per Emittente`.
-
-
-.. note::
-    In conformità con la Technical Specification 3 e in deroga a quanto previsto in [OPENID4VC-HAIP_], l'inclusione del claim ``iss`` nel payload della WIA non è richiesta. L'identificazione del Wallet Provider viene dedotta e verificata mediante il certificato di firma nel parametro di intestazione JOSE ``x5c``.
 
 
 
@@ -685,10 +681,10 @@ L'intestazione JOSE del Key Attestation JWT contiene i seguenti parametri:
       - OBBLIGATORIO. DEVE essere impostato su ``key-attestation+jwt``
       - `OPENID4VC-HAIP`_.
     * - **trust_chain**
-      - OPZIONALE. Sequenza di Entity Statement che compone la Catena di Fiducia relativa al Fornitore di Wallet.
+      - OBBLIGATORIO nel percorso Nazionale. Sequenza di Entity Statement che compone la Catena di Fiducia relativa al Fornitore di Wallet.
       - `OID-FED`_ Sezione 4.3 *Trust Chain Header Parameter*.
     * - **x5c**
-      - OBBLIGATORIO. Contiene il certificato di chiave pubblica X.509 o la catena di certificati (:rfc:`5280`) corrispondente alla chiave utilizzata per firmare digitalmente il JWT.
+      - OBBLIGATORIO nel percorso EUDIW. Contiene il certificato di chiave pubblica X.509 o la catena di certificati (:rfc:`5280`) corrispondente alla chiave utilizzata per firmare digitalmente il JWT.
       - :rfc:`7515` Sezione 4.1.8 e `SD-JWT-VC`_ Sezione 3.5.
 
 Il corpo del Key Attestation JWT contiene le seguenti dichiarazioni (claims):
@@ -799,7 +795,7 @@ Il Fornitore di Wallet DEVE agire sia come Status Issuer sia come Status Provide
 Il Fornitore di Wallet DEVE pubblicare ciascuna SLT tramite HTTP GET all'URI nel membro ``client_status.status.status_list.uri`` della WIA oppure nel membro ``key_storage_status.status.status_list.uri`` della KA.
 I media type, il formato JWT o CWT e la protezione mediante firma sono specificati in :ref:`credential-revocation:Token Status List (Profilo degli Attestati Elettronici)`.
 
-Indipendentemente dal formato, il Fornitore di Wallet DEVE firmare la SLT con il Trust Anchor usato per validare le sue Wallet Instance Attestation, come specificato in :ref:`infrastructure-trust:Revocation Trust Anchors`.
+Indipendentemente dal formato, il Fornitore di Wallet DEVE firmare la SLT come specificato in :ref:`infrastructure-trust:Revocation Trust Anchors`.
 
 Considerazioni sulla privacy
 """"""""""""""""""""""""""""
