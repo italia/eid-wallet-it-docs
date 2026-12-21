@@ -5,7 +5,7 @@ const DEFAULT_WALLET_BRAND = 'IT-Wallet';
 const QR_CONFIG_FALLBACK = {
   url_scheme: 'haip',
   client_id: 'openid_federation:https://relying-party.example.org/OpenID4VP',
-  request_uri: 'https://relying-party.example.org/OpenID4VP/request-uri?id=7f3c2a1b-9c4d-4e5f-a6b7-8d9e0f1a2b3c',
+  request_uri: 'https://relying-party.example.org/OpenID4VP/request-uri?request_uri_id=7f3c2a1b-9c4d-4e5f-a6b7-8d9e0f1a2b3c',
   request_uri_method: 'post',
   qrcode_size: 250,
   qrcode_color: '#000000',

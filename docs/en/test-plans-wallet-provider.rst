@@ -653,11 +653,11 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_076
      - Remote-flow, Presentation, Interoperability
      - Obtain Authorization Request URL in Same Device flow
-     - In the Same Device flow, Wallet Instance successfully obtains a URL and extracts the following parameters: ``client_id``, ``request_uri``, ``state``, and ``request_uri_method``.
+     - In the Same Device flow, Wallet Instance successfully obtains a URL and extracts the following parameters: ``client_id``, ``request_uri``, and optional ``request_uri_method``.
    * - WP_077
      - Remote-flow, Presentation, Interoperability
      - Obtain Authorization Request URL in Cross Device flow
-     - In the Cross Device flow, Wallet Instance successfully scans and parses a QR Code to extract the following parameters: ``client_id``, ``request_uri``, ``state``, and ``request_uri_method``.
+     - In the Cross Device flow, Wallet Instance successfully scans and parses a QR Code to extract the following parameters: ``client_id``, ``request_uri``, and optional ``request_uri_method``.
    * - WP_078
      - Remote-flow, Trust, Presentation, Interoperability
      - Relying Party identity discovery
@@ -673,11 +673,11 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_081
      - Remote-flow, Trust, Presentation, Security
      - Validate ``request_uri``
-     - Wallet Instance checks the ``request_uri`` against its locally cached list of allowed URIs (from the ``openid_credential_verifier.request_uris`` in the Trust Chain) and only proceeds when it finds an exact match; if no match is found, it rejects the request.
+     - Wallet Instance checks ``request_uri`` with the one-time query removed against its locally cached list of allowed URIs (from the ``openid_credential_verifier.request_uris`` in the Trust Chain) and only proceeds when it finds an exact match. If no match is found, it rejects the request.
    * - WP_082
      - Remote-flow, Presentation, Interoperability
      - GET Request Object
-     - If the ``request_uri_method`` in the initial request is ``get`` or is absent, Wallet Instance sends an HTTP GET request to the Relying Party's ``request_uri`` endpoint, and successfully retrieves a signed Request Object JWT.
+     - If the ``request_uri_method`` in the initial request is ``get`` or is absent, Wallet Instance sends an HTTP GET request to the ``request_uri`` value, and successfully retrieves a signed Request Object JWT.
    * - WP_083
      - Remote-flow, Presentation, Interoperability
      - POST Request Object
