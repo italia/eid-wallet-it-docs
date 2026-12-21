@@ -1,0 +1,303 @@
+{
+  "default": "required-data-missing",
+  "param": "error",
+  "errors": {
+    "required-data-missing": {
+      "code": "required_data_missing",
+      "pyeudiw": [],
+      "it": {
+        "title": "Non siamo riusciti a recuperare i dati necessari",
+        "guidance": "Non abbiamo ricevuto i dati necessari per completare la richiesta. Verifica di aver autorizzato la condivisione dei dati e di possedere i documenti e i requisiti necessari per accedere.",
+        "action": "Riprova"
+      },
+      "en": {
+        "title": "We were unable to retrieve the necessary data",
+        "guidance": "We did not receive the information needed to complete your request. Please verify that you have authorized the presentation of your information and that you have the necessary documents and meet the requirements for access.",
+        "action": "Try again"
+      }
+    },
+    "consent-denied": {
+      "code": "access_denied",
+      "pyeudiw": [
+        "error=access_denied",
+        "create_authorize_error_response_user_denies"
+      ],
+      "it": {
+        "title": "Non siamo riusciti a recuperare i dati necessari",
+        "guidance": "Non abbiamo ricevuto i dati necessari per completare la richiesta. Verifica di aver autorizzato la condivisione dei dati e di possedere i documenti e i requisiti necessari per accedere.",
+        "action": "Riprova"
+      },
+      "en": {
+        "title": "We were unable to retrieve the necessary data",
+        "guidance": "We did not receive the information needed to complete your request. Please verify that you have authorized the presentation of your information and that you have the necessary documents and meet the requirements for access.",
+        "action": "Try again"
+      }
+    },
+    "authentication-failed": {
+      "code": "authentication_failed",
+      "pyeudiw": [
+        "error=authentication_failed",
+        "status_endpoint when session finalized with error_response"
+      ],
+      "it": {
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `authentication_failed`). Riprova, se il problema persiste contatta l’assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`authentication_failed` error). Try again, if the error persists contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "wallet-rejected": {
+      "code": "wallet_rejected",
+      "pyeudiw": [
+        "wallet Authorization Error Response (error other than access_denied)",
+        "authorization_error.html wallet error passthrough"
+      ],
+      "it": {
+        "title": "Non siamo riusciti a recuperare i dati necessari",
+        "guidance": "Non abbiamo ricevuto i dati necessari per completare la richiesta. Verifica di aver autorizzato la condivisione dei dati e di possedere i documenti e i requisiti necessari per accedere.",
+        "action": "Riprova"
+      },
+      "en": {
+        "title": "We were unable to retrieve the necessary data",
+        "guidance": "We did not receive the information needed to complete your request. Please verify that you have authorized the presentation of your information and that you have the necessary documents and meet the requirements for access.",
+        "action": "Try again"
+      }
+    },
+    "wallet-malfunction": {
+      "code": "wallet_malfunction",
+      "pyeudiw": [],
+      "it": {
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `wallet_malfunction`). Riprova, se il problema persiste contatta l’assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`wallet_malfunction` error). Try again, if the error persists contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "required-attributes-missing": {
+      "code": "required_attributes_missing",
+      "pyeudiw": [],
+      "it": {
+        "title": "Non siamo riusciti a recuperare i dati necessari",
+        "guidance": "Non abbiamo ricevuto i dati necessari per completare la richiesta. Verifica di aver autorizzato la condivisione dei dati e di possedere i documenti e i requisiti necessari per accedere.",
+        "action": "Riprova"
+      },
+      "en": {
+        "title": "We were unable to retrieve the necessary data",
+        "guidance": "We did not receive the information needed to complete your request. Please verify that you have authorized the presentation of your information and that you have the necessary documents and meet the requirements for access.",
+        "action": "Try again"
+      }
+    },
+    "presentation-invalid": {
+      "code": "invalid_request",
+      "pyeudiw": [
+        "ValidationError",
+        "InvalidVPToken",
+        "VPExpired",
+        "VPRevoked",
+        "MissingIssuer",
+        "invalid DCQL response: validation error"
+      ],
+      "it": {
+        "title": "I dati presentati non sono validi",
+        "guidance": "La verifica non è andata a buon fine perché i dati presentati non sembrano essere validi. Controlla che i documenti non siano scaduti, in caso aggiornali e riprova.",
+        "action": "Chiudi"
+      },
+      "en": {
+        "title": "The submitted data is invalid",
+        "guidance": "Verification was unsuccessful because the submitted data appears to be invalid. Check that your documents have not expired. If they have, update them and try again.",
+        "action": "Close"
+      }
+    },
+    "presentation-unsupported-format": {
+      "code": "invalid_request",
+      "pyeudiw": [
+        "MissingHandler",
+        "VPFormatNotSupported",
+        "invalid DCQL response: vp_format not supported"
+      ],
+      "it": {
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `invalid_request`). Riprova, se il problema persiste contatta l’assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`invalid_request` error). Try again, if the error persists contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "request-expired": {
+      "code": "expired",
+      "pyeudiw": [
+        "error=expired",
+        "request error: request expired",
+        "status_endpoint / get_response_endpoint expired session"
+      ],
+      "it": {
+        "title": "La sessione è scaduta",
+        "guidance": "Il tempo disponibile per completare l'operazione è terminato. Torna al servizio e ripeti l'accesso.",
+        "action": "Riprova"
+      },
+      "en": {
+        "title": "Your session has expired",
+        "guidance": "The time available to complete the operation has expired. Return to the service and sign in again.",
+        "action": "Try again"
+      }
+    },
+    "session-invalid": {
+      "code": "invalid_request",
+      "pyeudiw": [
+        "AuthorizeUnmatchedResponse",
+        "FinalizedSessionError",
+        "cannot find the session associated to the state",
+        "session already finalized",
+        "missing or invalid parameter [response_code]",
+        "session not finalized",
+        "previous authn session not found"
+      ],
+      "it": {
+        "title": "La sessione è scaduta",
+        "guidance": "Il tempo disponibile per completare l'operazione è terminato. Torna al servizio e ripeti l'accesso.",
+        "action": "Riprova"
+      },
+      "en": {
+        "title": "Your session has expired",
+        "guidance": "The time available to complete the operation has expired. Return to the service and sign in again.",
+        "action": "Try again"
+      }
+    },
+    "response-malformed": {
+      "code": "invalid_request",
+      "pyeudiw": [
+        "AuthRespParsingException",
+        "invalid authorization response: cannot parse the payload"
+      ],
+      "it": {
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `invalid_request`). Riprova, se il problema persiste contatta l’assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`invalid_request` error). Try again, if the error persists contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "response-crypto-failed": {
+      "code": "invalid_client",
+      "pyeudiw": [
+        "AuthRespValidationException",
+        "invalid authentication method: token might be invalid or expired",
+        "JWE/JWT decrypt or algorithm validation failure"
+      ],
+      "it": {
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `invalid_client`). Riprova, se il problema persiste contatta l’assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (error `invalid_client`). Try again, if the error persists contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "technical": {
+      "code": "invalid_request",
+      "pyeudiw": [
+        "BadRequestError",
+        "InvalidRequestException",
+        "JWSSigningError",
+        "generic invalid_request without a more specific slug"
+      ],
+      "it": {
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `invalid_request`). Riprova, se il problema persiste contatta l’assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`invalid_request` error). Try again, if the error persists contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "network": {
+      "code": "network_error",
+      "pyeudiw": [
+        "HTTPError",
+        "EmptyHTTPError",
+        "TrustChainHttpError",
+        "connectivity failures surfaced to the RP touchpoint"
+      ],
+      "it": {
+        "title": "Si è verificato un problema di connessione",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta per un problema di rete. Controlla la connessione e riprova.",
+        "action": "Riprova"
+      },
+      "en": {
+        "title": "A connection problem has occurred",
+        "guidance": "Your request could not be completed due to a network issue. Check your internet connection and try again.",
+        "action": "Try again"
+      }
+    },
+    "server-error": {
+      "code": "server_error",
+      "pyeudiw": [
+        "error=server_error",
+        "InvalidInternalStateError",
+        "StorageWriteError",
+        "InternalServerError",
+        "_handle_500"
+      ],
+      "it": {
+        "title": "Si è verificato un problema tecnico",
+        "guidance": "Al momento non è stato possibile completare la tua richiesta a causa di un errore di sistema (errore `server_error`). Riprova, se il problema persiste contatta l’assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "A technical problem has occurred",
+        "guidance": "We are currently unable to process your request due to a system error (`server_error` error). Try again, if the error persists contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    },
+    "same-device-cross-agent": {
+      "code": "invalid_session",
+      "pyeudiw": [
+        "same-device flow resumed in a different user-agent / default browser"
+      ],
+      "it": {
+        "title": "Autenticazione non riuscita",
+        "guidance": "Non è stato possibile effettuare l’accesso per un errore di sistema. Inizia l’autenticazione dal browser normalmente in uso sul sistema operativo e riprova. Se il problema persiste contatta l’assistenza.",
+        "action": "Riprova",
+        "assistance": "Contatta l'assistenza"
+      },
+      "en": {
+        "title": "Authentication failed",
+        "guidance": "You couldn't sign in due to a system error. Start the authentication process using the browser you normally use on your operating system and try again. If the problem persists, contact support.",
+        "action": "Try again",
+        "assistance": "Contact support"
+      }
+    }
+  }
+}
