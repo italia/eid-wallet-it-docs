@@ -646,7 +646,7 @@ The Credential Offer object is a JSON object containing the parameters defined i
 issuer_state Parameter
 ^^^^^^^^^^^^^^^^^^^^^^
 
-The ``issuer_state`` parameter is an opaque string as defined in Section 4.1.1 of [`OpenID4VCI`_]. The conditions for its presence and the Wallet Instance's use of the value in the subsequent Authorization Request (:ref:`credential-issuance-endpoint:Pushed Authorization Request Endpoint`) are specified in the :ref:`Table of Credential Offer parameters <table_credential_offer_claim>`. The Wallet Instance MUST treat ``issuer_state`` as opaque and MUST NOT decrypt or parse it.
+The ``issuer_state`` parameter is an opaque string as defined in Section 4.1.1 of [`OpenID4VCI`_]. The conditions for its presence and the Wallet Instance's use of the value in the subsequent Authorization Request (:ref:`credential-issuance-endpoint:Pushed Authorization Request Endpoint`) are specified in the :ref:`Table of Credential Offer parameters <table_credential_offer_claim>`. The Wallet Instance MUST treat ``issuer_state`` as opaque. The Wallet Instance MUST NOT decrypt or parse ``issuer_state``.
 
 The information carried by ``issuer_state`` is always a URN, as specified below. The form of the parameter value depends on whether that URN includes ``objectId``:
 
@@ -670,7 +670,7 @@ The URN components are:
 
 Each of ``authenticSourceId``, ``datasetId``, and ``objectId`` is a distinct URN component. Before concatenation, each component MUST be percent-encoded according to :rfc:`3986#section-2.1`, so that reserved characters in the Authentic Source ``entity_id`` (in particular ``:`` and ``/``) cannot be confused with the URN component delimiter.
 
-The optional ``objectId`` component MUST be omitted when not available; an empty trailing component MUST NOT be used.
+The optional ``objectId`` component MUST be omitted when not available. An empty trailing component MUST NOT be used.
 
 The resulting URN therefore uses unencoded ``:`` only as the delimiter between components. A non-normative example of a URN with a percent-encoded Authentic Source ``entity_id`` and an ``objectId`` is:
 

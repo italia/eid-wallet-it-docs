@@ -637,7 +637,7 @@ L'oggetto Credential Offer è un oggetto JSON contenente i parametri definiti ne
 Parametro issuer_state
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Il parametro ``issuer_state`` è una stringa opaca come definito nella Sezione 4.1.1 di [`OpenID4VCI`_]. Le condizioni per la sua presenza e per l'uso del valore da parte dell'Istanza del Wallet nella successiva Authorization Request (:ref:`credential-issuance-endpoint:Pushed Authorization Request Endpoint`) sono specificate nella :ref:`Tabella dei parametri della Credential Offer <table_credential_offer_claim>`. L'Istanza del Wallet DEVE trattare ``issuer_state`` come opaco e NON DEVE decifrarlo né analizzarlo.
+Il parametro ``issuer_state`` è una stringa opaca come definito nella Sezione 4.1.1 di [`OpenID4VCI`_]. Le condizioni per la sua presenza e per l'uso del valore da parte dell'Istanza del Wallet nella successiva Authorization Request (:ref:`credential-issuance-endpoint:Pushed Authorization Request Endpoint`) sono specificate nella :ref:`Tabella dei parametri della Credential Offer <table_credential_offer_claim>`. L'Istanza del Wallet DEVE trattare ``issuer_state`` come opaco. L'Istanza del Wallet NON DEVE decifrare né analizzare ``issuer_state``.
 
 L'informazione trasportata da ``issuer_state`` è sempre un URN, come specificato di seguito. La forma del valore del parametro dipende dalla presenza di ``objectId`` in quell'URN:
 
@@ -659,9 +659,9 @@ I componenti dell'URN sono:
 - *datasetId*: OBBLIGATORIO. Identificativo univoco del dataset fornito dalla Fonte Autentica, come indicato nel :ref:`registry:Authentic Source Registry`.
 - *objectId*: OPZIONALE. Identificativo univoco del Credential Dataset disponibile presso la Fonte Autentica.
 
-Ciascuno tra ``authenticSourceId``, ``datasetId`` e ``objectId`` è un componente distinto dell'URN. Prima della concatenazione, ciascun componente DEVE essere percent-encoded secondo :rfc:`3986#section-2.1`, in modo che i caratteri riservati dell'``entity_id`` della Fonte Autentica (in particolare ``:`` e ``/``) non possano essere confusi con il delimitatore dei componenti dell'URN.
+Ciascuno tra ``authenticSourceId``, ``datasetId`` e ``objectId`` è un componente distinto dell'URN. Prima della concatenazione, ciascun componente DEVE essere percent-encoded secondo :rfc:`3986#section-2.1`. I caratteri riservati dell'``entity_id`` della Fonte Autentica, in particolare ``:`` e ``/``, non possono essere confusi con il delimitatore dei componenti dell'URN.
 
-Il componente opzionale ``objectId`` DEVE essere omesso quando non disponibile; NON DEVE essere utilizzato un componente finale vuoto.
+Il componente opzionale ``objectId`` DEVE essere omesso quando non disponibile. Un componente finale vuoto NON DEVE essere utilizzato.
 
 L'URN risultante utilizza quindi ``:`` non codificato solo come delimitatore tra i componenti. Un esempio non normativo di URN con ``entity_id`` della Fonte Autentica percent-encoded e con ``objectId`` è:
 

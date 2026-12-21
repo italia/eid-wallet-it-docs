@@ -159,7 +159,7 @@ Un'Entità valida questa catena di pivot dalla versione più recente a quella pi
 La validazione finale è ottenuta verificando l'affidabilità della chiave pubblica più vecchia, tramite una ricerca nell'OJEU oppure direttamente rispetto a una versione della List in cache, precedentemente validata.
 Questo assicura che un'entità in possesso dell'ultima versione valida nota possa scoprire in modo affidabile la versione successiva e validarla tramite una catena di fiducia ininterrotta radicata nell'OJEU.
 
-Sebbene il pivoting mechanism consenta aggiornamenti continui dei parametri della LoTE, alcuni aggiornamenti possono richiedere l'aggiunta di un oggetto ``ServiceHistory`` alla LoTE per preservare le chiavi e le configurazioni storiche necessarie a validare le firme legacy.
+Sebbene il pivoting mechanism consenta aggiornamenti continui dei parametri della LoTE, alcuni aggiornamenti possono richiedere l'aggiunta di un oggetto ``ServiceHistory`` alla LoTE. Quelle chiavi e configurazioni storiche servono a validare le firme legacy.
 Gli scenari specifici in cui un aggiornamento di un'Entità innesca una migrazione della sua configurazione in ``ServiceHistory`` sono dettagliati in :ref:`infrastructure-trust:Trust Management and Lifecycle`.
 
 Indipendentemente dall'obiettivo di un'Entità quando valida la LoTE (sia che recuperi una configurazione corrente o storica), il meccanismo di validazione DEVE seguire rigorosamente la Sezione :ref:`trust-evaluation:List of Trusted Entities Validation`.
