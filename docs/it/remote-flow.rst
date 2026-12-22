@@ -10,7 +10,21 @@ La presentazione remota utilizza [`OpenID4VP`_], profilato da [`OPENID4VC-HAIP`_
 Il Trust Framework è selezionato tramite il prefisso ``client_id``, come specificato in :ref:`trust-evaluation:Selection at Presentation`.
 La clausola 6 di [`ETSI TS 119 472-2`_] prevale su [`OPENID4VC-HAIP`_] ove le due fonti differiscono.
 
-Il flusso remoto ha due forme. Nel flusso Same Device lo user-agent e l'Istanza del Wallet sono sullo stesso dispositivo. Nel flusso Cross Device sono su dispositivi diversi. Le regole normative di invocazione sono specificate nei Passaggi 4-7.
+Il flusso remoto ha tre forme. Il criterio discriminante è se l'Istanza del Wallet può ripristinare la stessa sessione user-agent che ha avviato il flusso presso la Relying Party (cookie di sessione e ``response_code``):
+
+* **Same Device**: l'Istanza del Wallet può ripristinare quella sessione iniziale sullo stesso dispositivo fisico.
+* **Same-Device Cross User-Agent**: l'Istanza del Wallet e lo user-agent iniziale condividono lo stesso dispositivo fisico ma non la stessa sessione user-agent (ad esempio un browser mobile e un'app Wallet nativa).
+* **Cross Device**: lo user-agent iniziale e l'Istanza del Wallet sono su dispositivi diversi.
+
+Le regole di invocazione sono specificate nei Passaggi 4-7. Le regole di completamento e di ``redirect_uri`` sono specificate nei Passaggi 23-29 e in :ref:`remote-flow:Risposta della Relying Party`.
+
+La figura seguente mostra come queste forme divergono per invocazione e completamento.
+
+.. _fig_Remote-Flow-Forms:
+.. plantuml:: plantuml/credential-presentation-remote-flow-forms.puml
+    :width: 99%
+    :alt: Grafo decisionale delle forme Same Device, Same-Device Cross User-Agent e Cross Device della presentazione remota.
+    :caption: Forme del flusso di presentazione remota.
 
 .. _fig_High-Level-Flow-Presentation:
 .. plantuml:: plantuml/credential-presentation-remote-high-level-flow.puml
@@ -29,7 +43,7 @@ Il flusso remoto ha due forme. Nel flusso Same Device lo user-agent e l'Istanza 
 
 Una descrizione ad alto livello del flusso remoto, dal punto di vista dell'Utente, è fornita di seguito e mostrata in :ref:`fig_High-Level-Flow-Presentation`:
 
-  1. *Authorization Request*: l'Istanza del Wallet ottiene un URL nel flusso Same Device o un Codice QR nel flusso Cross Device. L'URL contiene ``client_id`` e ``request_uri``. Il contenuto normativo dell'URL è specificato nei Passaggi 4-7.
+  1. *Authorization Request*: l'Istanza del Wallet ottiene un URL nel flusso Same Device o Same-Device Cross User-Agent, oppure un Codice QR nel flusso Cross Device. L'URL contiene ``client_id`` e ``request_uri``. Il contenuto normativo dell'URL è specificato nei Passaggi 4-7.
 
   2. *Richiesta URI Request*: l'Istanza del Wallet legge ``client_id``, ``request_uri`` e, se presente, ``request_uri_method`` dall'Authorization Request esterna prima di recuperare il Request Object. Il recupero è specificato nei Passaggi 9-11.
 
@@ -60,21 +74,25 @@ I dettagli di ogni passaggio mostrato nell'immagine precedente sono descritti di
 
 **Passaggi 1-2**: L'Utente richiede di accedere a una risorsa protetta della Relying Party.
 
-**Passaggio 3**: La Relying Party crea un valore *state* fresco, crittograficamente casuale e con entropia sufficiente, lo associa alla sessione dello user-agent (ad esempio, utilizzando un cookie HTTP protetto) e lo memorizza lato server con un tempo di scadenza breve. Quindi ispeziona lo user-agent per determinare se il flusso avviene sullo stesso dispositivo dello user-agent.
+**Passaggio 3**: La Relying Party crea un valore *state* fresco, crittograficamente casuale e con entropia sufficiente, lo associa alla sessione dello user-agent (ad esempio, utilizzando un cookie HTTP protetto) e lo memorizza lato server con un tempo di scadenza breve. Quindi determina la forma del flusso remoto usando il criterio di continuità di sessione sopra (Same Device, Same-Device Cross User-Agent o Cross Device).
 
 **Passaggi 4-7 (Authorization Request)**: La Relying Party invoca l'Istanza del Wallet e passa l'Authorization Request per riferimento.
 
-La Relying Party DEVE supportare i seguenti flussi remoti (:ref:`RPR-84 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`):
+La Relying Party DEVE supportare i seguenti flussi remoti (:ref:`RPR-84 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
 
-* **Same Device**: la Relying Party DEVE fornire un indirizzo HTTP all'Istanza del Wallet utilizzando un *redirect* (``302``) o un href HTML nella pagina web (:ref:`RPR-01 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
-* **Cross Device**: la Relying Party DEVE fornire un Codice QR che l'Utente inquadra con la fotocamera del proprio dispositivo oppure con l'Istanza del Wallet (:ref:`RPR-03 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
+Nel Flusso Same Device per la presentazione remota, la Relying Party DEVE fornire una pagina HTML con un href che trasporta l'URL dell'Authorization Request (:ref:`RPR-01 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
+Nel Flusso Same Device quando un unico user-agent dell'Istanza del Wallet è usato end-to-end, inclusa l'issuance OpenID4VCI, la Relying Party DEVE fornire l'URL dell'Authorization Request con un HTTP ``302``.
+Nel Flusso Same-Device Cross User-Agent, la Relying Party DOVREBBE fornire una pagina HTML con un pulsante href che trasporta l'URL dell'Authorization Request al posto di un Codice QR.
+Nel Flusso Same-Device Cross User-Agent, la Relying Party NON DOVREBBE usare un Codice QR.
+Nel Flusso Same-Device Cross User-Agent, quando quella pagina HTML è fornita, la pagina PUÒ ispezionare uno Status Endpoint se la Relying Party lo espone.
+Nel Flusso Cross Device, la Relying Party DEVE fornire un Codice QR che l'Utente inquadra con la fotocamera del proprio dispositivo oppure con l'Istanza del Wallet (:ref:`RPR-03 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
 
 La Relying Party DOVREBBE invocare l'Istanza del Wallet della Soluzione Wallet scelta dall'Utente.
 L'Utente DOVREBBE indicare la Soluzione Wallet sulla Selection Page descritta in :ref:`functionalities:Design dell'Esperienza Utente`.
 
 Quando la Selection Page è supportata, l'Utente seleziona la Soluzione Wallet. La Relying Party recupera quindi i metadata del Wallet come descritto in :ref:`wallet-metadata-retrieval:Flusso di Recupero dei Wallet Metadata`.
 
-Quando ``authorization_endpoint`` è presente nei metadata del Wallet e il suo valore è un URL HTTPS, quell'URL è un link universale. Il sistema operativo associa quell'URL all'Istanza del Wallet installata e avvia quell'Istanza del Wallet quando l'Utente lo apre. La Relying Party DOVREBBE inserire quell'URL nell'href HTML del flusso Same Device o nel Codice QR del flusso Cross Device.
+Quando ``authorization_endpoint`` è presente nei metadata del Wallet e il suo valore è un URL HTTPS, quell'URL è un link universale. Il sistema operativo associa quell'URL all'Istanza del Wallet installata e avvia quell'Istanza del Wallet quando l'Utente lo apre. La Relying Party DOVREBBE inserire quell'URL nell'href HTML del flusso Same Device o Same-Device Cross User-Agent, oppure nel Codice QR del flusso Cross Device.
 
 Quando ``authorization_endpoint`` è assente, oppure quando il suo valore non è un URL HTTPS, sul percorso EUDIW la Relying Party DEVE utilizzare ``eu-eaap://``.
 L'Istanza del Wallet DEVE supportare ``eu-eaap://`` per il proprio ``authorization_endpoint`` ([`ETSI TS 119 472-2`_] clausola 6.4.1, OIDFVP-HAIP-REDIRECTS-03).
@@ -84,7 +102,12 @@ Quando ``authorization_endpoint`` è assente, oppure quando il suo valore non è
 
 Quando la Relying Party non supporta la Selection Page, o quando il recupero dei metadata del Wallet non riesce, la Relying Party DEVE invocare l'Istanza del Wallet con lo schema richiesto sopra per quel percorso.
 
-La Relying Party fornisce allo user-agent una pagina JavaScript che ispeziona lo *state endpoint* e all'Istanza del Wallet un URL contenente l'Authorization Request. Il Request Object è passato solo per riferimento. L'URL DEVE contenere ``client_id`` e ``request_uri``. L'URL NON DEVE contenere ``request``, come dettagliato in `OPENID4VC-HAIP`_. 
+La Relying Party fornisce allo user-agent una pagina HTML che mostra il Codice QR o il pulsante href che punta all'URL dell'Authorization Request.
+Quella pagina PUÒ ispezionare uno Status Endpoint se la Relying Party lo espone, ad esempio tramite polling o push JavaScript.
+Lo Status Endpoint è opzionale, come specificato in :ref:`remote-flow:Status Endpoint`.
+Il Request Object è passato solo per riferimento.
+L'URL DEVE contenere ``client_id`` e ``request_uri``.
+L'URL NON DEVE contenere ``request``, come dettagliato in `OPENID4VC-HAIP`_.
 
   Nel **Flusso Cross Device**, l'URI dell'Authorization Request viene presentato attraverso un Codice QR mostrato all'Utente. L'Utente scansiona il Codice QR utilizzando l'Istanza del Wallet e recupera un URL.
   Di seguito è rappresentato un esempio non normativo di un Codice QR emesso dalla Relying Party.
@@ -114,15 +137,18 @@ La Relying Party fornisce allo user-agent una pagina JavaScript che ispeziona lo
 
   Un template HTML ufficiale e autoconsistente per questa pagina QR **Cross Device**—con header, footer, accessibilità, testi multilingua e payload dimostrativo configurabile—è disponibile nella sezione :ref:`official-resources:Componenti HTML` (**IT-Wallet Presentation QR Code Page**). È raggiungibile dalle card della **IT-Wallet Selection Page** nella stessa sezione.
 
-  Mentre, nel **Flusso Same Device**, la Relying Party risponde tramite HTTP Response Redirect (con codice di stato impostato a ``302``) o mostra all'utente una pagina html con un pulsante href (:ref:`WP_076–077 <wallet-credential-presentation-testcases>`).
+  Nel **Flusso Same Device**, la Relying Party mostra all'Utente una pagina HTML con un pulsante href che trasporta l'URL dell'Authorization Request (:ref:`WP_076–077 <wallet-credential-presentation-testcases>`).
+  L'Utente apre l'Istanza del Wallet attivando quell'href.
+  Nel **Flusso Same-Device Cross User-Agent**, la Relying Party dovrebbe mostrare lo stesso tipo di pulsante href al posto di un Codice QR.
+  Il completamento per Same-Device Cross User-Agent segue le regole Cross Device nei Passaggi 23-29.
 
     * Nel percorso EUDIW, l'URL usa ``client_id`` con il prefisso ``x509_hash``, l'invocazione ``eu-eaap://`` e ``request_uri``.
     * Nel percorso nazionale usa il prefisso ``openid_federation``.
 
   Di seguito è riportato un esempio non normativo per un Request Object by reference:
 
-  .. literalinclude:: ../../examples/shared/remote-flow-same-device.http
-     :language: http
+  .. literalinclude:: ../../examples/shared/remote-flow-same-device.html
+     :language: html
 
 
 **Passaggio 8**: L'Istanza del Wallet valuta la trust con la Relying Party usando esattamente il framework selezionato dal prefisso di ``client_id`` (:ref:`WP_078–080 <wallet-credential-presentation-testcases>`).
@@ -253,8 +279,9 @@ Se tutte le verifiche riescono, la Relying Party aggiorna la sessione dell'Utent
   Dopo aver ricevuto e convalidato la Authorization Response al Response Endpoint, la Relying Party restituisce all'Istanza del Wallet un codice di stato HTTP 200 OK.
   Nel Flusso Same Device, la Relying Party DEVE includere il parametro ``redirect_uri`` nella risposta all'Istanza del Wallet (:ref:`RPR-83 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
   Dopo aver ricevuto il ``redirect_uri``, l'Istanza del Wallet DEVE eseguire un reindirizzamento all'URL specificato dal ``redirect_uri``.
-  Nel Flusso Cross Device, la risposta non contiene ``redirect_uri``.
-  L'Istanza del Wallet non esegue il reindirizzamento.
+  Nel Flusso Cross Device, la risposta NON DEVE contenere ``redirect_uri``.
+  Nel Flusso Same-Device Cross User-Agent, la risposta NON DEVE contenere ``redirect_uri``.
+  In quei flussi, l'Istanza del Wallet NON DEVE eseguire il reindirizzamento.
 
   Di seguito è riportato un esempio non normativo della risposta nel Flusso Same Device.
 
@@ -268,14 +295,22 @@ Se tutte le verifiche riescono, la Relying Party aggiorna la sessione dell'Utent
   .. literalinclude:: ../../examples/shared/remote-flow-9.http
      :language: http
 
-  Quando l'Istanza del Wallet ha fornito la presentazione all'endpoint **response_uri** della Relying Partye, nel Flusso Same Device, lo user-agent è ritornato correttamente tramite ``redirect_uri`` all'interno della stessa sessione utente, e l'autenticazione dell'Utente ha avuto successo. La Relying Party aggiorna il cookie di sessione consentendo all'user-agent di accedere alla risorsa protetta. Viene fornito un URL di reindirizzamento che trasporta la posizione in cui l'user-agent deve navigare.
-  Di seguito è riportato un esempio non normativo della risposta con il redirect_uri dalla Relying Party all'user-agent.
+  Quando l'Istanza del Wallet ha fornito la presentazione all'endpoint ``response_uri`` della Relying Party, l'autenticazione riesce in una delle condizioni seguenti.
+  Nel Flusso Same Device, lo user-agent è ritornato tramite ``redirect_uri`` all'interno della stessa sessione utente.
+  Nel Flusso Cross Device o nel Flusso Same-Device Cross User-Agent, lo user-agent iniziale ha proseguito dopo il completamento della presentazione, ad esempio tramite uno Status Endpoint se esposto, un refresh della pagina, oppure un'altra UX controllata dalla Relying Party.
+  La Relying Party aggiorna il cookie di sessione consentendo all'user-agent di accedere alla risorsa protetta.
+  Un URL di reindirizzamento trasporta la posizione in cui l'user-agent deve navigare.
+  Di seguito è riportato un esempio non normativo di un ``redirect_uri`` restituito all'user-agent.
+  Quella risposta può applicarsi al callback Wallet Same Device oppure a una risposta dello Status Endpoint quando quell'endpoint è esposto.
 
   .. literalinclude:: ../../examples/shared/remote-flow-10.http
      :language: http
 
-**Passaggi 28-29**: Nel Flusso Same Device, lo user-agent viene reindirizzato al ``redirect_uri`` per continuare la navigazione con la risorsa protetta resa disponibile all'Utente (:ref:`WP_094 <wallet-credential-presentation-testcases>`). La Relying Party DEVE considerare la transazione completata solo se il reindirizzamento di ritorno viene ricevuto nella stessa sessione utente in cui il flusso è stato avviato. In caso contrario, la Relying Party DEVE rifiutare la presentazione.
-Nel Flusso Cross Device, il completamento non dipende da quel reindirizzamento.
+**Passaggi 28-29**: Nel Flusso Same Device, lo user-agent viene reindirizzato al ``redirect_uri`` per continuare la navigazione con la risorsa protetta resa disponibile all'Utente (:ref:`WP_094 <wallet-credential-presentation-testcases>`).
+La Relying Party DEVE considerare la transazione completata solo se il reindirizzamento di ritorno viene ricevuto nella stessa sessione utente in cui il flusso è stato avviato.
+In caso contrario, la Relying Party DEVE rifiutare la presentazione.
+Nel Flusso Cross Device e nel Flusso Same-Device Cross User-Agent, il completamento non dipende da un ``redirect_uri`` guidato dal Wallet.
+Lo user-agent iniziale prosegue sotto il controllo della Relying Party, opzionalmente usando uno Status Endpoint.
 
 .. note::
     Durante ciascuna transazione di presentazione di Credenziali eseguita tramite il flusso remoto, l'Istanza del Wallet DEVE creare e mantenere un corrispondente record di transazione nel registro delle transazioni (vedere :ref:`wallet-instance-dashboard:Dashboard dell’Istanza del Wallet e Registrazione delle Transazioni`).
@@ -477,7 +512,7 @@ I parametri del payload JWT sono descritti qui:
       L'array NON DEVE contenere ``credential_ids`` [`ETSI TS 119 472-2`_].
       Questi oggetti non sono richiesti per ``openid_federation``, i cui dati equivalenti di autorizzazione e trasparenza provengono dal Trust Mark di registrazione validato (vedi :ref:`trust-evaluation:Metadata Retrieval and Validation`).
   * - **response_mode**
-    - OBBLIGATORIO. DEVE essere impostato su ``direct_post.jwt`` sia nel Flusso Same Device sia nel Flusso Cross Device (:ref:`RPR-90 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
+    - OBBLIGATORIO. DEVE essere impostato su ``direct_post.jwt`` nei flussi Same Device, Same-Device Cross User-Agent e Cross Device (:ref:`RPR-90 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`).
   * - **dcql_query**
     - OBBLIGATORIO. Oggetto che rappresenta una richiesta di presentazione di Credenziali, secondo il linguaggio di query DCQL definito nella Sezione 6 di `OpenID4VP`_.
   * - **transaction_data**
@@ -656,11 +691,21 @@ Risposta della Relying Party
 
 Come definito nella Sezione 8.2. (*Response mode* "direct_post") della specifica `OpenID4VP`_, se l'Endpoint di Risposta della Relaying Party ha elaborato con successo la *Authorization Response* o la *Error Response* fornita dall'Istanza del Wallet, DEVE rispondere con un codice di stato HTTP 200 con ``Content-Type`` di ``application/json`` e un JSON Object nel corpo della risposta.
 
-Nel **Flusso Same Device** basato su reindirizzamento, la Relying Party DEVE aggiungere il parametro ``redirect_uri`` all'oggetto JSON nel corpo della risposta. Dopo aver ricevuto il ``redirect_uri``, l'Istanza del Wallet DEVE eseguire un reindirizzamento all'URL specificato dal ``redirect_uri``. La Relying Party DEVE rifiutare un ``redirect_uri`` assente. La Relying Party DEVE rifiutare un ritorno in una sessione utente iniziale diversa.
-Questo reindirizzamento consente alla Relying Party di riprendere l'interazione con l'Utente sul dispositivo che ha avviato il flusso, dopo che l'Istanza del Wallet ha trasmesso la Authorization Response al ``response_uri`` designato.
+In ogni Flusso Same Device riuscito, la Relying Party DEVE aggiungere il parametro ``redirect_uri`` all'oggetto JSON nel corpo della risposta.
+Dopo aver ricevuto il ``redirect_uri``, l'Istanza del Wallet DEVE eseguire un reindirizzamento all'URL specificato dal ``redirect_uri``.
+La Relying Party DEVE rifiutare un ``redirect_uri`` assente.
+La Relying Party DEVE rifiutare un ritorno in una sessione utente iniziale diversa.
+Questo reindirizzamento consente alla Relying Party di riprendere l'interazione con l'Utente nella sessione user-agent iniziale dopo che l'Istanza del Wallet ha trasmesso la Authorization Response al ``response_uri`` designato.
 
-La Relying Party DEVE includere un codice di risposta all'interno del ``redirect_uri``. Il codice di risposta è un numero fresco, crittograficamente casuale utilizzato per garantire che solo il ricevitore del reindirizzamento possa recuperare ed elaborare la Authorization Response. Il numero potrebbe essere aggiunto come componente del path, come parametro o come frammento all'URL. È RACCOMANDATO utilizzare un valore casuale crittografico di 128 bit o più al momento della scrittura di questa specifica.
-Anche se un avversario riesce a rubare il valore casuale utilizzato nella richiesta allo Status Endpoint, il suo user-agent verrebbe rifiutato a causa del cookie mancante nella richiesta.
+Nel Flusso Cross Device, la Relying Party NON DEVE includere ``redirect_uri`` in quell'oggetto JSON.
+Nel Flusso Same-Device Cross User-Agent, la Relying Party NON DEVE includere ``redirect_uri`` in quell'oggetto JSON.
+Quei flussi completano sullo user-agent iniziale sotto il controllo della Relying Party.
+
+Quando ``redirect_uri`` è presente, la Relying Party DEVE includere un codice di risposta all'interno del ``redirect_uri``.
+Il codice di risposta è un numero fresco, crittograficamente casuale utilizzato per garantire che solo il ricevitore del reindirizzamento possa recuperare ed elaborare la Authorization Response.
+Il numero potrebbe essere aggiunto come componente del path, come parametro o come frammento all'URL.
+È RACCOMANDATO utilizzare un valore casuale crittografico di 128 bit o più al momento della scrittura di questa specifica.
+Anche se un avversario ruba il valore casuale utilizzato nella richiesta allo Status Endpoint, quello user-agent viene rifiutato a causa del cookie di sessione mancante.
 
 .. warning::
   Il parametro ``redirect_uri`` è soggetto a :ref:`endpoint-mix-up-protection` (:ref:`WP_094a <wallet-credential-presentation-testcases>`).
@@ -725,7 +770,12 @@ Di seguito ci sono due esempi di risposte HTTP che utilizzano ``application/json
 Status Endpoint
 ^^^^^^^^^^^^^^^
 
-Questa specifica introduce lo Status Endpoint della Relying Party per le implementazioni che scelgono di utilizzarlo. Questo Endpoint è una funzionalità di sicurezza interna dell'implementazione e non è richiesto per l'interoperabilità.
+Questa specifica introduce lo Status Endpoint della Relying Party per le implementazioni che scelgono di utilizzarlo.
+Lo Status Endpoint è OPZIONALE.
+Lo Status Endpoint è una funzionalità interna dell'implementazione della Relying Party e non è richiesto per l'interoperabilità con l'Istanza del Wallet.
+
+Quando esposto, lo Status Endpoint è utile per i flussi Cross Device e Same-Device Cross User-Agent, in cui l'Istanza del Wallet non restituisce ``redirect_uri`` allo user-agent iniziale.
+Nel Flusso Same Device, il completamento usa ``redirect_uri`` guidato dal Wallet.
 
 Quando la Relying Party espone lo Status Endpoint, il controllo della sessione PUÒ essere implementato sotto forma di codice JavaScript, all'interno della pagina che mostra il Codice QR o il pulsante href che punta all'URL di richiesta.
 Il codice JavaScript fa sì che l'user-agent controlli lo Status Endpoint utilizzando una strategia di polling (in secondi) o una strategia push (ad esempio, WebSocket).

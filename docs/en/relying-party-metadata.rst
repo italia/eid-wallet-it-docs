@@ -26,8 +26,8 @@ The *openid_credential_verifier* metadata MUST contain the *client_metadata*, as
      - JSON Array of ``request_uri`` endpoint URLs that are pre-registered by the RP. Each value is the full HTTPS URL that the Authorization Request uses as ``request_uri``. These URLs MUST use the *https* scheme. See Section 2 of [`OpenID Connect Registration 1.0`_]. National-path comparison is specified in :ref:`endpoint-mix-up-protection`.
    * - **response_uris**
      - JSON Array of response URI strings to which the Wallet Instance MUST send the Authorization Response using an HTTP POST request as defined by the Response Mode ``direct_post`` and ``direct_post.jwt`` (see `OpenID4VP`_ Sections 6.2 and 6.3).
-   * - **redirect_uris**
-     - JSON Array of redirect URI strings for National ``openid_federation`` same-device endpoint binding. The Wallet Instance MUST validate a redirect URI against this value in the National path.
+  * - **redirect_uris**
+    - JSON Array of redirect URI strings attested for Same Device completion. The Wallet Instance MUST validate a ``redirect_uri`` returned after ``direct_post.jwt`` against this value on the National ``openid_federation`` path. Same-Device Cross User-Agent and Cross Device MUST NOT return ``redirect_uri`` to the Wallet Instance.
    * - **encrypted_response_enc_values_supported**
      - JSON array of content encryption algorithms ("enc") the Verifier supports for encrypting the authorization response when using response mode ``direct_post.jwt``. The Verifier MUST support both ``A128GCM`` and ``A256GCM``. See `ETSI TS 119 472-2`_ and `OpenID4VP`_ Sections 5.1 and 8.3.1.
    * - **vp_formats_supported**
@@ -37,5 +37,5 @@ The *openid_credential_verifier* metadata MUST contain the *client_metadata*, as
 
 
 .. note::
-  The parameter **response_uris** is introduced in this specification.
+  The parameters **response_uris** and **redirect_uris** are introduced in this specification for remote presentation endpoint binding.
   The Wallet Instance requests deletion of personal data through the Relying Party support contact, as specified in :ref:`user-attribute-deletion:User's Attributes Deletion` and in `EUDI-TS 7`_.
