@@ -426,22 +426,22 @@ Di seguito è riportato un esempio non normativo di una risposta di successo con
   HTTP/1.1 204 No Content
 
 .. note::
-   Nel sistema della Fonte Autentica talvolta sono disponibili molteplici set di dati pertanto l'Utente potrebbe essere interessato a ottenere più di una Credenziale. In questi casi, L'Issuance flow rimane lo stesso descritto in :ref:`credential-issuance-low-level:Flussi Dettagliati per l'Emissione di Attestati Elettronici`. Nella Token Response (**Passo 11**), il Fornitore di Credenziali genera un identificativo univoco (``credential_identifier``) per ciascun set di dati fornito nel parametro ``AttributeClaims`` del servizio PDND :ref:`authentic-source-endpoint:Get Attribute Claims`. Pertanto, l'array ``credential_identifiers`` fornito nel parametro ``authorization_details`` contiene gli identificativi di ciascun set di dati. Successivamente, il Wallet invia una Credential Request (**Passo 16**) per ciascun identificativo, ottenendo più Credenziali distinte che vengono mostrate individualmente all'Utente per la loro accettazione. Infine, il Fornitore di Credenziali viene informato dal Wallet dell'esito tramite il :ref:`credential-issuance-endpoint:Notification Endpoint` (:ref:`WP_057 <wallet-credential-issuance-testcases>`).
+   Nel sistema della Fonte Autentica talvolta sono disponibili molteplici set di dati pertanto l'Utente potrebbe essere interessato a ottenere più di una Credenziale. In questi casi, L'Issuance flow rimane lo stesso descritto in :ref:`credential-issuance-low-level:Flussi Dettagliati per l'Emissione di Attestati Elettronici`. Nella Token Response (**Passo 11**), il Fornitore di Credenziali genera un identificativo univoco (``credential_identifier``) per ciascun set di dati fornito nel parametro ``AttributeClaims`` del servizio PDND :ref:`authentic-source-endpoint:Get Attribute Claims`. Pertanto, l'array ``credential_identifiers`` fornito nel parametro ``authorization_details`` contiene gli identificativi di ciascun set di dati. Successivamente, il Wallet invia una Credential Request (**Passo 16**) per ciascun identificativo, ottenendo più Credenziali distinte che vengono mostrate individualmente all'Utente per la loro accettazione. Infine, il Fornitore di Credenziali viene informato dal Wallet dell'esito tramite il :ref:`credential-issuance-endpoint:Notification Endpoint` (:ref:`WP_064 <wallet-credential-issuance-testcases>`).
 
 
 .. note::
-  Per gli Attestati Elettronici emessi in batch, il ``notification_id`` si riferisce a tutti gli attestati emessi in batch. La Notification Response (ad esempio ``credential_accepted`` o ``credential_stored``) si applica pertanto a tutti gli attestati contenuti nel batch. Qualsiasi errore parziale viene trattato come errore dell'intero batch.
+  Per gli Attestati Elettronici emessi in batch, il ``notification_id`` si riferisce a tutti gli attestati emessi in batch. La Notification Response (``credential_accepted``) si applica pertanto a tutti gli attestati contenuti nel batch. Qualsiasi errore parziale viene trattato come errore dell'intero batch.
 
 
 Refresh Token Flow
 ------------------
 
-Per utilizzare gli Endpoint Deferred, Credential Request e Notification, l'Istanza del Wallet DEVE presentare un Access Token DPoP valido al Credential Issuer. Quando questi endpoint sono utilizzati nel Deferred Flow, per la riemissione o la notifica dell'eliminazione di un Attestato Elettronico, l'Access Token potrebbe scadere. L'Access Token è progettato per avere una breve durata, e queste azioni POSSONO verificarsi giorni dopo (:ref:`WP_066b <wallet-credential-issuance-testcases>`). Per affrontare questo problema, la specifica RACCOMANDA l'uso dei Refresh Token.
+Per utilizzare gli Endpoint Deferred, Credential Request e Notification, l'Istanza del Wallet DEVE presentare un Access Token DPoP valido al Credential Issuer. Quando questi endpoint sono utilizzati nel Deferred Flow o per la riemissione di un Attestato Elettronico, l'Access Token potrebbe scadere. L'Access Token è progettato per avere una breve durata, e queste azioni POSSONO verificarsi giorni dopo (:ref:`WP_066b <wallet-credential-issuance-testcases>`). Per affrontare questo problema, la specifica RACCOMANDA l'uso dei Refresh Token.
 
 Un Access Token ottenuto come risultato di un Refresh Token Flow DEVE essere limitato ai seguenti endpoint.
 
   - Il Deferred Endpoint, per ottenere un nuovo Attestato Elettronico dopo il tempo impostato nel parametro ``interval`` o quando l'Attestato Elettronico viene notificato come pronto per essere emesso (:ref:`WP_066 <wallet-credential-issuance-testcases>`).
-  - Il Notification Endpoint, per notificare l'eliminazione di un Attestato Elettronico al Credential Issuer.
+  - Il Notification Endpoint, per notificare l'esito di emissione (``credential_accepted``, ``credential_deleted``, ``credential_failure``) al Credential Issuer.
   - Il Credential Endpoint, per aggiornare un Attestato Elettronico che è già presente nell'Istanza del Wallet (chiamato anche riemissione dell'Attestato Elettronico, vedi sezione :ref:`credential-issuance-low-level:Re-issuance Flow`).
 
 Per mitigare l'impatto di un Refresh Token rubato, i Refresh Token DEVONO essere DPoP. Questi aspetti sono dettagliati e discussi nella Sezione :ref:`credential-issuance-low-level:Considerazioni di Sicurezza`.
@@ -462,7 +462,7 @@ La figura seguente mostra come ottenere un nuovo Access Token DPoP dal Token End
 ..     Refresh Token Flow
 
 .. note::
-  L'aggiornamento di un Token può essere attivato da diverse azioni (ad esempio, l'eliminazione di un Attestato Elettronico da parte dell'Utente). In ogni caso, si suppone che le Istanze del Wallet siano in esecuzione e che il relativo materiale crittografico sia sbloccato.
+  L'aggiornamento di un Token può essere attivato da diverse azioni (ad esempio, l'emissione differita o la riemissione di un Attestato Elettronico). In ogni caso, si suppone che le Istanze del Wallet siano in esecuzione e che il relativo materiale crittografico sia sbloccato.
 
 **Passo 1**: L'Istanza del Wallet DEVE creare un nuovo JWT di `DPoP proof` e una nuova prova di possesso dell'Attestato di Unità di Wallet per la richiesta di token del Credential Issuer (:ref:`WP_068a <wallet-credential-issuance-testcases>`).
 

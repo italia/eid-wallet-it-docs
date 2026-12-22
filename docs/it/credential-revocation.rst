@@ -115,9 +115,9 @@ Ciascuna degli Attestati Elettronici emessi in batch, entra immediatamente nel p
 Gestione del Ciclo di Vita degli Attestati Elettronici
 ------------------------------------------------------
 
-Mentre la :numref:`fig_DigitalCredential_States` mostra i diversi stati che un Attestato Elettronico può acquisire durante il suo ciclo di vita,
-la :numref:`fig_DigitalCredential_Lifecycle` mostra il punto di vista delle Istanze del Wallet e dei Fornitori di Attestati Elettronici nella gestione del ciclo di vita degli Attestati Elettronici
-e l'effetto sul loro storage locale.
+La :numref:`fig_DigitalCredential_States` mostra i diversi stati che un Attestato Elettronico può acquisire durante il suo ciclo di vita.
+La :numref:`fig_DigitalCredential_Lifecycle` mostra il punto di vista delle Istanze del Wallet e dei Fornitori di Attestati Elettronici nella gestione del ciclo di vita degli Attestati Elettronici.
+Quella figura mostra anche l'effetto sul loro storage locale.
 
 .. _fig_DigitalCredential_Lifecycle:
 .. plantuml:: plantuml/credential-lifecycle.puml
@@ -163,7 +163,6 @@ Entità Coinvolte
 
 Il Fornitore di Attestati Elettronici DEVE gestire direttamente lo stato di validità degli Attestati Elettronici che ha emesso. Altri attori POSSONO attivare il processo di revoca/sospensione dell'Attestato Elettronico.
 
-  - Gli Utenti, attraverso la loro Istanza del Wallet.
   - Gli Utenti, attraverso il servizio web fornito dal Fornitore di Attestati Elettronici.
   - La Fonte Autentica, quando gli attributi dell'Attestato Elettronico vengono aggiornati o cambiano stato di validità.
   - Il Fornitore di Wallet, quando revoca un'Istanza del Wallet.
@@ -176,7 +175,7 @@ La seguente figura mostra un diagramma delle relazioni tra entità relative al f
 .. plantuml:: plantuml/credential-revocation-entities.puml
     :width: 99%
     :alt: La figura illustra le Entità coinvolte nel Flusso di Revoca degli Attestati Elettronici.
-    :caption: `Entità coinvolte nel Flusso di Revoca degli Attestati Elettronici. <https://www.plantuml.com/plantuml/svg/RPJDZjCm4CVlUOgX5ne9QIzxH6ZPR1150gfs4U8KkV5GHgHsv8-KW7XtngcJXhYLAjUJcVd_vYDzi4uOvqyDbCgH8xH0gjDDXv9_G65G8ZyG3UomqxLmf1MyQ_GvUq6gRhn4U5tStnNtLQ5FhLRi_2RBtc-Uoch_NExApy_VjkKwpx8j6glLsbiqhs3rXOyLduDe3_giI1r1qf4SIzMJgbrnwAFsIWhJhy-YQT1LjhSEJnpzTRZ3VhYlSlYJ0NycaD6V51UfQhn6RA8b88JlHw744Iq4kfSMdY97CUUudRirkYF9DOsfjz4mfevt2mjf44h26G_0aXtL61J-PjbLG7Zt8uZNbTNU3FHlHnFi1rEY4TeAmZb31-_uxZHm16oizMW6nLEiD9WxqP0CxMSYvmF0f5wLlou4sj1lbDL1opu0J9PfNKQ6lMz38LQR_d5m_k0brM5nOf1ZsqRYPU1Jb_9voJHmSh9huoFxg3BSx7-LfCCQ7iV1s6MFPt9ntQhhkh52ccxKBhHoWfITDpWefMtCiXqsSTMNUmAhy2BzH5YkOfu6pHRt2Tc0SwgvVspSbFj64Va5Ai59fMxpsIYO-4_QdxIZx_sjUSW0Jrg552b3cc8X3MRwwubb92z7ccCs9DzA4SurJyhpgSroPdaaIpP-cNN3OCUmqxMZxhB_aIXwfZirTVHkxssBIdB40n_-rFm3>`_
+    :caption: `Entità coinvolte nel Flusso di Revoca degli Attestati Elettronici. <https://www.plantuml.com/plantuml/svg/RLHDZzCm4BtdLmovq4X8UzaZGikcGGG9g9f5Q4-H6vjYaTYHFr82uhypTfmq6xTIvSvuPjwRbvS-Q4EKiLqBXJ3SSAQ1Yq6s0wFu0tB5ACCBqiAH3R8XXai17rfvILvnqRIMCdYRtz_bztKkkruAB7wN91_BVL5NJyMn-FhqV2XsMP8ScD9IxAncwWsat_18yVIW8yYBuE8Cb9-vGQXcGTKfjZvAAoXHu-v2sfQPMe_Qi0wxl_iOAX-d6VnD03yBaRcU2rnIDEpQKOQCe-2-duaWPrpTiNkjOHzuv2zut9pTApbmYZlDemyXCOyEiOODD111uS9EW903RvX3-9SaLm1YpKy7tjHQMkNPlvzJKFbKXE5a1MACuYThC3OIi0DAhQsxGCGkREhI0savTV8Z8sCTWGMzBdvF3AJYVnYjJvAEWS2KMUmoSwXixnRHKesFllYJfRnnnWbD1dEbbnCH5vMozShSyyHXAzjDt6SK7-aNcyGFor_tioORZLTmmMxrrMw848-RiNCf344lhGLsIB6CIN9aRR3wrYUGkXVf5zlw0TkYffLnzmmJRCrgNRy85sRVM2ARI4LqOgZR_7G0Z0Ois5-auJ_6oETg-T-OESJEtivOAMnxIjovGvdTevTgAtWMc4LstKujaTZP6R8nV9ZC6nY5ofk6cEIugwpkcQ3OyO27xTh_>`_
 
 
 .. .. Figure:: ../../images/entity-involved-credential-revocation.svg
@@ -193,7 +192,6 @@ Flussi di Aggiornamento dello Stato
 Questa sezione descrive i principali flussi per la gestione degli Aggiornamenti di Stato degli Attestati Elettronici da parte del Fornitore di Attestati Elettronici, in particolare l'Aggiornamento di Stato:
 
   - relativo all'Utente.
-  - attivato da un'Istanza del Wallet.
   - attivato da un Fornitore di Wallet.
   - attivato da una Fonte Autentica.
 
@@ -203,19 +201,21 @@ Questa sezione descrive i principali flussi per la gestione degli Aggiornamenti 
 Aggiornamento dello Stato relativo all'Utente
 """""""""""""""""""""""""""""""""""""""""""""
 
-Gli Utenti POSSONO modificare lo stato di validità del loro Attestato Elettronico:
+Gli Utenti POSSONO modificare lo stato di validità dei propri Attestati Elettronici tramite i canali messi a disposizione dal Fornitore di Attestati Elettronici, come il portale web del Fornitore di Attestati Elettronici. L'eliminazione di un Attestato Elettronico dall'Istanza del Wallet non ne modifica lo stato di validità, come specificato in :ref:`credential-revocation:Eliminazione di un Attestato Elettronico da parte dell'Utente`.
 
-  1. Eliminando l'Attestato Elettronico dalla propria Istanza del Wallet: l'Istanza del Wallet DOVREBBE proporre all'Utente un prompt per notificare opzionalmente al Fornitore di Attestati Elettronici il desiderio da parte dell'Utente di richiedere la revoca della Credenziale. Quando l'Utente utilizza questa funzionalità, la notifica da inviare al Fornitore di Attestati Elettronici DEVE utilizzare il Notification Endpoint messo a disposizione dal Fornitore di Attestati Elettronici, come descritto nella Sezione :ref:`credential-revocation:Aggiornamento dello Stato da parte dell'Istanza del Wallet`.
-  2. Utilizzando il portale web del Fornitore di Attestati Elettronici:
+Quando gli Utenti utilizzano il portale web del Fornitore di Attestati Elettronici:
 
-    a. Gli Utenti POSSONO accedere ad un'area sicura con almeno lo stesso Livello di Garanzia utilizzato durante la fase di emissione.
-    b. Il Fornitore di Attestati Elettronici DEVE consentire agli Utenti di:
+  a. Gli Utenti POSSONO accedere ad un'area sicura con almeno lo stesso Livello di Garanzia utilizzato durante la fase di emissione.
+  b. Il Fornitore di Attestati Elettronici DEVE consentire agli Utenti di:
 
-      - Visualizzare tutti i loro Attestati Elettronici contenuti nel database del Fornitore di Attestati Elettronici.
-      - Verificare l'autenticità dei dati.
-      - Visualizzare e aggiornare lo stato di validità (revocare i loro Attestati Elettronici e, se supportato dal Fornitore di Attestati Elettronici, sospenderle).
+    - Visualizzare tutti i loro Attestati Elettronici contenuti nel database del Fornitore di Attestati Elettronici.
+    - Verificare l'autenticità dei dati.
+    - Visualizzare e aggiornare lo stato di validità (revocare i loro Attestati Elettronici e, se supportato dal Fornitore di Attestati Elettronici, sospenderli).
 
-Inoltre, quando gli Utenti rilevano dati non corretti in un Attestato Elettronico rilasciato, l'Istanza del Wallet DOVREBBE avviare una richiesta di correzione dati tramite il Notification Endpoint come specificato in :ref:`credential-issuance-endpoint:Correzione dati usando credential_failure`. A seguito della conferma della discrepanza, il Fornitore di Attestati Elettronici DOVREBBE seguire il :ref:`credential-issuance-low-level:Re-Issuance Flow`.
+Quando l'Attestato Elettronico revocato è il PID/IT-Wallet ID, il Fornitore di Attestati Elettronici DEVE inviare una notifica di questo evento all'Utente entro 24 ore.
+Per qualsiasi altro Attestato Elettronico diverso dal PID/IT-Wallet ID, il Fornitore di Attestati Elettronici DOVREBBE inviare una notifica di questo evento all'Utente. La notifica all'Utente PUÒ essere implementata in diversi modi, ad esempio utilizzando l'indirizzo email dell'Utente, il numero di telefono o qualsiasi altro canale di comunicazione verificato e sicuro. La notifica all'Utente DEVE includere anche tutte le informazioni sullo stato di revoca dell'Attestato Elettronico. Il metodo utilizzato per la notifica all'Utente è fuori dallo scopo del presente profilo tecnico di implementazione. Quando la revoca avviene, il Fornitore di Attestati Elettronici DEVE aggiornare di conseguenza lo stato dell'Attestato Elettronico.
+
+Quando gli Utenti rilevano dati non corretti in un Attestato Elettronico memorizzato nell'Istanza del Wallet, ne richiedono la correzione tramite il canale di assistenza ufficiale.
 
 .. note::
   Se l'Utente attiva un'altra Istanza del Wallet dello stesso Fornitore di Wallet e utilizzando la stessa Soluzione di Wallet e ottiene un nuovo PID/IT-Wallet ID, il precedente PID/IT-Wallet ID DEVE essere revocato. In caso di revoca del PID la precedente Istanza del Wallet DEVE passare allo stato operativo.
@@ -226,17 +226,16 @@ La morte dell'Utente comporta una modifica dello stato di validità degli attrib
 .. note::
   Le versioni future della presente specifica tecnica definiranno come le informazioni verso i Fornitori di (Q)EAA vengono propagate, in accordo alla normativa nazionale. Inoltre, saranno definite procedure automatizzate per la revoca degli Attestati dovuta ad attività illecite.
 
-Aggiornamento dello Stato da parte dell'Istanza del Wallet
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+Eliminazione di un Attestato Elettronico da parte dell'Utente
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-Quando l'Utente elimina un Attestato Elettronico dall'Istanza del Wallet, per impostazione predefinita l'Istanza del Wallet NON DEVE notificare questo evento al Fornitore di Attestati Elettronici. L'eliminazione dall'Istanza del Wallet rimuove solo la copia locale e non modifica lo stato di validità presso il Fornitore di Attestati Elettronici.
+Quando l'Utente elimina un Attestato Elettronico dall'Istanza del Wallet, l'eliminazione rimuove l'Attestato Elettronico solo dal dispositivo dell'Utente. L'eliminazione non modifica lo stato di validità dell'Attestato Elettronico presso il Fornitore di Attestati Elettronici. Un Attestato Elettronico valido resta valido fino alla sua scadenza o fino a quando il Fornitore di Attestati Elettronici non ne modifica lo stato.
 
-L'Istanza del Wallet PUÒ informare l'Utente, prima dell'eliminazione, che l'eliminazione è un'azione locale e non implica la revoca presso il Fornitore di Attestati Elettronici,. L'Istanza del Wallet PUÒ implementare, con il consenso esplicito dell’Utente al momento dell’eliminazione, una funzionalità di notifica per informare il Fornitore di Attestati Elettronici dell’intenzione dell’Utente di revocare l’Attestato Elettronico.
+L'Istanza del Wallet NON DEVE notificare l'eliminazione al Fornitore di Attestati Elettronici. Il Notification Endpoint veicola esclusivamente l'esito dell'emissione, come specificato in :ref:`credential-issuance-endpoint:Notification Endpoint`.
 
-Se l'Utente desidera che il Fornitore di Attestati Elettronici revochi un Attestato Elettronico, l'Utente DOVREBBE confermare esplicitamente tale intenzione tramite il prompt di eliminazione dell’Istanza del Wallet (quando disponibile). L'Istanza del Wallet DEVE notificare il Fornitore di Attestati Elettronici. In alternativa, l'Utente PUÒ utilizzare il portale web del Fornitore di Attestati Elettronici o altri canali messi a disposizione.
+Prima dell'eliminazione, l'Istanza del Wallet PUÒ informare l'Utente che l'eliminazione è un'azione locale e che l'Attestato Elettronico resta valido presso il Fornitore di Attestati Elettronici. L'Istanza del Wallet PUÒ inoltre informare l'Utente che la revoca può essere richiesta tramite i canali messi a disposizione dal Fornitore di Attestati Elettronici, come specificato in :ref:`credential-revocation:Aggiornamento dello Stato relativo all'Utente`.
 
-Quando l'Attestato Elettronico revocato è il PID/IT-Wallet ID, il Fornitore di Attestati Elettronici DEVE inviare una notifica di questo evento all'Utente entro 24 ore.
-Per qualsiasi altro Attestato Elettronico diverso dal PID/IT-Wallet ID, il Fornitore di Attestati Elettronici DOVREBBE inviare una notifica di questo evento all'Utente. La notifica all'Utente PUÒ essere implementata in diversi modi, ad esempio utilizzando l'indirizzo email dell'Utente, il numero di telefono o qualsiasi altro canale di comunicazione verificato e sicuro. La notifica all'Utente DEVE includere anche tutte le informazioni sullo stato di revoca dell'Attestato Elettronico. Il metodo utilizzato per la notifica all'Utente è fuori dallo scopo del presente profilo tecnico di implementazione. Quando la revoca avviene, il Fornitore di Attestati Elettronici DEVE aggiornare di conseguenza lo stato dell'Attestato Elettronico. Quando la Notification Response inviata dal Fornitore di Attestati Elettronici viene ricevuta con successo dall'Istanza del Wallet, l'Istanza del Wallet DEVE eliminare l'Attestato Elettronico.
+Se l'Utente desidera che l'Attestato Elettronico sia revocato, l'Utente ne richiede la revoca tramite tali canali. Per il PID, il PID Provider DEVE revocare il PID su richiesta esplicita dell'Utente, ai sensi dell'Articolo 5(4)(a) di [`EU_2024/2977`_].
 
 Aggiornamento dello Stato da parte dei Fornitori di Wallet
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -288,10 +287,10 @@ Gestione del ciclo di vita delle Credenziali in batch
 
 Quando più Attestati Elettronici vengono emessi insieme in un singolo batch, il loro ciclo di vita rimane completamente granulare:
 
-  * **Trigger raggruppati, aggiornamenti indipendenti**: indipendentemente dall'attore che ha innescato la variazione di stato del batch (ad esempio, la Wallet Instance tramite il Notification Endpoint con ``event=credential_deleted``, un Wallet Provider tramite l'aggiornamento della Status List della Wallet Instance e Key Attestations) l'aggiornamento viene gestito come una o più modifiche di stato separate. Il Fornitore di Attestati Elettronici aggiorna lo stato di ciascun Attestato Elettronico singolarmente (ad esempio, impostando il bit della status-list su ``INVALID`` o ``SUSPENDED``). Un'Istanza del Wallet NON DEVE attivare aggiornamenti di stato del batch quando l'Utente elimina Attestati Elettronici localmente. In fase di eliminazione, l’Istanza del Wallet PUÒ, con il consenso esplicito dell’Utente, notificare al Fornitore di Attestati Elettronici l’intenzione dell’Utente di revocare gli Attestati Elettronici interessati.
+  * **Trigger raggruppati, aggiornamenti indipendenti**: ogni aggiornamento di stato del batch è gestito come modifiche separate. L'attore che lo attiva può essere, ad esempio, un Wallet Provider tramite l'aggiornamento della Status List della Wallet Instance e Key Attestations. Il Fornitore di Attestati Elettronici aggiorna lo stato di ciascun Attestato Elettronico singolarmente (ad esempio, impostando il bit della status-list su ``INVALID`` o ``SUSPENDED``). L'eliminazione locale di Attestati Elettronici da parte dell'Utente non attiva aggiornamenti di stato del batch, come specificato in :ref:`credential-revocation:Eliminazione di un Attestato Elettronico da parte dell'Utente`.
 
 .. note::
-  Poiché l'interfaccia utente del Wallet in genere visualizza un batch come un singolo Attestato Elettronico (ad esempio, con 3 utilizzi rimanenti), un'eliminazione da parte dell'utente rimuove l'intero batch localmente. Per impostazione predefinita non richiede la revoca presso il Fornitore di Attestati Elettronici. L’Istanza del Wallet PUÒ offrire all’Utente un prompt opzionale per richiedere la revoca presso il Fornitore di Attestati Elettronici nell’ambito del flusso di eliminazione.
+  Poiché l'interfaccia utente del Wallet in genere visualizza un batch come un singolo Attestato Elettronico (ad esempio, con 3 utilizzi rimanenti), un'eliminazione da parte dell'utente rimuove l'intero batch localmente. Non modifica lo stato di validità degli Attestati Elettronici del batch presso il Fornitore di Attestati Elettronici.
 
 
 Meccanismi di Verifica della Validità
