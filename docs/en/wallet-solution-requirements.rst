@@ -46,7 +46,9 @@ The requirements for the Wallet Instance Attestation are defined below.
 - The Wallet Instance Attestation MAY be used multiple times during its validity period, allowing for repeated authentication and authorization without the need to request new attestations with each interaction. However, it is RECOMMENDED that Wallet Instances avoid using the same attestation repeatedly, due to privacy concerns such as linkability between different interactions.
 - .. _wia-time-to-live:
 
-  The Wallet Instance Attestation MUST have a time-to-live of less than 24 hours. The difference between the expiration time (``exp``) and the issuance time (``iat``) MUST be less than 24 hours. After that difference, the Wallet Instance Attestation MUST no longer be considered valid (:ref:`WP_028 <wallet-instance-testcases>`, :ref:`WP_144 <wallet-instance-optional-testcases>`).
+  The Wallet Provider MUST set ``exp`` of the Wallet Instance Attestation ([`EUDI-TS 3`_] Section 2.2.1.1, [`CIR2026/1731`_] TR-WIA-2.1) (:ref:`WP_028 <wallet-instance-testcases>`, :ref:`WP_144 <wallet-instance-optional-testcases>`).
+  ``exp`` MUST be less than 24 hours after the time at which the Wallet Provider verified the integrity of the Wallet Instance.
+  After ``exp``, the Wallet Instance Attestation MUST no longer be considered valid ([`EUDI-TS 3`_] Section 2.2.1.2, [`CIR2026/1731`_] TR-WIA-4.2).
 - The Wallet Instance Attestation MUST NOT be issued by the Wallet Provider if the authenticity, integrity, and genuineness of the Wallet Instance requesting it cannot be guaranteed (:ref:`WP_019a <wallet-instance-testcases>`).
 - Each Wallet Instance SHOULD be able to request multiple Wallet Instance Attestations using different cryptographic public keys associated with them.
 - The Wallet Instance Attestation MUST NOT contain information about the User in control of the Wallet Instance (:ref:`WP_029b <wallet-instance-testcases>`).

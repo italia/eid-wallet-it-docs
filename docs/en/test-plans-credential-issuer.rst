@@ -181,7 +181,7 @@ This section provides the set of test cases designed for technical implementers 
   * - CI_032
     - Issuance, Security
     - Wallet Instance Attestation (WIA) Expiration Check
-    - Credential Issuer verifies the Wallet Instance Attestation (WIA) has not expired at verification time by checking timestamp claims against current time
+    - Credential Issuer verifies that the Wallet Instance Attestation (WIA) has not expired at verification time by checking ``exp`` against current time. If ``nbf`` is present, the Credential Issuer also verifies that ``nbf`` is not later than current time
   * - CI_033
     - Issuance, Security
     - Wallet Instance Attestation (WIA) Attested Cryptographic Key Acceptance
