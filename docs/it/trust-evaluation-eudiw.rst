@@ -566,7 +566,7 @@ Il flusso di validazione dipende dall'interazione.
    Tali dati NON DEVONO sostituire il WRPRC obbligatorio fornito per valore.
    Tali dati NON DEVONO innescare una consultazione del Register.
 
-- Durante il flusso di Emissione un PID Provider o un Attestation Provider DEVE convogliare le informazioni di registrazione applicabili nei Metadata firmati del Credential Issuer ([`EIDAS-ARF`_] RPRC_22), attraverso l'array ``issuer_info`` di primo livello definito nella Sezione 4.2.3 di [`ETSI TS 119 472-3`_].
+- Durante il flusso di Emissione un PID Provider o un Attestation Provider DEVE convogliare le informazioni di registrazione applicabili nei Metadata firmati del Credential Issuer ([`EIDAS-ARF`_] RPRC_22). Quelle informazioni sono recate nell'array ``issuer_info`` di primo livello definito nella Sezione 4.2.3 di [`ETSI TS 119 472-3`_].
   Ciascun elemento contiene ``format`` e ``data``.
   L'array DEVE contenere un elemento ``registration_cert`` con il Wallet-Relying Party Registration Certificate per valore.
   L'array DEVE contenere un elemento ``registrar_dataset`` con le informazioni di registrazione.

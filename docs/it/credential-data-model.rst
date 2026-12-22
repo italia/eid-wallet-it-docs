@@ -274,12 +274,8 @@ Di seguito è riportato un esempio non normativo.
     HTTP/1.1 200 OK
     Content-Type: application/json
 
-    {
-      "vct": "urn:eudi:pid:it:1",
-      "name": "...",
-      "description": "...",
-      ...
-    }
+.. literalinclude:: ../../examples/pid-type-metadata.json
+   :language: JSON
 
 Formato Attestato Elettronico mdoc-CBOR
 ---------------------------------------

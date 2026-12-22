@@ -172,13 +172,17 @@ L'elenco delle disclosure è presentato di seguito.
 
 **Claim** ``picture``.
 
- * Hash SHA-256: ``R6x9o0j4m3L4Pq6xYdK3rP4nNq8vJ2b7sFqT9cUwI7A``
+ * Hash SHA-256: ``8evq2fytCrW1iT8OrMZgLIrFWxr0onWztgOdTdiTJ4Q``
  * Disclosure:
-   ``WyJRaDhMbU40eFI3dlAyY0tqVDVzWllBIiwgInBpY3R1cmUiLCAiZGF0YTppbWFn``
-   ``ZS9qcGVnO2Jhc2U2NCwvOWovNEFBUVNrWkpSZ0FCQVFBQUFRQUJBQUQuLi4iXQ``
+
+   .. literalinclude:: ../../examples/pid-picture-disclosure.txt
+      :language: text
+
  * Contenuto:
-   ``["Qh8LmN4xR7vP2cKjT5sZYA", "picture",``
-   ``"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD..."]``
+
+   .. literalinclude:: ../../examples/pid-picture-contents.json
+      :language: JSON
+
 
 Il formato combinato per l'emissione del PID è dato da:
 

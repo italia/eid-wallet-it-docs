@@ -128,7 +128,7 @@
 .. _TOKEN-STATUS-LIST: https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/21/
 .. _Transition to Operational: wallet-solution.html#transition-to-operational
 .. _Trusty: https://source.android.com/docs/security/features/trusty
-.. _W3C-SRI: https://www.w3.org/TR/SRI/
+.. _W3C-SRI: https://www.w3.org/TR/2016/REC-SRI-20160623/
 .. _W3C.CSS-COLOR: https://www.w3.org/TR/2022/REC-css-color-3-20220118/
 .. _Wallet Attestation Issuance endpoint: wallet-solution.html#wallet-attestation-issuance-endpoint
 .. _Wallet Attestation Issuance: wallet-solution.html#wallet-attestation-issuance
