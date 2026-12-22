@@ -44,6 +44,9 @@ The specification is organized into the following major sections:
 - **Section** :ref:`digital-credential-flows:Digital Credential Flows`:
   Detailed implementation guidance for Digital Credential issuance and presentation workflows, including both remote and proximity interaction flows, and identity matching after presentation.
 
+- **Section** :ref:`rulebooks:Rulebooks`:
+  Rulebooks for each attestation type, starting with the Age Verification attestation. Each rulebook points to the technical specifications for the mechanisms it uses.
+
 - **Section** :ref:`endpoints:Endpoints`:
   Technical specifications for all API endpoints exposed by each entity type, including federation endpoints and specialized service integrations.
 
@@ -66,7 +69,7 @@ The specification is organized into the following major sections:
   Open source releases.
 
 - **Section** :ref:`appendix:Appendix`:
-  Supplementary technical details. Mobile Application Instance, e-Service PDND, the PDND e-Service Template, and Test Plans are sections of this Appendix.
+  Supplementary technical details. Mobile Application Instance, e-Service PDND, the PDND e-Service Template, Zero-Knowledge Proof Systems, and Test Plans are sections of this Appendix.
 
 
 Reading Paths by Role

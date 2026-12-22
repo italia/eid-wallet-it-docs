@@ -162,4 +162,18 @@ The following algorithms MUST NOT be supported:
     - Signature
     - :rfc:`7518`.
 
+Zero-Knowledge Proof Systems
+----------------------------
+The following zero-knowledge proof systems are supported, each specified in its own section of :ref:`zk-proof-systems:Zero-Knowledge Proof Systems`:
 
+.. list-table::
+  :class: longtable
+  :widths: 20 40 40
+  :header-rows: 1
+
+  * - **Identifier**
+    - **Description**
+    - **References**
+  * - ``longfellow-libzk-v1``
+    - Longfellow zero-knowledge proof system for mdoc-CBOR Credentials.
+    - :ref:`zk-proof-systems:Longfellow` and [`LONGFELLOW`_].

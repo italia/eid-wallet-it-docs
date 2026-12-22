@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "zkDocuments": [
+    {
+      "documentData": 24(<<
+        {
+          "zkSystemId": "longfellow-libzk-v1_6_1_4096_2945_137e5a75ce72735a37c8a72da1a8a0a5df8d13365c2ae3d2c2bd6a0e7197c7c6",
+          "docType": "eu.europa.ec.av.1",
+          "timestamp": 0("2026-02-05T08:44:59Z"),
+          "issuerSigned": {
+            "eu.europa.ec.av.1": [
+              {
+                "elementIdentifier": "age_over_18",
+                "elementValue": true
+              }
+            ]
+          },
+          "msoX5chain": h'308202bd3082...'
+        }
+      >>),
+      "proof": h'b30308f8df5d...'
+      / 324,284 bytes in total, abbreviated /
+    }
+  ],
+  "status": 0
+}

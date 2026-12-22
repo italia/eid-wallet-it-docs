@@ -1,0 +1,44 @@
+{
+  "issuerAuth": [
+    <<{
+      1: -7
+    }>>,
+    {
+      33: h'308202BD30820263A00302010202144E4B...5A741D13629021FAD6AD14D3AC'
+    },
+    <<24(<<{
+      "docType": "eu.europa.ec.av.1",
+      "version": "1.0",
+      "validityInfo": {
+        "signed": 0("2025-06-20T08:45:29Z"),
+        "validFrom": 0("2025-06-20T08:45:29Z"),
+        "validUntil": 0("2025-09-18T00:00:00Z")
+      },
+      "valueDigests": {
+        "eu.europa.ec.av.1": {
+          0: h'2263E4515E0F1ABAD07FB1185A623944B5BD667A3CF189381E4C197133AEF99B'
+        }
+      },
+      "deviceKeyInfo": {
+        "deviceKey": {
+          1: 2,
+          -1: 1,
+          -2: h'A0521B8EC99F9B9F52E716FC17CB93762935B9BFA6EE87F27F24682D5DA987F4',
+          -3: h'BBA07F498D0F421E9753C94CA5A6B3B224EBE68BCE4DE8581040E8A63214E1B7'
+        }
+      },
+      "digestAlgorithm": "SHA-256"
+    }>>)>>,
+    h'DEE5E0AB7E5A7F29CCEFE7E07C74B2389FE3B0078A35716D8313B60602476E3E4...AFBFD5A94D6E8B'
+  ],
+  "nameSpaces": {
+    "eu.europa.ec.av.1": [
+      24(<<{
+        "random": h'11D5B8F7AB303D50960E488B0C20B645876697812A67A1A007609FA95B9BCC17',
+        "digestID": 0,
+        "elementValue": true,
+        "elementIdentifier": "age_over_18"
+      }>>)
+    ]
+  }
+}

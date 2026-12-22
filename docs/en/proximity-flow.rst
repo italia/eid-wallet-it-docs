@@ -138,6 +138,7 @@ The following figure illustrates the low-level flow compliant with ISO 18013-5 f
 **Step 8**: The Relying Party Instance MUST prepare a ``SessionEstablishment`` message containing ``EReaderKey.Pub`` and the encrypted ``DeviceRequest``. Every ``DocRequest`` in the ``DeviceRequest`` MUST contain its own ``readerAuth`` signed over ``ReaderAuthentication``. The ``SessionEstablishment`` envelope MUST NOT be described as signed. The ``SessionEstablishment`` message MUST be encrypted using the session keys derived in the previous step (:ref:`PPR-002 <test-plans-proximity-presentation:Proximity Credential Verifier Test Matrix>`).
 The established session MAY be later terminated based on the conditions as detailed in [`ISO18013-5`_ #12.2.4].
 
+A Zero-Knowledge Proof request and response in this flow are specified in :ref:`zkp-presentation:Zero-Knowledge Proof Presentation`.
 
 Below are non-normative examples using the diagnostic notation of a CBOR-encoded EUDIW and National ``DeviceRequest``. Each decoded request is encrypted inside ``SessionEstablishment``.
 
@@ -161,7 +162,7 @@ The following non-normative example is the National Trust Framework ``DeviceRequ
 
 **Step 9**: The Wallet Instance MUST compute the session key, as described in Step 7.
 
-**Step 10**: Upon receiving the ``SessionEstablishment`` message, the Wallet Instance MUST decrypt it using the shared session key. The Wallet Instance MUST validate either every ``readerAuth`` in every ``DocRequest`` or the ``readerAuthAll`` over its ``ReaderAuthentication`` data. The unprotected COSE ``x5chain`` header (label ``33``) MUST contain the end-entity reader certificate first and the certificate chain up to but excluding the selected Trust Anchor. 
+**Step 10**: Upon receiving the ``SessionEstablishment`` message, the Wallet Instance MUST decrypt it using the shared session key. The Wallet Instance MUST validate either every ``readerAuth`` in every ``DocRequest`` or the ``readerAuthAll`` over its ``ReaderAuthentication`` data. The unprotected COSE ``x5chain`` header (label ``33``) MUST contain the end-entity reader certificate first and the certificate chain up to but excluding the selected Trust Anchor.
 
 The Wallet Instance validating the *mdoc reader* certificate chain MUST select exactly one trust path before authorization: EUDIW uses the WRPAC and applicable Lists of Trusted Entities according to :ref:`trust-evaluation:EUDIW Authentication`. National uses the Relying Party authentication certificate and Authentication Trust Anchor.
 

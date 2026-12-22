@@ -174,7 +174,7 @@ The *openid_credential_issuer* metadata contains the following claims.
         - *eudi_wallet*: Member State EUDI Wallet trust framework supported.
         - *it_l2+document_proof*: eID Substantial Authentication with MRTD Verification protocol supported.
   * - **batch_credential_issuance**
-    - OPTIONAL. Object containing information about the Credential Issuer's support for issuance of Credentials in a batch at the Credential Endpoint. The presence of this parameter means that the Credential Issuer supports more than one key proof in the ``proofs`` parameter in the Credential request so can issue more than one Digital Credential for the same Credential with the same attributes about the Holder in a single request/response. The parameter that MUST be included is:
+    - CONDITIONAL. Object containing information about the Credential Issuer's support for issuance of Credentials in a batch at the Credential Endpoint. The presence of this parameter means that the Credential Issuer supports more than one key proof in the ``proofs`` parameter in the Credential request so can issue more than one Digital Credential for the same Credential with the same attributes about the Holder in a single request/response. The parameter is REQUIRED when the rulebook of a Credential type that the Credential Issuer issues requires batch issuance, and that rulebook gives the batch requirement. The parameter that MUST be included is:
 
             - **batch_size**: Integer value specifying the maximum array size for the ``proofs`` parameter in a Credential request.
 

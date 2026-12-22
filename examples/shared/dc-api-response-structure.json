@@ -1,0 +1,6 @@
+{
+  "protocol": "<protocol identifier>",
+  "data": {
+    "response": "<encrypted presentation response>"
+  }
+}

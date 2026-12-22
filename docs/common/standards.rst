@@ -102,6 +102,12 @@ Digital Credential Data Format
       - ISO/IEC 18013-5 2020. Information technology — Personal identification — ISO-compliant driving license — Part 5: Mobile driving license (mDL) application.
     * - `ISO-IEC-23220-2`_
       - ISO/IEC TS 23220-2. Cards and security devices for personal identification — Building blocks for identity management via mobile devices — Part 2: Data objects and encoding rules for generic eID systems.
+    * - `AV-BLUEPRINT-ANNEX-A`_
+      - EU Age Verification Blueprint, Annex A "Age Verification Profile" (normative). No version label.
+    * - `AV-BLUEPRINT-ARCHITECTURE`_
+      - EU Age Verification Blueprint, "Operational, Security, Product, and Architecture Specifications". No version label.
+    * - `EUDI-RULEBOOK-TEMPLATE`_
+      - EUDI Wallet attestation rulebook template, version 1.6.
 
 
 Digital Credential Issuance
@@ -131,16 +137,28 @@ Digital Credential Presentation
 
     * - `OpenID4VP`_
       - Terbu, O., Lodderstedt, T., Yasuda, K., Fett, D., Heenan, J., "OpenID for Verifiable Presentations 1.0", July 2025.
+    * - `W3C Digital Credentials`_
+      - Caceres, M., Cappalli, T., Yosef, M. A., "Digital Credentials", W3C Working Draft, 03 December 2026.
     * - `OAuthCrossDeviceSec`_
       - Kasselman, P., Fett, D., Skokan, F., "Cross-Device Flows: Security Best Current Practice", July 2024, Draft 8.
     * - `OPENID4VC-HAIP`_
       - K. Yasuda, Lodderstedt, T., Bormann, C., Heenan, J., "OpenID4VC High Assurance Interoperability Profile 1.0", December 2025, Final Specification.
     * - `ISO18013-5`_
       - ISO/IEC 18013-5 2020. Information technology — Personal identification — ISO-compliant driving license — Part 5: Mobile driving license (mDL) application.
+    * - `ISO18013-7`_
+      - ISO/IEC TS 18013-7. Personal identification — ISO-compliant driving licence — Part 7: Mobile driving licence (mDL) add-on functions. Third-edition draft, November 2025.
+    * - `ISO18013-5-2ED`_
+      - ISO/IEC 18013-5 second edition, Working Draft, CD ballot resolution v3, 2025-07-25. Personal identification — ISO-compliant driving licence — Part 5: Mobile driving licence (mDL) application. Cited as a draft: the field names ``zkRequest`` and ``zkDocuments`` follow this draft and may change.
+    * - `AV-BLUEPRINT-ANNEX-A`_
+      - EU Age Verification Blueprint, Annex A "Age Verification Profile" (normative). No version label.
     * - `OIDC-RP-Metadata`_
       - Jones, M.B., Hedberg, R., Bradley, J., Skokan, F., "OpenID Connect Relying Party Metadata Choices 1.0", March 2026.
     * - `ETSI TS 119 472-2`_
       - ETSI TS 119 472-2 v1.2.1 - Electronic Signatures and Trust Infrastructures (ESI); Profiles for Electronic Attestation of Attributes; Part 2: Profiles for EAA/PID Presentations to Relying Party.
+    * - `LONGFELLOW`_
+      - Frigo, M., shelat, a., "Longfellow ZK", October 2026, Internet-Draft draft-irtf-cfrg-longfellow-00.
+    * - `LONGFELLOW-LIBRARY`_
+      - google/longfellow-zk, commit 1424f50e4eacd50354f6743e57fb7a3a390ca7d7, 2026-11-19. Used for the circuit parameters, in the file ``lib/circuits/mdoc/mdoc_zk.h``, and for the computation of ``circuit_hash``, in the files ``lib/sumcheck/circuit_id.h`` and ``lib/circuits/mdoc/mdoc_circuit_id.cc``.
 
 Digital Credential Revocation Check Mechanisms
 ----------------------------------------------

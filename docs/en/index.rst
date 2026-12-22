@@ -28,6 +28,7 @@ IT-Wallet Technical Documentation
   entities.rst
   digital-credential-management.rst
   digital-credential-flows.rst
+  rulebooks.rst
   endpoints.rst
   algorithms.rst
   security-privacy-considerations.rst
