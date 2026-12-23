@@ -86,6 +86,20 @@ The *openid_credential_issuer* metadata contains the following claims.
     - OPTIONAL. URL of the deferred Credential endpoint, as defined in Section 12.2.4 of `OpenID4VCI`_.
   * - **notification_endpoint**
     - REQUIRED. It MUST be an HTTPs URL indicating the notification endpoint. See Section 12.2.4 of [`OpenID4VCI`_].
+  * - **credential_request_encryption**
+    - OPTIONAL. Object containing information about whether the Credential Issuer supports encryption of the Credential Request on top of TLS. It includes:
+
+        - **jwks**: REQUIRED. A JSON Web Key Set that contains one or more public keys, to be used by the Wallet as an input to a key agreement for encryption of the Credential Request. Each JWK in the set MUST have a kid (Key ID) parameter that uniquely identifies the key.
+        - **enc_values_supported**: REQUIRED. A non-empty array containing a list of the JWE encryption algorithms (enc values) supported by the Credential Endpoint to decode the Credential Request from a JWT.
+        - **zip_values_supported**: OPTIONAL. A non-empty array containing a list of the JWE compression algorithms (zip values) supported by the Credential Endpoint to uncompress the Credential Request after decryption. If absent then no compression algorithms are supported. The Wallet may use any of the supported compression algorithm to compress the Credential Request prior to encryption.
+        - **encryption_required**: REQUIRED. Boolean value specifying whether the Credential Issuer requires the additional encryption on top of TLS for the Credential Requests. If the value is true, the Credential Issuer requires encryption for every Credential Request. If the value is false, the Wallet MAY choose whether it encrypts the request or not.
+  * - **credential_response_encryption**
+    - OPTIONAL. Object containing information about whether the Credential Issuer supports encryption of the Credential Response on top of TLS. It includes:
+
+        - **alg_values_supported**: REQUIRED. A non-empty array containing a list of the JWE encryption algorithms (alg values) supported by the Credential Endpoint to encode the Credential Response in a JWT.
+        - **enc_values_supported**: REQUIRED. A non-empty array containing a list of the JWE encryption algorithms (enc values) supported by the Credential Endpoint to encode the Credential Response in a JWT.
+        - **zip_values_supported**: OPTIONAL. A non-empty array containing a list of the JWE compression algorithms (zip values) supported by the Credential Endpoint to compress the Credential Response prior to encryption. If absent then compression is not supported.
+        - **encryption_required**: REQUIRED. Boolean value specifying whether the Credential Issuer requires the additional encryption on top of TLS for the Credential Response. If the value is true, the Credential Issuer requires encryption for every Credential Response and therefore the Wallet MUST provide encryption keys in the Credential Request. If the value is false, the Wallet MAY choose whether it provides encryption keys or not.
   * - **authorization_servers**
     - OPTIONAL. Array of strings, where each string is an identifier of the OAuth 2.0 Authorization Server (as defined in [:rfc:`8414`]) the Credential Issuer relies on for authorization. If this parameter is omitted, the entity providing the Credential Issuer is also acting as the Authorization Server.
   * - **display**
