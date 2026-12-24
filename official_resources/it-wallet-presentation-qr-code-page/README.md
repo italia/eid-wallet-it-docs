@@ -1,4 +1,4 @@
-# IT-Wallet Presentation QR Code Page
+# IT-Wallet Invocation Page con codice QR
 
 Pagina ufficiale statica per il **flusso Cross Device** della presentazione remota (OpenID4VP), mostrata dopo la selezione del wallet in `it-wallet-selection-page`.
 
@@ -12,7 +12,7 @@ Le card in `../it-wallet-selection-page/data/it-wallets.json` puntano a questa p
 "uri": "../it-wallet-presentation-qr-code-page/qr-code-page.html"
 ```
 
-Aprendo `it-wallet.html` e selezionando un wallet si visualizza staticamente la QR code page.
+Aprendo `it-wallet.html` e selezionando un wallet si visualizza staticamente l'Invocation page con codice QR.
 
 ## Contenuto del QR (custom URI scheme)
 
