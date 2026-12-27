@@ -232,7 +232,7 @@ Digital Credential Presentation Proposals for Future Milestones
     :header-rows: 0
 
     * - W3C_Digital_Credentials_API
-      - Digital Credentials API (`W3C-CredentialAPI`_)
+      - Digital Credentials API (`W3C Digital Credentials`_)
     * - ISO/IEC 23220-4
       - Cards and security devices for personal identification - Building blocks for identity management via mobile devices - Part 4: Protocols and services for operational phase
     * - ISO/IEC 18013-7

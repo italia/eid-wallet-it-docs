@@ -485,7 +485,7 @@ The Wallet Unit MUST verify the authenticity and integrity of the presented Wall
    The certificate chain and the signed artifact depend on the flow:
 
     - **Remote Flow**: the chain is carried in the ``x5c`` header of the Wallet-Relying Party signed Request Object, and the Relying Party is authenticated through the ``x509_hash`` Client Identifier Prefix, as defined in [`OpenID4VP`_] and [`OPENID4VC-HAIP`_].
-    - **Proximity Flow**: the chain is carried in the mdoc reader authentication (``ReaderAuth``) signed by the Wallet-Relying Party, in the COSE ``x5chain`` header (label ``33``), as defined in [`ISO18013-5`_].
+    - **Proximity Flow** and :ref:`remote-flow:ISO/IEC-mdoc Profile`: the chain is carried in the mdoc reader authentication (``ReaderAuth``) signed by the Wallet-Relying Party, in the COSE ``x5chain`` header (label ``33``), as defined in [`ISO18013-5`_].
     - **Issuance Flow**: the chain is carried in the ``x5c`` header of the Wallet-Relying Party signed Credential Issuer Metadata, as defined in [`OpenID4VCI`_].
 
 .. warning::
@@ -555,7 +555,7 @@ The validation flow depends on the interaction.
 - During the Presentation flow the Relying Party MUST convey the Wallet-Relying Party Registration Certificate by value ([`EIDAS-ARF`_] RPRC_19):
 
     - in the ``data`` member of the ``verifier_info`` element whose ``format`` is ``registration_cert`` in the Request Object, in the Remote Flow, as defined in [`ETSI TS 119 472-2`_] and Section 5.1 of [`OpenID4VP`_].
-    - in the ``euWrprc`` member of ``requestInfo`` in the ISO ``DeviceRequest``, in the Proximity Flow, as defined in Section 5.3 of [`ETSI TS 119 472-2`_] and in [`ISO18013-5`_].
+    - in the ``euWrprc`` member of ``requestInfo`` in the ISO ``DeviceRequest``, in the Proximity Flow and in :ref:`remote-flow:ISO/IEC-mdoc Profile`, as defined in Section 5.3 of [`ETSI TS 119 472-2`_] and in [`ISO18013-5`_].
 
    In the Remote Flow, ``verifier_info`` MUST also contain an element whose ``format`` is ``registrar_dataset`` for ETSI transport and transparency.
    The data model of that element is defined in :ref:`remote-flow:Request Object`.
