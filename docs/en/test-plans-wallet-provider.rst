@@ -715,10 +715,26 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
      - Remote-flow, Presentation, Security
      - Check Relying Party eligibility
      - On the national path, the Wallet Instance checks the registration Trust Mark scope. On the EUDIW path, it checks the service-provider entitlement and the exact DCQL scope. A failed evaluation is not retried under the other framework.
+   * - WP_087a
+     - Remote-flow, Presentation, Security
+     - Reject unsupported ``transaction_data``
+     - A Wallet Instance that does not support the ``transaction_data`` parameter rejects a request that contains it. User consent is not requested.
+   * - WP_087b
+     - Remote-flow, Presentation, Security
+     - Reject an unknown transaction data type
+     - A request with a ``transaction_data`` item whose ``type`` the Wallet Instance does not recognize or support is rejected with ``invalid_transaction_data``. User consent is not requested.
+   * - WP_087c
+     - Remote-flow, Presentation, Security
+     - Reject a non-conforming transaction data item
+     - A request with a ``transaction_data`` item that does not conform to the definition of its ``type`` is rejected with ``invalid_transaction_data``. User consent is not requested.
    * - WP_088
      - Remote-flow, Presentation, Privacy
      - User consent for disclosure
      - Wallet Instance requests the User's consent by presenting a UI screen that clearly displays the verified identity of the Relying Party and a list of all requested data attributes.
+   * - WP_088a
+     - Remote-flow, Presentation, Privacy
+     - Display transaction data at consent
+     - When the request includes ``transaction_data``, the consent screen displays each decoded ``transaction_data`` item before the User consents.
    * - WP_089
      - Remote-flow, Presentation, UX
      - Handle ``request_uri`` endpoint errors

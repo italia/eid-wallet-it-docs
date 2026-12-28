@@ -213,7 +213,7 @@ The Wallet Instance MUST NOT retry verification with evidence from the other pat
 
 A failed evaluation terminates processing. The Wallet Instance MUST NOT trigger a retry under the other framework (:ref:`WP_087 <wallet-credential-presentation-testcases>`).
 
-**Steps 16-17 (User Consent)**: Before disclosure, the Wallet Instance MUST display the verified Relying Party. The Wallet Instance MUST display the verified Service. The Wallet Instance MUST display the intended use or purpose. The Wallet Instance MUST display the requested Credentials from the authoritative authorization artifact. The Wallet Instance MUST display the requested attributes from the authoritative authorization artifact. On the National path, the Wallet Instance MUST also display the Federation Intermediate when applicable. In an EUDIW intermediated flow, the Wallet Instance MUST display the intermediated Relying Party. The Wallet Instance MUST NOT display Intermediary trade names. The User authorizes and consents to presentation by selecting the data to release (:ref:`WP_088 <wallet-credential-presentation-testcases>`).
+**Steps 16-17 (User Consent)**: Before disclosure, the Wallet Instance MUST display the verified Relying Party. The Wallet Instance MUST display the verified Service. The Wallet Instance MUST display the intended use or purpose. The Wallet Instance MUST display the requested Credentials from the authoritative authorization artifact. The Wallet Instance MUST display the requested attributes from the authoritative authorization artifact. On the National path, the Wallet Instance MUST also display the Federation Intermediate when applicable. In an EUDIW intermediated flow, the Wallet Instance MUST display the intermediated Relying Party. The Wallet Instance MUST NOT display Intermediary trade names. When the request includes ``transaction_data``, the Wallet Instance MUST display each decoded ``transaction_data`` item before the User consents (:ref:`WP_088a <wallet-credential-presentation-testcases>`). The User authorizes and consents to presentation by selecting the data to release (:ref:`WP_088 <wallet-credential-presentation-testcases>`).
 
 **Step 18 (Authorization Response)**: The Wallet Instance provides the encrypted Authorization Response to the Relying Party using an HTTP POST with response mode ``direct_post.jwt``.
 
@@ -514,6 +514,12 @@ The JWT payload parameters are described herein:
   - **dc+sd-jwt**: the Wallet Instance MUST return ``transaction_data_hashes`` and, when applicable, ``transaction_data_hashes_alg`` inside the Key Binding JWT (KB-JWT). See `OpenID4VP`_ Appendix B.3.3.
   - **mso_mdoc**: the Wallet Instance MUST bind the data through mdoc device authentication, as defined in `OpenID4VP`_ Appendix B.2.1. If the ``type`` is not supported by the document type or is not authorized by the issuer (KeyAuthorizations), the Wallet Instance MUST reject the request.
 
+  Whatever the Credential format, the Wallet Instance processes ``transaction_data`` as defined in Section 5.1 of `OpenID4VP`_.
+
+  - If the Wallet Instance does not support the ``transaction_data`` parameter, it MUST reject a request that contains it (:ref:`WP_087a <wallet-credential-presentation-testcases>`).
+  - If the ``type`` of a ``transaction_data`` item is not recognized or not supported by the Wallet Instance, the Wallet Instance MUST reject the request with the ``invalid_transaction_data`` error (:ref:`WP_087b <wallet-credential-presentation-testcases>`).
+  - If a ``transaction_data`` item does not conform to the definition of its ``type``, the Wallet Instance MUST reject the request with the ``invalid_transaction_data`` error (:ref:`WP_087c <wallet-credential-presentation-testcases>`).
+
 .. note::
   The ``state`` parameter binds the Authorization Request to the response and lets the Relying Party recognize the session. It is used to prevent Cross-Site Request Forgery (CSRF) attacks by including a unique and unpredictable value.
 
@@ -602,7 +608,7 @@ When an SD-JWT is presented, the KB-JWT signature MUST be verified by the same p
    * - **sd_hash**
      - REQUIRED. The base64url-encoded hash digest over the Issuer-signed JWT and the selected disclosures.
    * - **transaction_data_hashes**
-     - REQUIRED when the request includes ``transaction_data``. Non-empty array of base64url-encoded hashes. Each hash is computed over the exact string value of the corresponding ``transaction_data`` item.
+     - REQUIRED when the request includes ``transaction_data``. Non-empty array of base64url-encoded hashes. Each hash is computed over the exact string value of the corresponding ``transaction_data`` item (:ref:`RPR-121 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`).
    * - **transaction_data_hashes_alg**
      - REQUIRED only when the corresponding ``transaction_data`` object includes ``transaction_data_hashes_alg``. String naming the hash algorithm actually used to compute ``transaction_data_hashes``. If that parameter was not provided, the hash function MUST be ``sha-256``.
 
@@ -650,7 +656,7 @@ In the following table are listed error codes and descriptions that are supporte
    * - ``invalid_client``
      - The selected Relying Party trust path cannot authenticate or authorize the Relying Party. See :ref:`trust-evaluation:Failure Handling`. `OID-FED`_ and `OpenID4VP`_
    * - ``invalid_transaction_data``
-     - One or more objects in the ``transaction_data`` structure are invalid. For instance, those objects contain unknown or unsupported types, malformed (e.g., it is an object of a known type but containing unknown fields or contains fields of the wrong type for the transaction data type) or missing fields, invalid values (e.g., the ``credential_ids`` does not match), or references to unavailable Credentials. `OpenID4VP`_
+     - One or more objects in the ``transaction_data`` structure are invalid. For instance, those objects contain unknown or unsupported types, malformed (e.g., it is an object of a known type but containing unknown fields or contains fields of the wrong type for the transaction data type) or missing fields, invalid values (e.g., the ``credential_ids`` does not match), or references to unavailable Credentials. `OpenID4VP`_ (:ref:`RPR-122 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`)
 
 Relying Party Response
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
