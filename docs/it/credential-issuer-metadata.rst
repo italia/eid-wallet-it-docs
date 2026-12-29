@@ -86,7 +86,7 @@ I Metadata *openid_credential_issuer* contiene i seguenti *claims*.
     - OPZIONALE. URL del *deferred credential endpoint*, come definito nella Sezione 12.2.4 di `OpenID4VCI`_.
   * - **notification_endpoint**
     - OBBLIGATORIO. DEVE essere un URL HTTPS che indica il *notification endpoint*. Vedi Sezione 12.2.4 di [`OpenID4VCI`_].
-    * - **credential_request_encryption**
+  * - **credential_request_encryption**
     - OBBLIGATORIO se ``credential_response_encryption`` è presente. OPZIONALE altrimenti. Oggetto contenente informazioni sul fatto che il Credential Issuer supporti la cifratura della Credential Request in aggiunta a TLS. Include:
 
         - **jwks**: OBBLIGATORIO. Un JSON Web Key Set che contiene una o più chiavi pubbliche, utilizzabili dal Wallet come input per un key agreement per la cifratura della Credential Request. Ogni JWK nel set DEVE avere un parametro kid (Key ID) che identifichi univocamente la chiave.
