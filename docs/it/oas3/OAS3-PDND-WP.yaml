@@ -127,6 +127,11 @@ paths:
           application/merge-patch+json:
             schema:
               $ref: "#/components/schemas/NotifyUserDeath"
+            example:
+              wallet_instance_ids:
+                - example-wallet-instance-1
+                - example-wallet-instance-2
+                - example-wallet-instance-3
       responses:
         "207":
           description: Multi-Status
@@ -154,6 +159,15 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/EServiceResponse"
+              example:
+                result:
+                  revoked:
+                    - example-wallet-instance-1
+                  not_found:
+                    - example-wallet-instance-3
+                  already_revoked:
+                    - example-wallet-instance-2
+                result_description: One Wallet Instance was revoked, one was already revoked and one was not found.
         "400":
           description: Bad Request
           content:
@@ -313,6 +327,7 @@ components:
 
   schemas:
     EServiceResponse:
+      type: object
       properties:
         result:
           type: object
@@ -321,7 +336,7 @@ components:
               type: array
               items:
                 type: string
-              description: List of Wallet Instances successfully rekoved.
+              description: List of Wallet Instances successfully revoked.
             not_found:
               type: array
               items:
@@ -339,7 +354,7 @@ components:
           description: Response Description.
           type: string
           example: The service partially process the revocation of the requested Wallet Instances as some identifiers were not found.
-          required: [result, result_description]
+      required: [result, result_description]
     ProblemDetails:
       type: object
       description: RFC7807-compliant problem details object for error responses.
