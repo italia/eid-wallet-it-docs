@@ -203,7 +203,7 @@ Se i controlli hanno esito positivo, il Credential Issuer DEVE fornire la respon
       - *JSON number*, numero intero positivo, che rappresenta la durata del Request URI in secondi.
       - [:rfc:`9126`].
 
-Se si verificano errori durante la PAR Request, l'Authorization Server DEVE restituire una response di errore come definito nel :rfc:`9126#section-2.3`. La response DEVE avere un content type *application/json*. La response DEVE includere i seguenti parametri:
+Se si verificano errori durante la PAR Request, l'Authorization Server DEVE restituire una response di errore come definito nel :rfc:`9126#section-2.3`. La response DEVE avere un content type ``application/json``. La response DEVE includere i seguenti parametri:
 
   - *error*. Il codice di errore.
   - *error_description*. Testo in forma *human-readable* che fornisce ulteriori dettagli per chiarire la natura dell'errore riscontrato.
@@ -349,7 +349,7 @@ Se l'autenticazione ha esito positivo, il Credential Issuer reindirizza l'Utente
 
 Se si verificano errori durante l'Authorization Request, l'Authorization Server DEVE restituire una response di errore come definito nel :rfc:`6749#section-4.1.2.1`.
 In caso di ``redirect_uri`` o ``client_id`` non valido o mancante, l'Authorization Server DEVE informare l'Utente con l'errore. L'Authorization Server NON DEVE reindirizzare l'Utente verso il *Redirection URI*.
-Se si verifica qualsiasi altro errore, l'Authorization Server DEVE reindirizzare l'Utente aggiungendo i seguenti parametri in query come richiesto al *redirect_uri* utilizzando il formato *application/x-www-form-urlencoded*:
+Se si verifica qualsiasi altro errore, l'Authorization Server DEVE reindirizzare l'Utente aggiungendo i seguenti parametri in query come richiesto al ``redirect_uri`` utilizzando il formato ``application/x-www-form-urlencoded``:
 
   - *error*. Il codice di errore.
   - *error_description*. Testo in forma *human-readable* che fornisce ulteriori dettagli per chiarire la natura dell'errore riscontrato.
@@ -529,7 +529,7 @@ Se la Token Request viene validata con successo, l'Authorization Server fornisce
             - **credential_identifiers**: Array di stringhe, ciascuna che identifica in modo univoco un set di dati dell'Attestato Elettronico disponibile per l'emissione.
       - [`OpenID4VCI`_].
 
-Se si verificano errori durante la convalida della Token Request, l'Authorization Server DEVE restituire una response di errore come definito nel :rfc:`6749#section-5.2`. La response DEVE utilizzare il Content-Type HTTP *application/json*. La response DEVE includere i seguenti parametri:
+Se si verificano errori durante la convalida della Token Request, l'Authorization Server DEVE restituire una response di errore come definito nel :rfc:`6749#section-5.2`. La response DEVE utilizzare il Content-Type HTTP ``application/json``. La response DEVE includere i seguenti parametri:
 
   - *error*. Il codice di errore.
   - *error_description*. Testo in forma *human-readable* che fornisce ulteriori dettagli per chiarire la natura dell'errore riscontrato.
@@ -715,7 +715,7 @@ La Nonce Request DEVE essere una HTTP POST request senza body indirizzata al Non
 Nonce Response
 .................
 
-La Nonce Response DEVE essere inviata all'Istanza del Wallet utilizzando il media type `application/json`. In caso di Nonce Request andata a buon fine, il Credential Issuer DEVE restituire una HTTP response con *status code HTTP 200 (OK)*.
+La Nonce Response DEVE essere inviata all'Istanza del Wallet utilizzando il media type ``application/json``. In caso di Nonce Request andata a buon fine, il Credential Issuer DEVE restituire una HTTP response con *status code HTTP 200 (OK)*.
 
 Come definito nella Sezione 7.2 di `OpenID4VCI`_, il Credential Issuer DEVE rendere la risposta non memorizzabile nella cache aggiungendo il campo di header ``Cache-Control`` valorizzato con *no-store*.
 
@@ -741,7 +741,10 @@ Il Credential Endpoint emette un'Attestato Eletronico previa presentazione di un
 Credential Request
 ........................
 
-L'Istanza del Wallet quando richiede l'Attestato Elettronico al Credential Endpoint, DEVE utilizzare i seguenti parametri nel body del messaggio della HTTP POST request, utilizzando il tipo di media `application/json`.
+Quando l'Istanza del Wallet richiede l'Attestato Elettronico al Credential Endpoint, DEVE utilizzare i seguenti parametri nel body del messaggio della richiesta HTTP POST.
+
+Il Credential Issuer indica il supporto per le richieste cifrate includendo il parametro ``credential_request_encryption`` nei Credential Issuer Metadata. L'Istanza del Wallet PUÒ cifrare la richiesta quando ``encryption_required`` è ``false`` e DEVE farlo quando ``encryption_required`` è ``true``.
+Se la Credential Request non è cifrata, il media type della richiesta DEVE essere impostato su ``application/json``; in caso contrario, DEVE essere impostato su ``application/jwt`` e la richiesta DEVE essere cifrata come specificato nella Sezione 10 di `OpenID4VCI`_.
 
 Il Credential Endpoint DEVE accettare e convalidare il *DPoP proof* inviato nel parametro di header HTTP *DPoP*, secondo i passaggi definiti nella Sezione 4.3 del (:rfc:`9449`). Il *DPoP proof* oltre ai valori definiti nella sezione Token Endpoint DEVE contenere il seguente claim:
 
@@ -768,7 +771,16 @@ Il Credential Endpoint DEVE accettare e convalidare il *DPoP proof* inviato nel 
   * - **proofs**
     - OBBLIGATORIO. Oggetto che fornisce una o più prove di possesso del materiale crittografico a cui saranno vincolate le Istanze di Credenziali emesse. L'oggetto ``proofs`` DEVE contenere un parametro denominato `jwt` contenente un array di JWT, dove ogni elemento viene utilizzato come prova di possesso.
     - [`OpenID4VCI`_].
+  * - **credential_response_encryption**
+    - OPZIONALE. Oggetto contenente le informazioni per la cifratura della Credential Response. Se questo elemento non è presente nella richiesta, la corrispondente Credential Response restituita non è cifrata. L'oggetto ``credential_response_encryption`` contiene:
+        - jwk: OBBLIGATORIO. Oggetto contenente una singola chiave pubblica in formato JWK utilizzata per cifrare la Credential Response.
+        - enc: OBBLIGATORIO. Algoritmo JWE enc per la cifratura delle Credential Response.
+        - zip: OPZIONALE. Algoritmo JWE zip per la compressione delle Credential Response prima della cifratura. Se assente, la compressione NON DEVE essere utilizzata.
+    - [`OpenID4VCI`_].
 
+.. note::
+  Il Credential Issuer indica il supporto per le risposte cifrate includendo il parametro ``credential_response_encryption`` nei Credential Issuer Metadata. L'Istanza del Wallet PUÒ richiedere risposte cifrate fornendo i propri parametri di cifratura nella Credential Request quando ``encryption_required`` è `false` e DEVE farlo quando ``encryption_required`` è `true`.
+  La cifratura della Credential Request DEVE essere utilizzata se il parametro ``credential_response_encryption`` è incluso, al fine di impedire che venga sostituito da un attaccante.
 
 Il *proof type* del JWT DEVE contenere i seguenti parametri per l'header JOSE e il body in JWT:
 
@@ -818,7 +830,10 @@ Il *proof type* del JWT DEVE contenere i seguenti parametri per l'header JOSE e 
 Credential Response
 .......................
 
-La Credential Response DEVE essere inviata all'Istanza del Wallet utilizzando il media type `application/json`. Se la Credential Request viene validata con successo e l'Attestato Elettronico è immediatamente disponibile, il Credential Issuer DEVE restituire una HTTP response con un *status code HTTP 200 (OK)*. Se l'Attestato Elettronico non è disponibile e il Deferred Flow è supportato dal Credential Issuer, allora DEVE essere restituito un *status code HTTP 202*.
+Se l'Istanza del Wallet ha richiesto una risposta cifrata includendo l'oggetto ``credential_response_encryption`` nella richiesta, il Credential Issuer DEVE codificare le informazioni nella Credential Response come specificato nella Sezione 10 di `OpenID4VCI`_, utilizzando i parametri dell'oggetto ``credential_response_encryption``.
+Se la Credential Response non è cifrata, il media type della risposta DEVE essere impostato su ``application/json``.
+
+Se la Credential Request viene convalidata con successo e la credenziale è immediatamente disponibile, il Credential Issuer DEVE restituire una risposta HTTP con codice di stato *200 (OK)*. Se la credenziale non è disponibile e il flusso deferred è supportato dal Credential Issuer, DEVE essere restituito un codice di stato HTTP *202*.
 
 La Credential Response contiene i seguenti parametri:
 
@@ -847,7 +862,7 @@ La Credential Response contiene i seguenti parametri:
     - Sezione 8.3 di [`OpenID4VCI`_].
 
 Nel caso in cui la Credential Request non contenga un Access Token valido, il Credential Endpoint restituisce una response di errore come definito nella Sezione 3 del [:rfc:`6750`].
-Se si verifica qualsiasi altro errore, il Credential Issuer DEVE restituire una response di errore come definito nella Sezione 8.3.1 di [`OpenID4VCI`_]. La response DEVE utilizzare il content type *application/json*. La response DEVE includere i seguenti parametri:
+Se si verifica qualsiasi altro errore, il Credential Issuer DEVE restituire una response di errore come definito nella Sezione 8.3.1 di [`OpenID4VCI`_]. La response DEVE utilizzare il content type ``application/json``. La response DEVE includere i seguenti parametri:
 
   - *error*. Il codice di errore.
   - *error_description*. Testo in forma *human-readable* che fornisce ulteriori dettagli per chiarire la natura dell'errore riscontrato.
@@ -947,10 +962,14 @@ L'Istanza del Wallet DEVE presentare al Deferred Endpoint un Access Token valido
 
 Se il valore del parametro ``interval`` risulta inferiore rispetto alla scadenza dell'Access Token, l'Istanza del Wallet DOVREBBE utilizzare l'Access Token (:ref:`WP_066b <wallet-credential-issuance-testcases>`). Altrimenti, l'Istanza del Wallet PUÒ ottenere un nuovo Access Token seguendo il flusso relativo al Refresh Token (vedi Sezione :ref:`credential-issuance-low-level:Refresh Token Flow` per maggiori dettagli come specificato in :ref:`WP_066c <wallet-credential-issuance-testcases>`). Se il flusso del Refresh Token fallisce, l'Istanza del Wallet deve inviare una nuova authentication request (:ref:`WP_067 <wallet-credential-issuance-testcases>`).
 
-La Deferred Credential Request DEVE essere una HTTP POST request. DEVE essere inviata utilizzando il media type ``application/json``.
+La Deferred Credential Request DEVE essere una HTTP POST request. Le regole di cifratura e i media type definiti in :ref:`credential-issuance-endpoint:Credential Request` si applicano anche alla Deferred Credential Request.
 Il seguente parametro viene utilizzato nella Deferred Credential Request:
 
   - ``transaction_id``: OBBLIGATORIO. Stringa che identifica una transazione di Emissione posticipata (:ref:`WP_066a <wallet-credential-issuance-testcases>`).
+  - ``credential_response_encryption``: OPZIONALE. Come definito in :ref:`credential-issuance-endpoint:Credential Request`.
+
+.. note::
+   La cifratura della Deferred Credential Request DEVE essere utilizzata se il parametro ``credential_response_encryption`` è incluso, al fine di impedire che venga sostituito da un attaccante.
 
 Il Credential Issuer DEVE invalidare il ``transaction_id`` dopo che l'Attestato Elettronico per cui era destinato è stata ottenuto dall'Istanza del Wallet.
 Di seguito è riportato un esempio non normativo di una Deferred Credential Request:
@@ -961,7 +980,8 @@ Di seguito è riportato un esempio non normativo di una Deferred Credential Requ
 Deferred Response
 ..................
 
-La Deferred Credential Response DEVE essere inviata utilizzando il media type ``application/json``.
+Se la Deferred Credential Request contiene l'oggetto ``credential_response_encryption``, il Credential Issuer DEVE cifrare la Deferred Credential Response come specificato nella Sezione 10 di `OpenID4VCI`_, utilizzando i parametri di tale oggetto.
+Se la Deferred Credential Response non è cifrata, il media type della risposta DEVE essere impostato su ``application/json``.
 
 Se l'Attestato Elettronico è disponibile, la Deferred Credential Response DEVE utilizzare i parametri ``credentials`` e ``notification_id`` come definito nella Sezione :ref:`credential-issuance-endpoint:Credential Response`. La Deferred Credential Response DEVE rispondere con un HTTP Status 200 (vedi sezione 15.3.3 del :rfc:`9110`).
 
@@ -984,7 +1004,7 @@ Questo endpoint DEVE essere protetto utilizzando un Access Token di tipo DPoP. I
 Notification Request
 .....................
 
-La Notification Request DEVE essere una HTTP POST utilizzando il media type *application/json* con i seguenti parametri.
+La Notification Request DEVE essere una HTTP POST utilizzando il media type ``application/json`` con i seguenti parametri.
 
 .. list-table::
   :class: longtable
@@ -1018,7 +1038,7 @@ La Notification Response DEVE utilizzare un *status code HTTP 204 (No Content)*,
 In caso di errori, si DEVE seguire quanto descritto nella Sezione 11.3 di [`OpenID4VCI`_].
 
 Nel caso in cui la Notification Request non contenga un Access Token valido, il Notification Endpoint restituisce una response di errore come definito nella Sezione 3 del [:rfc:`6750`].
-Se si verifica qualsiasi altro errore, il Credential Issuer DEVE restituire una response di errore come definito nella Sezione 11.3 di [`OpenID4VCI`_]. La response DEVE utilizzare il content type *application/json*. La response DEVE includere i seguenti parametri:
+Se si verifica qualsiasi altro errore, il Credential Issuer DEVE restituire una response di errore come definito nella Sezione 11.3 di [`OpenID4VCI`_]. La response DEVE utilizzare il content type ``application/json``. La response DEVE includere i seguenti parametri:
 
   - *error*. Il codice di errore.
   - *error_description*. Testo in forma *human-readable* che fornisce ulteriori dettagli per chiarire la natura dell'errore riscontrato.

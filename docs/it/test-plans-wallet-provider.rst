@@ -504,6 +504,14 @@ Questa sezione elenca i casi di test dalle Sezioni:
      - Annullato
      - Annullato
      - Annullato
+   * - WP_056d
+     - Issuance, Sicurezza
+     - Cifratura della Credential Request
+     - L'Istanza del Wallet PUÒ crittografare la Credential Request quando ``encryption_required`` nel parametro ``credential_request_encryption`` dei Metadati del Credential Issuer è `false` e DEVE crittografarla quando ``encryption_required`` è `true`.
+   * - WP_056e
+     - Issuance, Sicurezza
+     - Credential Request http method, media type e contenuto
+     - L'Istanza del Wallet DEVE inviare una Credential Request come HTTP POST. Se la Credential Request non è crittografata, il media type della richiesta DEVE essere impostato su ``application/json`` e il body della richiesta DEVE contenere i parametri ``credential_identifier``, ``credential_configuration_id`` e ``proofs``; in caso contrario, DEVE essere impostato su ``application/jwt``, la richiesta DEVE essere crittografata come specificato nella Sezione 10 di `OpenID4VCI`_ e il body della richiesta DEVE contenere anche il parametro ``credential_response_encryption``.
    * - WP_057
      - Issuance, Interoperabilità
      - Richiesta di Attestati Elettronici multipli
@@ -562,19 +570,19 @@ Questa sezione elenca i casi di test dalle Sezioni:
      - L'``event_description`` contiene solo testo generico, neutrale per l'Utente e non rivela comportamento Utente o stato dispositivo.
    * - WP_065
      - Issuance, Sicurezza
-     - Gestire defererd Issuance
-     - Istanza del Wallet valuta la Credential Response; se contiene sia ``transaction_id`` che ``interval``, Istanza del Wallet riconosce il flusso come defererd Issuance.
+     - Gestire deferred Issuance
+     - Istanza del Wallet valuta la Credential Response; se contiene sia ``transaction_id`` che ``interval``, Istanza del Wallet riconosce il flusso come deferred Issuance.
    * - WP_066
      - Issuance, Interoperabilità
-     - Richiesta defererd Issuance dopo interval
+     - Richiesta deferred Issuance dopo interval
      - Istanza del Wallet invia una Deferred Credential Response solo dopo che il ``interval`` richiesto è passato.
    * - WP_066a
      - Issuance, Interoperabilità
-     - Richiesta defererd Issuance con transaction_id
-     - Istanza del Wallet invia una Deferred Credential Response come HTTP POST con ``Content-Type: application/json``, e il corpo richiesta contiene il ``transaction_id`` richiesto.
+     - Deferred Request http metod, media type e contenuto
+     - Istanza del Wallet invia una Deferred Credential Response come HTTP POST. Se la richiesta non è crittografata, il media type della richiesta DEVE essere impostato su ``application/json`` e il body della richiesta DEVE contenere il parametro obbligatorio ``transaction_id``; in caso contrario, DEVE essere impostato su ``application/jwt``, la richiesta DEVE essere crittografata come specificato nella Sezione 10 di `OpenID4VCI`_, e il corpo della richiesta DEVE contenere anche il parametro ``credential_response_encryption``.
    * - WP_066b
      - Issuance, Interoperabilità
-     - Richiesta defererd con Access Token ancora valido
+     - Richiesta deferred con Access Token ancora valido
      - Istanza del Wallet include l'Access Token esistente nella richiesta differita se il valore parametro ``interval`` è inferiore al tempo di scadenza impostato per l'Access Token.
    * - WP_066c
      - Issuance, Interoperabilità

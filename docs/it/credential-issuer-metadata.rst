@@ -86,6 +86,20 @@ I Metadata *openid_credential_issuer* contiene i seguenti *claims*.
     - OPZIONALE. URL del *deferred credential endpoint*, come definito nella Sezione 12.2.4 di `OpenID4VCI`_.
   * - **notification_endpoint**
     - OBBLIGATORIO. DEVE essere un URL HTTPS che indica il *notification endpoint*. Vedi Sezione 12.2.4 di [`OpenID4VCI`_].
+  * - **credential_request_encryption**
+    - OBBLIGATORIO se ``credential_response_encryption`` è presente. OPZIONALE altrimenti. Oggetto contenente informazioni sul fatto che il Credential Issuer supporti la cifratura della Credential Request in aggiunta a TLS. Include:
+
+        - **jwks**: OBBLIGATORIO. Un JSON Web Key Set che contiene una o più chiavi pubbliche, utilizzabili dal Wallet come input per un key agreement per la cifratura della Credential Request. Ogni JWK nel set DEVE avere un parametro kid (Key ID) che identifichi univocamente la chiave.
+        - **enc_values_supported**: OBBLIGATORIO. Un array non vuoto contenente l'elenco degli algoritmi di cifratura JWE (valori enc) supportati dal Credential Endpoint per decodificare la Credential Request da un JWT.
+        - **zip_values_supported**: OPZIONALE. Un array non vuoto contenente l'elenco degli algoritmi di compressione JWE (valori zip) supportati dal Credential Endpoint per decomprimere la Credential Request dopo la decifratura. Se assente, nessun algoritmo di compressione è supportato. Il Wallet può utilizzare qualsiasi algoritmo di compressione supportato per comprimere la Credential Request prima della cifratura.
+        - **encryption_required**: OBBLIGATORIO. Valore booleano che specifica se il Credential Issuer richiede la cifratura aggiuntiva oltre a TLS per le Credential Request. Se il valore è true, il Credential Issuer richiede la cifratura per ogni Credential Request. Se il valore è false, il Wallet PUÒ scegliere se cifrare la richiesta o meno.
+  * - **credential_response_encryption**
+    - OPZIONALE. Oggetto contenente informazioni sul fatto che il Credential Issuer supporti la cifratura della Credential Response in aggiunta a TLS. Include:
+
+        - **alg_values_supported**: OBBLIGATORIO. Un array non vuoto contenente l'elenco degli algoritmi JWE (valori alg) supportati dal Credential Endpoint per codificare la Credential Response in un JWT.
+        - **enc_values_supported**: OBBLIGATORIO. Un array non vuoto contenente l'elenco degli algoritmi di cifratura JWE (valori enc) supportati dal Credential Endpoint per codificare la Credential Response in un JWT.
+        - **zip_values_supported**: OPZIONALE. Un array non vuoto contenente l'elenco degli algoritmi di compressione JWE (valori zip) supportati dal Credential Endpoint per comprimere la Credential Response prima della cifratura. Se assente, la compressione non è supportata.
+        - **encryption_required**: OBBLIGATORIO. Valore booleano che specifica se il Credential Issuer richiede la cifratura aggiuntiva oltre a TLS per la Credential Response. Se il valore è true, il Credential Issuer richiede la cifratura per ogni Credential Response e pertanto il Wallet DEVE fornire le chiavi di cifratura nella Credential Request. Se il valore è false, il Wallet PUÒ scegliere se fornire le chiavi di cifratura o meno.
   * - **authorization_servers**
     - OPZIONALE. Array di stringhe, dove ogni stringa è un identificativo dell'*authorization server* OAuth 2.0 (come definito in [:rfc:`8414`]) usato dal Fornitore di Attestati Elettronici per gestire l'autenticazione/autorizzazione. Se questo parametro è omesso vuol dire che il Fornitore di Attestati Elettronici agisce direttamente anche come *authorization server*.
   * - **display**
