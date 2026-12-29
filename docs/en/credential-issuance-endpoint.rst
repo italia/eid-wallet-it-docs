@@ -185,7 +185,7 @@ The body of the Wallet Instance Attestation proof of possession JWT, contained i
 Pushed Authorization Request (PAR) Response
 ...........................................
 
-If the verification is successful, the Credential Issuer MUST provide the response with a *201 HTTP status code*. The following parameters are included as top-level members in the HTTP response message body, using the `application/json` media type as defined in [:rfc:`8259`].
+If the verification is successful, the Credential Issuer MUST provide the response with a *201 HTTP status code*. The following parameters are included as top-level members in the HTTP response message body, using the ``application/json`` media type as defined in [:rfc:`8259`].
 
 .. _table_http_response_claim:
 .. list-table::
@@ -203,7 +203,7 @@ If the verification is successful, the Credential Issuer MUST provide the respon
       - A JSON number that represents the lifetime of the request URI in seconds as a positive integer.
       - [:rfc:`9126`].
 
-If any errors occur during the PAR Request, the Authorization Server MUST return an error response as defined in :rfc:`9126#section-2.3`. The response MUST use `application/json` as the content type. The response MUST include the following parameters:
+If any errors occur during the PAR Request, the Authorization Server MUST return an error response as defined in :rfc:`9126#section-2.3`. The response MUST use ``application/json`` as the content type. The response MUST include the following parameters:
 
   - *error*. The error code.
   - *error_description*. Text in human-readable form providing further details to clarify the nature of the error encountered.
@@ -349,7 +349,7 @@ If the authentication is successful the Credential Issuer redirects the User by 
 
 If any errors occur during the Authorization Request, the Authorization Server MUST return an error response as defined in :rfc:`6749#section-4.1.2.1`.
 In case of an invalid or missing ``redirect_uri`` or ``client_id``, the Authorization Server MUST inform the User with the error. The Authorization Server MUST NOT redirect the User to the redirection URI.
-If any other error occurs the Authorization Server MUST redirect the User by adding the following query parameters as required to the *redirect_uri* using the *application/x-www-form-urlencoded* format:
+If any other error occurs the Authorization Server MUST redirect the User by adding the following query parameters as required to the ``redirect_uri`` using the ``application/x-www-form-urlencoded`` format:
 
   - *error*. The error code.
   - *error_description*. Text in human-readable form providing further details to clarify the nature of the error encountered.
@@ -528,7 +528,7 @@ If the Token Request is successfully validated, the Authorization Server provide
             - **credential_identifiers**: Array of strings, each uniquely identifying a Credential dataset that is available for the issuance.
       - [`OpenID4VCI`_].
 
-If any errors occur during the validation of the Token Request, the Authorization Server MUST return an error response as defined in :rfc:`6749#section-5.2`. The response MUST use the HTTP Content-Type set to `application/json`. The response MUST include the following parameters:
+If any errors occur during the validation of the Token Request, the Authorization Server MUST return an error response as defined in :rfc:`6749#section-5.2`. The response MUST use the HTTP Content-Type set to ``application/json``. The response MUST include the following parameters:
 
   - *error*. The error code.
   - *error_description*. Text in human-readable form providing further details to clarify the nature of the error encountered.
@@ -714,7 +714,7 @@ The request for a nonce MUST be an HTTP POST without a body addressed to the Cre
 Nonce Response
 ..............
 
-Nonce Response to the Wallet Instance MUST be sent using `application/json` media type. In case of Nonce Request successful, the Credential Issuer MUST return HTTP response with a *200 (OK)* status code.
+Nonce Response to the Wallet Instance MUST be sent using ``application/json`` media type. In case of Nonce Request successful, the Credential Issuer MUST return HTTP response with a *200 (OK)* status code.
 
 As defined in Section 7.2 of `OpenID4VCI`_, the Credential Issuer MUST make the response uncacheable by adding a ``Cache-Control`` header field valued with *no-store*.
 
@@ -743,7 +743,7 @@ Credential Request
 The Wallet Instance when requests the Digital Credential to the Credential endpoint MUST use the following parameters in the message body of the HTTP POST request.
 
 The Credential Issuer indicates support for encrypted requests by including the ``credential_request_encryption`` parameter in the Credential Issuer Metadata. The Wallet Instance MAY encrypt the request when ``encryption_required`` is false and MUST do so when ``encryption_required`` is true.
-If the Credential Request is not encrypted, the media type of the request MUST be set to `application/json`; otherwise, it MUST be set to `application/jwt` and the request MUST be ecrypted as specified in Section 10 of `OpenID4VCI`_.
+If the Credential Request is not encrypted, the media type of the request MUST be set to ``application/json``; otherwise, it MUST be set to ``application/jwt`` and the request MUST be ecrypted as specified in Section 10 of `OpenID4VCI`_.
 
 The Credential endpoint MUST accept and validate the *DPoP proof* sent in the DPoP HTTP Header parameter, according to the steps defined in (:rfc:`9449`) Section 4.3. The *DPoP proof* in addition to the values that are defined in the Token Endpoint section MUST contain the following claim:
 
@@ -775,7 +775,7 @@ The Credential endpoint MUST accept and validate the *DPoP proof* sent in the DP
 
         - jwk: REQUIRED. Object containing a single public key as a JWK used for encrypting the Credential Response.
         - enc: REQUIRED. JWE enc algorithm for encrypting Credential Responses.
-        - zip: OPTIONAL. JWE zip algorithm for compressing Credential Responses prior to encryption. If absent then compression MUST not be used.
+        - zip: OPTIONAL. JWE zip algorithm for compressing Credential Responses prior to encryption. If absent then compression MUST NOT be used.
     - [`OpenID4VCI`_].
 
 .. note::
@@ -831,7 +831,7 @@ Credential Response
 ...................
 
 If the Wallet Instance requested an encrypted response by including the ``credential_response_encryption`` object in the request, the Credential Issuer MUST encode the information in the Credential Response as specified by Section 10 of `OpenID4VCI`_, using the parameters from the ``credential_response_encryption`` object.
-If the Credential Response is not encrypted, the media type of the response MUST be sent to `application/json`. 
+If the Credential Response is not encrypted, the media type of the response MUST be sent to ``application/json``. 
 
 If the Credential Request is successfully validated, and the Credential is immediately available, the Credential Issuer MUST return HTTP response with a *200 (OK)* status code. If the Credential is not available and the deferred flow is supported by the Credential Issuer, an HTTP status code *202* MUST be returned.
 
@@ -862,7 +862,7 @@ The Credential Response contains the following parameters:
     - Section 8.3 of [`OpenID4VCI`_].
 
 In case of the Credential Request does not contain a valid Access Token, the Credential Endpoint returns an error response such as defined in Section 3 of [:rfc:`6750`].
-If any other error occurs, the Credential Issuer MUST return an error response as defined in Section 8.3.1 of [`OpenID4VCI`_]. The response MUST use the content type `application/json`. The response MUST include the following parameters:
+If any other error occurs, the Credential Issuer MUST return an error response as defined in Section 8.3.1 of [`OpenID4VCI`_]. The response MUST use the content type ``application/json``. The response MUST include the following parameters:
 
   - *error*. The error code.
   - *error_description*. Text in human-readable form providing further details to clarify the nature of the error encountered.
@@ -969,7 +969,7 @@ The following parameter is used in the Deferred Credential Request:
   - ``credential_response_encryption``: OPTIONAL. As defined in :ref:`credential-issuance-endpoint:Credential Request`.
 
 .. note::
-   Deferred Credential Request encryption MUST but used if the ``credential_response_encryption`` parameter is included, to prevent it being substituted by an attacker.
+   Deferred Credential Request encryption MUST be used if the ``credential_response_encryption`` parameter is included, to prevent it being substituted by an attacker.
 
 The Credential Issuer MUST invalidate the ``transaction_id`` after the Credential for which it was meant has been obtained by the Wallet Instance.
 The following is a non-normative example of a Deferred Credential Request:
@@ -1004,7 +1004,7 @@ This endpoint MUST be protected using a DPoP Access Token. TLS for the confident
 Notification Request
 ....................
 
-The Notification Request MUST be an HTTP POST using the `application/json` media type with the following parameters.
+The Notification Request MUST be an HTTP POST using the ``application/json`` media type with the following parameters.
 
 .. list-table::
   :class: longtable
@@ -1038,7 +1038,7 @@ The Notification Response MUST be use an HTTP status code *204 (No Content)*, as
 In case of errors, what is described in Section 11.3 of [`OpenID4VCI`_] MUST apply.
 
 In case of the Notification Request does not contain a valid Access Token, the Notification Endpoint returns an error response such as defined in Section 3 of [:rfc:`6750`].
-If any other error occurs, the Credential Issuer MUST return an error response as defined in Section 11.3 of [`OpenID4VCI`_]. The response MUST use the content type `application/json`. The response MUST include the following parameters:
+If any other error occurs, the Credential Issuer MUST return an error response as defined in Section 11.3 of [`OpenID4VCI`_]. The response MUST use the content type ``application/json``. The response MUST include the following parameters:
 
   - *error*. The error code.
   - *error_description*. Text in human-readable form providing further details to clarify the nature of the error encountered.

@@ -505,6 +505,14 @@ This section lists the test cases from Sections:
      - Voided
      - Voided
      - Voided
+   * - WP_056d
+     - Issuance, Security
+     - Credential Request encryption
+     - The Wallet Instance MAY encrypt the Credential Request when ``encryption_required`` in the ``credential_request_encryption`` parameter of the Credential Issuer Metadata is false and MUST encrypt it when ``encryption_required`` is true. 
+   * - WP_056e
+     - Issuance, Security
+     - Credential Request http method, media type and content
+     - The Wallet Instance MUST sends a Credential Request as an HTTP POST. If the Credential Request is not encrypted, the media type of the request MUST be set to ``application/json`` and the request body MUST contain the ``credential_identifier``, ``credential_configuration_id``, and  ``proofs`` parameter ; otherwise, it MUST be set to ``application/jwt``, the request MUST be encrypted as specified in Section 10 of `OpenID4VCI`_ and the request body MUST contain also the ``credential_response_encryption`` parameter.
    * - WP_057
      - Issuance, Interoperability
      - Multiple Digital Credential request
@@ -571,8 +579,8 @@ This section lists the test cases from Sections:
      - Wallet Instance submits a Deferred Credential Request only after the required ``interval`` has passed.
    * - WP_066a
      - Issuance, Interoperability
-     - Deferred issuance request with transaction_id
-     - Wallet Instance sends a Deferred Credential Request as an HTTP POST with ``Content-Type: application/json``, and the request body contains the required ``transaction_id``.
+     - Deferred issuance request http method, media type and content
+     - Wallet Instance sends a Deferred Credential Request as an HTTP POST. If the request is not encrypted, the media type of the request MUST be set to ``application/json`` and the request body MUST contain the required ``transaction_id``; otherwise, it MUST be set to ``application/jwt``, the request MUST be encrypted as specified in Section 10 of `OpenID4VCI`_, and the request body MUST contain also the ``credential_response_encryption`` parameter. 
    * - WP_066b
      - Issuance, Interoperability
      - Deferred request with still-valid Access Token

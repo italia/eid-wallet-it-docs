@@ -1037,5 +1037,8 @@ Questa sezione fornisce l'insieme dei test progettati per implementatori tecnici
     - Modello di Dati e ciclo di vita, Interoperabilità
     - Forma dell'oggetto status in SD-JWT
     - Un QEAA o un PuB-EAA in SD-JWT VC il cui oggetto ``status`` omette ``type``, ``purpose``, ``index`` o ``uri``, o il cui ``index`` o ``uri`` differisce da ``status_list``, è rifiutato. Un oggetto ``status`` che contiene ``status_list`` e i membri ETSI corrispondenti è accettato, come specificato in :ref:`credential-data-model-qeaa-pub-eaa:Stato e Attestati a Vita Breve`.
-
+  * - CI_216
+    - Emissione, Sicurezza
+    - Cifratura della Credential Response / Deferred Response
+    - Se l'Istanza del Wallet ha richiesto una Credential Response (Deferred Response) crittografata includendo l'oggetto ``credential_response_encryption`` nella Credential Request (Deferred Request), il Credential Issuer DEVE codificare le informazioni nella risposta come specificato dalla Sezione 10 di `OpenID4VCI`_, utilizzando i parametri dell'oggetto ``credential_response_encryption``.
 

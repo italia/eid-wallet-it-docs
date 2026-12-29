@@ -1038,4 +1038,9 @@ This section provides the set of test cases designed for technical implementers 
     - Data Model and lifecycle, Interoperability
     - SD-JWT status object shape
     - An SD-JWT VC QEAA or PuB-EAA whose ``status`` object omits ``type``, ``purpose``, ``index`` or ``uri``, or whose ``index`` or ``uri`` differs from ``status_list``, is rejected. A ``status`` object that contains ``status_list`` and the matching ETSI members is accepted, as specified in :ref:`credential-data-model-qeaa-pub-eaa:Status and Short-Lived Attestations`.
+  * - CI_216
+    - Issuance, Security
+    - Credential Response / Deferred Response encryption
+    - If the Wallet Instance requested an encrypted Credential Response (Deferred Response) by including the ``credential_response_encryption`` object in the Credential Request (Deferred Request), the Credential Issuer MUST encode the information in the response as specified by Section 10 of `OpenID4VCI`_, using the parameters from the ``credential_response_encryption`` object. 
+
 
