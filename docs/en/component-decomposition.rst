@@ -5,8 +5,7 @@
 Cybersecurity Component Decomposition
 =====================================
 
-This annex guides the EUDIW-IT-Cyber certification scheme of the Agenzia per la Cybersicurezza Nazionale (ACN). It decomposes the PID Provider and the Wallet Solution with the matrix of that scheme: scope, sub-components, certification scope, standards, risks, and controls. Certification scope follows Annex A of EUDIW-IT-Cyber draft v1.9.2.
-
+This annex guides the EUDIW-IT-Cyber certification scheme of the Agenzia per la Cybersicurezza Nazionale (ACN). It covers the decomposition of the PID Provider, the Wallet Solution, and the Electronic Identification Scheme services and processes involving both providers. Certification scope follows Annex A of EUDIW-IT-Cyber draft v1.9.2.
 The functional requirements stay in the sections cited by the Standards column. This annex does not restate them and does not add requirements.
 
 
@@ -98,113 +97,151 @@ The PID Provider is the Credential Issuer that issues the PID. The Authentic Sou
 Wallet Solution
 ---------------
 
-This table guides EUDIW-IT-Cyber and does not add requirements. The Wallet Solution requirements remain those in :ref:`wallet-solution-requirements:Wallet Solution Requirements` and :ref:`wallet-solution-components:Wallet Solution Components`. Wallet-to-Wallet interaction and qualified electronic signature creation are outside this version of the specification, as specified in :ref:`wallet-solution-requirements:Wallet Solution Requirements`.
+This table covers the services provided by the Wallet Provider, as defined in Annex A of EUDIW-IT-Cyber, and does not add requirements. The certification scope reflects the EUDIW-IT-Cyber certification scheme and is independent of the coverage of this version of the specification.
+
+The Wallet Solution requirements remain those in :ref:`wallet-solution-requirements:Wallet Solution Requirements` and :ref:`wallet-solution-components:Wallet Solution Components`. Wallet-to-Wallet interaction and qualified electronic signature creation are outside this version of the specification, as specified in :ref:`wallet-solution-requirements:Wallet Solution Requirements`.
 
 .. _table_wallet_solution_decomposition:
 .. list-table:: Wallet Solution decomposition
    :class: longtable
-   :widths: 16 22 16 16 15 15
+   :widths: 20 25 15 40
    :header-rows: 1
 
    * - **Scope**
      - **Sub-components**
      - **Certification scope**
      - **Standards**
-     - **Risks**
-     - **Controls**
+   * - Wallet Instance
+     - Non Wallet related application logic
+     - Out of scope
+     - \-
+   * - Wallet Instance 
+     - Application Logic
+     - In scope
+     - :ref:`wallet-instance-functionalities:Wallet Instance Functionalities`
+   * - Wallet Instance 
+     - Local Data management
+     - In scope
+     - :ref:`wallet-solution-requirements:Wallet Solution Requirements`, :ref:`wallet-solution-components:Backup and Restore Component`, :ref:`wallet-solution-components:Dashboard and Transaction Log`
    * - Wallet Instance
      - User Interface
      - In scope
      - :ref:`wallet-solution-components:User Interface`
-     - Addressed by the cited control
-     - :ref:`wallet-solution-components:User Interface`
-   * - Wallet Instance
-     - Wallet Instance Lifecycle Management Component
+   * - Wallet Instance 
+     - Wallet Provider Interface 
      - In scope
-     - :ref:`wallet-solution-components:Wallet Instance Lifecycle Management Component`
-     - Addressed by the cited control
-     - :ref:`wallet-solution-components:Wallet Instance Lifecycle Management Component`
+     - :ref:`wallet-solution-components:Wallet Instance Lifecycle Management Component`, :ref:`wallet-provider-endpoint:Wallet Provider Endpoints`
+   * - Wallet Instance 
+     - Onboarding
+     - In scope
+     - :ref:`wallet-instance-registration:Wallet Instance Initialization and Registration`
    * - Wallet Instance
-     - Issuer Component
+     - Attestation Issuance Component
      - In scope
      - :ref:`wallet-solution-components:Issuer Component`, [`OpenID4VCI`_]
-     - Addressed by the cited control
-     - :ref:`wallet-solution-components:Issuer Component`
    * - Wallet Instance
      - Presentation Component
      - In scope
      - :ref:`wallet-solution-components:Presentation Component`, [`OpenID4VP`_], [`ISO18013-5`_]
-     - Addressed by the cited control
-     - :ref:`wallet-solution-components:Presentation Component`
-   * - Wallet Instance
-     - Backup and Restore Component
+   * - Wallet Instance 
+     - Secure Cryptographic Interface 
      - In scope
-     - :ref:`wallet-solution-components:Backup and Restore Component`
-     - Addressed by the cited control
-     - :ref:`wallet-solution-components:Backup and Restore Component`
-   * - Wallet Instance
-     - Dashboard and Transaction Log
-     - In scope
-     - :ref:`wallet-solution-components:Dashboard and Transaction Log`
-     - Addressed by the cited control
-     - :ref:`wallet-solution-components:Dashboard and Transaction Log`
+     - :ref:`wallet-solution-components:Keystore`, :ref:`wallet-solution-components:WSCA/WSCD Interface`
+   * - Wallet Instance 
+     - Remote/Local Signing or Sealing Interface
+     - In Scope
+     - \-
    * - Wallet Instance
      - Signature Creation Application
      - In scope
      - \-
+   * - WSCD
+     - Hardware Secure Element
+     - In scope
+     - :ref:`wallet-solution-requirements:WSCA/WSCD Requirements`
+   * - WSCD
+     - WSCD Firmware
+     - In scope
      - \-
-     - This specification does not yet state that control
-   * - Remote WSCD and WSCA
-     - WSCA/WSCD Interface for the PID at Level of Assurance High
+   * - WSCD
+     - Secure Key Storage System
      - In scope
-     - :ref:`wallet-solution-components:WSCA/WSCD Interface`
-     - Addressed by the cited control
-     - :ref:`wallet-solution-components:WSCA/WSCD Interface`
-   * - Wallet Backend
-     - Frontend Component (user web portal)
+     - :ref:`wallet-solution-requirements:WSCA/WSCD Requirements`, :ref:`wallet-solution-requirements:Key Attestation Requirements`
+   * - WSCA
+     - WSCA - WSCD Interface
      - In scope
-     - :ref:`wallet-solution-components:Frontend Component`
-     - Addressed by the cited control
-     - :ref:`wallet-solution-components:Frontend Component`
+     - \-
+   * - WSCA
+     - WSCA Authentication
+     - In scope
+     - :ref:`wallet-solution-requirements:WSCA/WSCD Requirements`
+   * - WSCA
+     - Cryptographic Keys and Functions Manager
+     - In scope
+     - :ref:`wallet-solution-requirements:WSCA/WSCD Requirements`
    * - Wallet Backend
      - API Interface
      - In scope
-     - :ref:`wallet-solution-components:API Interface`
-     - Addressed by the cited control
-     - :ref:`wallet-solution-components:API Interface`
+     - :ref:`wallet-solution-components:API Interface`, :ref:`wallet-provider-endpoint:Wallet Provider Endpoints`
    * - Wallet Backend
      - Wallet Instance Lifecycle Management
      - In scope
-     - :ref:`wallet-solution-components:Wallet Instance Lifecycle Management`
-     - Addressed by the cited control
-     - :ref:`wallet-solution-components:Wallet Instance Lifecycle Management`
+     - :ref:`wallet-solution-components:Wallet Instance Lifecycle Management`, :ref:`wallet-solution-requirements:Wallet Instance Attestation Requirements`, :ref:`wallet-solution-requirements:Key Attestation Requirements`
    * - Wallet Backend
      - Trust & Security Component
      - In scope
-     - :ref:`wallet-solution-components:Trust & Security Component`
-     - Addressed by the cited control
      - :ref:`wallet-solution-components:Trust & Security Component`
    * - Wallet Backend
      - Fraud Detection
      - In scope
      - \-
-     - \-
-     - This specification does not yet state that control
    * - Wallet Backend
      - Backend Crypto Module
      - In scope
      - \-
-     - \-
-     - This specification does not yet state that control
-   * - User device
-     - Keystore
-     - Out of scope
-     - :ref:`wallet-solution-components:Keystore`
-     - \-
-     - The device Keystore is outside EUDIW-IT-Cyber. The Wallet Instance requirement for device-bound Credentials remains in :ref:`wallet-solution-components:Keystore`
-   * - User device
-     - Operating system and application stores
-     - Out of scope
-     - \-
-     - \-
-     - \-
+   * - Wallet Backend
+     - Wallet Unit management
+     - In scope
+     - :ref:`wallet-solution-components:Frontend Component`, :ref:`wallet-provider-endpoint:Wallet Instance Management Endpoint`, :ref:`wallet-instance-lifecycle:Wallet Instance Lifecycle`
+   * - Processes and ICT Systems
+     - Processes and supporting ICT systems, subject to the Wallet Provider's defined scope
+     - In scope
+     - :ref:`log-retention-policy:General Log Retention Policies`, :ref:`log-retention-policy:ISO/IEC 27001 Logging General Requirements` (partial coverage)
+
+
+
+Electronic Identification Scheme
+--------------------------------
+
+This table covers the Electronic Identification Scheme (eID Scheme) services and processes involving both the Wallet Provider and the PID Provider, in accordance with Annex A of EUDIW-IT-Cyber and Commission Implementing Regulation (EU) 2015/1502. It complements the PID Provider and Wallet Solution decomposition tables and does not add requirements.
+
+.. _table_eid_scheme_decomposition:
+.. list-table:: Electronic Identification Scheme decomposition
+   :class: longtable
+   :widths: 20 25 15 40
+   :header-rows: 1
+
+   * - **Scope**
+     - **Sub-components**
+     - **Certification scope**
+     - **Standards**
+   * - eID Scheme
+     - eID means
+     - In scope
+     - :ref:`credential-data-model-pid:PID Data Model`, :ref:`credential-presentation:Digital Credential Presentation`
+   * - eID Scheme
+     - Enrolment
+     - In scope
+     - :ref:`wallet-instance-registration:Wallet Instance Initialization and Registration`, :ref:`credential-issuance-high-level:High-Level PID flow`
+   * - eID Scheme
+     - Electronic identification means management
+     - In scope
+     - :ref:`wallet-instance-lifecycle:Wallet Instance Lifecycle`, :ref:`credential-revocation:Digital Credential Lifecycle`
+   * - eID Scheme
+     - Authentication
+     - In scope
+     - :ref:`credential-issuance-endpoint:User Authentication Method Selection`, :ref:`credential-presentation:Digital Credential Presentation`
+   * - eID Scheme
+     - Management and organisation
+     - In scope
+     - :ref:`onboarding-system:Eligibility and Compliance Preconditions`, :ref:`log-retention-policy:ISO/IEC 27001 Logging General Requirements` (partial coverage)
