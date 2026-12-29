@@ -87,7 +87,7 @@ The *openid_credential_issuer* metadata contains the following claims.
   * - **notification_endpoint**
     - REQUIRED. It MUST be an HTTPs URL indicating the notification endpoint. See Section 12.2.4 of [`OpenID4VCI`_].
   * - **credential_request_encryption**
-    - OPTIONAL. Object containing information about whether the Credential Issuer supports encryption of the Credential Request on top of TLS. It includes:
+    - REQUIRED if ``credential_response_encryption`` is present. OPTIONAL otherwise. Object containing information about whether the Credential Issuer supports encryption of the Credential Request on top of TLS. It includes:
 
         - **jwks**: REQUIRED. A JSON Web Key Set that contains one or more public keys, to be used by the Wallet as an input to a key agreement for encryption of the Credential Request. Each JWK in the set MUST have a kid (Key ID) parameter that uniquely identifies the key.
         - **enc_values_supported**: REQUIRED. A non-empty array containing a list of the JWE encryption algorithms (enc values) supported by the Credential Endpoint to decode the Credential Request from a JWT.

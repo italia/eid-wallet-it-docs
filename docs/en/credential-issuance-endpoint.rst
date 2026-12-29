@@ -962,7 +962,7 @@ The Wallet Instance MUST present to the Deferred Endpoint an Access Token that i
 
 If the ``interval`` parameter value results as less than the expiration time set for the Access Token, the Wallet Instance SHOULD use the Access Token  (:ref:`WP_066b <wallet-credential-issuance-testcases>`). Otherwise, the Wallet Instance MAY obtain a new Access Token following the Refresh Token flow (see Section :ref:`credential-issuance-low-level:Refresh Token Flow` for more details as per :ref:`WP_066c <wallet-credential-issuance-testcases>`). If the Refresh Token flow fails, the Wallet Instance needs to submit a new authentication request  (:ref:`WP_067 <wallet-credential-issuance-testcases>`).
 
-The Deferred Credential Request MUST be an HTTP POST request. If the Deferred Credential Request is not encrypted, the media type of the request MUST be set to `application/json`; otherwise, it MUST be set to `application/jwt` and the request MUST be ecrypted as specified in Section 10 of `OpenID4VCI`_.
+The Deferred Credential Request MUST be an HTTP POST request. The encryption rules and the media types defined in :ref:`credential-issuance-endpoint:Credential Request` apply also to the Deferred Credential Request.
 The following parameter is used in the Deferred Credential Request:
 
   - ``transaction_id``: REQUIRED. String identifying a Deferred Issuance transaction (:ref:`WP_066a <wallet-credential-issuance-testcases>`).
@@ -980,8 +980,8 @@ The following is a non-normative example of a Deferred Credential Request:
 Deferred Response
 .................
 
-If the Wallet Instance requested an encrypted response by including the ``credential_response_encryption`` object in the request, the Credential Issuer MUST encode the information in the Deferred Credential Response as specified by Section 10 of `OpenID4VCI`_, using the parameters from the ``credential_response_encryption`` object. 
-If the Deferred Credential Response is not encrypted, the media type of the response MUST be sent to `application/json`.
+If the Deferred Credential Request contains the ``credential_response_encryption`` object, the Credential Issuer MUST encrypt the Deferred Credential Response as specified by Section 10 of `OpenID4VCI`_, using the parameters from that object.
+If the Deferred Credential Response is not encrypted, the media type of the response MUST be set to ``application/json``.
 
 If the Digital Credential(s) is(are) available, the Deferred Credential Response MUST use the ``credentials`` and ``notification_id`` parameters as defined in Section :ref:`credential-issuance-endpoint:Credential Response`. The Deferred Credential Response MUST respond with the HTTP status code 200 (see Section 15.3.3 of :rfc:`9110`).
 
