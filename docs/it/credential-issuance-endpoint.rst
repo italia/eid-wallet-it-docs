@@ -962,7 +962,7 @@ L'Istanza del Wallet DEVE presentare al Deferred Endpoint un Access Token valido
 
 Se il valore del parametro ``interval`` risulta inferiore rispetto alla scadenza dell'Access Token, l'Istanza del Wallet DOVREBBE utilizzare l'Access Token (:ref:`WP_066b <wallet-credential-issuance-testcases>`). Altrimenti, l'Istanza del Wallet PUÒ ottenere un nuovo Access Token seguendo il flusso relativo al Refresh Token (vedi Sezione :ref:`credential-issuance-low-level:Refresh Token Flow` per maggiori dettagli come specificato in :ref:`WP_066c <wallet-credential-issuance-testcases>`). Se il flusso del Refresh Token fallisce, l'Istanza del Wallet deve inviare una nuova authentication request (:ref:`WP_067 <wallet-credential-issuance-testcases>`).
 
-La Deferred Credential Request DEVE essere una HTTP POST request. Le regole di cifratura e i media type definiti in :ref:`credential-issuance-endpoint:Credential Request`` si applicano anche alla Deferred Credential Request.
+La Deferred Credential Request DEVE essere una HTTP POST request. Le regole di cifratura e i media type definiti in :ref:`credential-issuance-endpoint:Credential Request` si applicano anche alla Deferred Credential Request.
 Il seguente parametro viene utilizzato nella Deferred Credential Request:
 
   - ``transaction_id``: OBBLIGATORIO. Stringa che identifica una transazione di Emissione posticipata (:ref:`WP_066a <wallet-credential-issuance-testcases>`).
