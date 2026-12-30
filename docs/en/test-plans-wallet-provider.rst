@@ -678,7 +678,7 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_081
      - Remote-flow, Trust, Presentation, Security
      - Validate ``request_uri``
-     - On the national path, ``request_uri`` with the one-time query removed exactly matches one value of ``request_uris`` in ``openid_credential_verifier`` metadata. On the EUDIW path, ``request_uri`` is bound by the WRPAC and the WRPRC. A mismatch rejects the request. Evidence from the other framework does not authorize the endpoint.
+     - On the national path, ``request_uri`` without its query and fragment components exactly matches one value of ``request_uris`` in ``openid_credential_verifier`` metadata. A mismatch rejects the request. On the EUDIW path, the Relying Party is authenticated through the signed Request Object. Evidence from the other framework does not authorize the endpoint.
    * - WP_082
      - Remote-flow, Presentation, Interoperability
      - GET Request Object
@@ -770,7 +770,7 @@ covering both the **Remote Flow** and the **Proximity Flow** presentation phases
    * - WP_094a
      - Remote-flow, Trust, Presentation, Security
      - Validate ``redirect_uri``
-     - On the national path, ``redirect_uri`` exactly matches one value of ``redirect_uris`` in ``openid_credential_verifier`` metadata. On the EUDIW path, ``redirect_uri`` is bound by the WRPAC and the WRPRC. A mismatch aborts the flow. Evidence from the other framework does not authorize the endpoint.
+     - On the national path, ``redirect_uri`` without its query and fragment components exactly matches one value of ``redirect_uris`` in ``openid_credential_verifier`` metadata. A mismatch aborts the flow. On the EUDIW path, the Relying Party is authenticated through the signed Request Object. Evidence from the other framework does not authorize the endpoint.
    * - WP_095
      - Proximity-flow, Presentation, Security
      - Support supervised/unsupervised retrieval

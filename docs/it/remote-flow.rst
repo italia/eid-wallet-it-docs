@@ -296,14 +296,12 @@ I parametri URL contenuti nella Authorization Request della Relying Party sono d
   * - **client_id**
     - OBBLIGATORIO. Identificatore univoco della Relying Party. Il valore DEVE utilizzare uno dei seguenti prefissi di identificatore del Client (come definito in OpenID4VP_, Sezione 5.9): ``openid_federation`` (identificatore dell’entità della Relying Party in una catena di fiducia) oppure ``x509_hash`` (hash SHA-256 codificato in base64url del certificato X.509 della Relying Party).
   * - **request_uri**
-    - OBBLIGATORIO. URL HTTPS dove la Relying Party fornisce il Request Object firmato all'Istanza del Wallet. Il Request Object DEVE essere recuperato per riferimento. Il valore DEVE essere l'URL dell'endpoint attestato con una query monouso che identifica la transazione.
+    - OBBLIGATORIO. URL HTTPS dove la Relying Party fornisce il Request Object firmato all'Istanza del Wallet. Il Request Object DEVE essere recuperato per riferimento. Il ``request_uri`` DEVE avere entropia sufficiente per la sua durata (:rfc:`9101#section-5.2.1`).
   * - **request_uri_method**
     - OPZIONALE solo se ``request_uri`` è presente. Altrimenti NON DEVE essere presente. Il valore DEVE essere ``get`` o ``post`` (:ref:`RPR-07 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`, :ref:`RPR-08 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`, :ref:`RPR-09 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`). Se non è fornito o è uguale a ``get``, l'Istanza del Wallet DEVE recuperare il Request Object con il metodo HTTP ``GET``. Se è uguale a ``post``, l'Istanza del Wallet DEVE fornire i suoi metadata nel corpo della richiesta HTTP POST, codificati in ``application/x-www-form-urlencoded``.
 
 .. note::
-  In questo profilo il parametro ``request_uri`` nell'Authorization Request è l'URL dell'endpoint attestato con una query monouso.
-  La Relying Party associa il recupero del Request Object alla transazione con quella query monouso.
-  Quel riferimento fornisce il recupero non indovinabile di cui tratta :rfc:`9101#section-5.2.1`.
+  Il ``request_uri`` identifica la transazione. L'Istanza del Wallet lo usa come ricevuto, inclusa la componente query.
   L'Istanza del Wallet ottiene ``state`` dal Request Object.
 
 .. _endpoint-mix-up-protection:
@@ -312,12 +310,16 @@ Protezione da Endpoint Mix-Up
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. warning::
-  Per prevenire attacchi di tipo endpoint mix-up, i valori di ``request_uri``, ``response_uri`` e ``redirect_uri`` DEVONO ciascuno essere attestati da una terza parte fidata.
+  Nel percorso nazionale, per prevenire attacchi di tipo endpoint mix-up, i valori di ``request_uri``, ``response_uri`` e ``redirect_uri`` DEVONO ciascuno essere attestati da una terza parte fidata.
   Sotto il Trust Framework Nazionale, la Wallet Unit DEVE valutare la fiducia usando l'Autenticazione dell'Entità di Federazione e l'Autorizzazione Nazionale (:ref:`trust-evaluation:Federation Entity Authentication` e :ref:`trust-evaluation:Authorization`).
   La Wallet Unit DEVE ottenere i metadata ``openid_credential_verifier`` attraverso :ref:`trust-evaluation:Metadata Retrieval and Validation`.
-  La Wallet Unit DEVE richiedere che ``response_uri`` e ``redirect_uri`` siano ciascuno esattamente uguale a un valore dei corrispondenti parametri ``response_uris`` e ``redirect_uris`` in quei metadata.
-  La Wallet Unit DEVE richiedere che ``request_uri`` senza la query monouso sia esattamente uguale a un valore di ``request_uris`` in quei metadata.
-  Sotto il Trust Framework EUDIW DEVONO corrispondere all'identità vincolata al Wallet-Relying Party Access Certificate e al Wallet-Relying Party Registration Certificate, come specificato in :ref:`trust-evaluation:Selection at Presentation`.
+  La Wallet Unit DEVE richiedere che ``response_uri`` sia esattamente uguale a un valore di ``response_uris`` in quei metadata.
+  La Wallet Unit DEVE richiedere che ``request_uri``, senza le componenti query e fragment, sia esattamente uguale a un valore di ``request_uris`` in quei metadata.
+  La Wallet Unit DEVE richiedere che ``redirect_uri``, senza le componenti query e fragment, sia esattamente uguale a un valore di ``redirect_uris`` in quei metadata.
+
+  Nel percorso EUDIW, il WRPAC e il WRPRC non contengono questi endpoint. La Wallet Unit autentica la Relying Party attraverso il Request Object firmato, come specificato in :ref:`trust-evaluation:EUDIW Authentication`.
+
+  L'evidenza del Trust Framework non selezionato NON DEVE autorizzare un endpoint.
 
   Questo requisito si applica a ``request_uri`` come specificato in :ref:`WP_081 <wallet-credential-presentation-testcases>` e :ref:`RPR-85 <test-plans-remote-presentation:Matrice di Test per il Verificatore di Credenziali in Remoto>`.
 

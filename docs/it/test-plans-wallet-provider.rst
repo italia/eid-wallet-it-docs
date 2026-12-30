@@ -677,7 +677,7 @@ coprendo sia le fasi di presentazione **Flusso Remoto** che **Flusso di Prossimi
    * - WP_081
      - Flusso-remoto, Trust, Presentazione, Sicurezza
      - Validare ``request_uri``
-     - Nel percorso nazionale, ``request_uri`` senza la query monouso corrisponde esattamente a un valore di ``request_uris`` nei metadati ``openid_credential_verifier``. Nel percorso EUDIW, ``request_uri`` è vincolato dal WRPAC e dal WRPRC. Una mancata corrispondenza rifiuta la richiesta. L'evidenza dell'altro Trust Framework non autorizza l'endpoint.
+     - Nel percorso nazionale, ``request_uri`` senza le componenti query e fragment corrisponde esattamente a un valore di ``request_uris`` nei metadati ``openid_credential_verifier``. Una mancata corrispondenza rifiuta la richiesta. Nel percorso EUDIW, la Relying Party è autenticata attraverso il Request Object firmato. L'evidenza dell'altro Trust Framework non autorizza l'endpoint.
    * - WP_082
      - Flusso-remoto, Presentazione, Interoperabilità
      - GET Request Object
@@ -769,7 +769,7 @@ coprendo sia le fasi di presentazione **Flusso Remoto** che **Flusso di Prossimi
    * - WP_094a
      - Flusso-remoto, Trust, Presentazione, Sicurezza
      - Validare ``redirect_uri``
-     - Nel percorso nazionale, ``redirect_uri`` corrisponde esattamente a un valore di ``redirect_uris`` nei metadati ``openid_credential_verifier``. Nel percorso EUDIW, ``redirect_uri`` è vincolato dal WRPAC e dal WRPRC. Una mancata corrispondenza interrompe il flusso. L'evidenza dell'altro Trust Framework non autorizza l'endpoint.
+     - Nel percorso nazionale, ``redirect_uri`` senza le componenti query e fragment corrisponde esattamente a un valore di ``redirect_uris`` nei metadati ``openid_credential_verifier``. Una mancata corrispondenza interrompe il flusso. Nel percorso EUDIW, la Relying Party è autenticata attraverso il Request Object firmato. L'evidenza dell'altro Trust Framework non autorizza l'endpoint.
    * - WP_095
      - Flusso-prossimità, Presentazione, Sicurezza
      - Supportare recupero supervisionato/non supervisionato

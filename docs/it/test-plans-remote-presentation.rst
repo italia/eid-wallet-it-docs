@@ -365,7 +365,7 @@ Questa sezione fornisce l’insieme dei casi di test progettati per implementato
   * - RPR-85
     - Sicurezza Endpoint
     - Test che ``request_uri`` sia attestato nel Trust Framework selezionato.
-    - Nel percorso nazionale, ``request_uri`` senza la query monouso corrisponde esattamente a un valore di ``request_uris`` nei metadati ``openid_credential_verifier``. Nel percorso EUDIW, ``request_uri`` è vincolato dal WRPAC e dal WRPRC. L'evidenza dell'altro Trust Framework non autorizza l'endpoint.
+    - Nel percorso nazionale, ``request_uri`` senza le componenti query e fragment corrisponde esattamente a un valore di ``request_uris`` nei metadati ``openid_credential_verifier``. Il ``request_uri`` non è indovinabile (:rfc:`9101#section-5.2.1`). Nel percorso EUDIW, la Relying Party è autenticata attraverso il Request Object firmato. L'evidenza dell'altro Trust Framework non autorizza l'endpoint.
 
   * - RPR-86
     - Protezione della Privacy

@@ -297,14 +297,12 @@ The URL parameters contained in the Relying Party Authorization Request are desc
    * - **client_id**
      - REQUIRED. Unique identifier of the Relying Party. The value MUST use one of the following Client Identifier Prefixes (as defined in `OpenID4VP`_, Section 5.9): ``openid_federation`` (Relying Party’s Entity Identifier in a Trust Chain) or ``x509_hash`` (base64url-encoded SHA-256 hash of the Relying Party’s X.509 certificate).
    * - **request_uri**
-     - REQUIRED. The HTTPS URL where the Relying Party provides the signed Request Object to the Wallet Instance. The Request Object MUST be retrieved by reference. The value MUST be the attested endpoint URL with a one-time query that identifies the transaction.
+     - REQUIRED. The HTTPS URL where the Relying Party provides the signed Request Object to the Wallet Instance. The Request Object MUST be retrieved by reference. The ``request_uri`` MUST have sufficient entropy for its lifetime (:rfc:`9101#section-5.2.1`).
    * - **request_uri_method**
      - OPTIONAL only if ``request_uri`` is present. Otherwise it MUST NOT be present. The value MUST be ``get`` or ``post`` (:ref:`RPR-07 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`, :ref:`RPR-08 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`, :ref:`RPR-09 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`). If it is not provided or is equal to ``get``, the Wallet Instance MUST fetch the Request Object with HTTP ``GET``. If it is equal to ``post``, the Wallet Instance MUST provide its metadata in the HTTP POST body, encoded as ``application/x-www-form-urlencoded``.
 
 .. note::
-   Under this profile the ``request_uri`` parameter in the Authorization Request is the attested endpoint URL with a one-time query.
-   The Relying Party binds the Request Object retrieval to the transaction with that one-time query.
-   That handle provides the unguessable retrieval that :rfc:`9101#section-5.2.1` addresses.
+   The ``request_uri`` identifies the transaction. The Wallet Instance uses it as received, including the query component.
    The Wallet Instance obtains ``state`` from the Request Object.
 
 .. _endpoint-mix-up-protection:
@@ -313,12 +311,16 @@ Endpoint Mix-Up Protection
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. warning::
-   For redirect flows, to prevent endpoint mix-up attacks, the values of ``request_uri``, ``response_uri`` and ``redirect_uri`` MUST each be attested by a trusted third party.
+   On the National path, to prevent endpoint mix-up attacks, the values of ``request_uri``, ``response_uri`` and ``redirect_uri`` MUST each be attested by a trusted third party.
    Under the National Trust Framework, the Wallet Unit MUST evaluate trust using the Federation Entity Authentication and National Authorization (:ref:`trust-evaluation:Federation Entity Authentication` and :ref:`trust-evaluation:Authorization`).
    The Wallet Unit MUST obtain the ``openid_credential_verifier`` metadata through :ref:`trust-evaluation:Metadata Retrieval and Validation`.
-   The Wallet Unit MUST require that ``response_uri`` and ``redirect_uri`` each exactly equal one value of the corresponding ``response_uris`` and ``redirect_uris`` parameters in that metadata.
-   The Wallet Unit MUST require that ``request_uri`` with the one-time query removed exactly equals one value of ``request_uris`` in that metadata.
-   Under the EUDIW Trust Framework they MUST satisfy the WRPAC/WRPRC identity and endpoint binding, as specified in :ref:`trust-evaluation:EUDIW Authentication` and :ref:`trust-evaluation:EUDIW Authorization`. Evidence from the unselected framework MUST NOT authorize an endpoint.
+   The Wallet Unit MUST require that ``response_uri`` exactly equals one value of ``response_uris`` in that metadata.
+   The Wallet Unit MUST require that ``request_uri``, without its query and fragment components, exactly equals one value of ``request_uris`` in that metadata.
+   The Wallet Unit MUST require that ``redirect_uri``, without its query and fragment components, exactly equals one value of ``redirect_uris`` in that metadata.
+
+   On the EUDIW path, the WRPAC and the WRPRC do not carry these endpoints. The Wallet Unit authenticates the Relying Party through the signed Request Object, as specified in :ref:`trust-evaluation:EUDIW Authentication`.
+
+   Evidence from the unselected framework MUST NOT authorize an endpoint.
 
    This requirement applies to ``request_uri`` as specified in :ref:`WP_081 <wallet-credential-presentation-testcases>` and :ref:`RPR-85 <test-plans-remote-presentation:Remote Credential Verifier Test Matrix>`.
 
